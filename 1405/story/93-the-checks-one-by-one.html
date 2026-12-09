@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>93. The checks, one by one</title>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header class="kh-site-head" data-site-head><style>.kh-site-head{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:baseline;justify-content:space-between;padding:1rem clamp(16px,4vw,48px);border-bottom:1px solid #CFD5D2;background:#F7F7F4;color:#1A201F;font:16px/1.6 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right}.kh-site-head .kh-brand{text-decoration:none;font-size:1.35rem;font-weight:700;color:#1A201F}.kh-site-head nav{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;font-size:.95rem}.kh-site-head nav a{text-decoration:none;color:#5A6664}.kh-site-head nav a:hover,.kh-site-head nav a[aria-current=page]{color:#1D8F8A}.kh-site-head nav a.kh-lang{margin-inline-start:.6rem;padding-inline-start:1rem;border-inline-start:1px solid #CFD5D2}@media (max-width:600px){.kh-site-head{padding:.5rem 16px .4rem;gap:0 .8rem;align-items:center}.kh-site-head .kh-brand{font-size:1.1rem}.kh-site-head nav{font-size:.8rem;line-height:1.8;gap:0 .6rem}.kh-site-head nav a.kh-lang{margin-inline-start:0;padding-inline-start:.5rem}}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kh-site-head{background:#1A201F;color:#ECEDE9;border-color:#3A4442}:root:not([data-theme=light]) .kh-site-head .kh-brand{color:#ECEDE9}:root:not([data-theme=light]) .kh-site-head nav a{color:#AEB8B5}}</style><a class="kh-brand" href="../../index.html">خونه</a><nav aria-label="بخش‌ها"><a href="../../index.html">خانه</a><a href="../../brief/index.html">شاخص‌ها</a><a href="../../story/index.html">داستان</a><a href="../../attempts/a1/index.html">طرح ۱۳۹۹</a><a href="../../attempts/a3/index.html">طرح ۱۴۰۳</a><a href="../../1405/index.html" aria-current="page">طرح ۱۴۰۵</a><a href="../../sheets/index.html">نقشه‌ها</a><a href="../../questions/index.html">پرسش‌ها</a><a href="../../concepts/index.html">مفاهیم</a><a href="../../proposal/index.html">پیشنهاد</a><a href="../../invite/index.html">دعوت</a><a href="../../all/index.html">همه در یک صفحه</a><a class="kh-lang" href="../../en/index.html" hreflang="en" lang="en">English</a></nav></header>
+<main>
+<p><a href="index.html">The story</a></p>
+<h1>93. The checks, one by one</h1>
+<p class="date">27 November 2026</p>
+
+<p>The design page has a short table, «بررسی‌های این طرح», "This design's checks". Each row is a check with a verdict:
+pass, open or fail. On 27 November the owner asked for a page behind each row: "explain the criteria and illustrate how it would
+pass or fail in current design". They asked for the failing rows first and the passing ones later.</p>
+
+<p>Five rows were failing. Each now links to its own page under <code>design/checks/</code>, Persian first with English beside it.
+Each page says:</p>
+<ul>
+<li>what the check asks, and why it matters for the family;</li>
+<li>where it comes from;</li>
+<li>exactly what the code tests.</li>
+</ul>
+<p>Then it draws the floors concerned from the live plan data. Every room, riser or home the check looks at is coloured by its own
+verdict and numbered, with the measured numbers. A section called "Is it measuring right?" follows, and then what would make the
+check pass. The pages change no verdict. They separate a real fault from a fault in how the check measures.</p>
+
+<h2>What the pages found</h2>
+<ul>
+<li><b>Living rooms have windows (V4).</b> The six "dark living rooms" are rooms whose kind in the data is "living":
+  <ul>
+  <li>Three are too small to sit in: a 1.4 m² children's nook, a 1.4 m² cleaning cupboard and the caretaker's 3.3 m² hall
+  by the bedrooms.</li>
+  <li>D's work nook (2.8 m²) is a desk corner beside a lit kitchen.</li>
+  <li>B's play hall is open, through the play hall's north part, to the homework corner at the street window. The check looks only
+  one room away, so it does not see that light.</li>
+  <li>Only B's family hall on the top floor (11.35 m²; the nearest room with a window, the kitchen, is 3.45 m away through open plan) is a real, if mild,
+  shortfall.</li>
+  </ul></li>
+<li><b>Wet rooms near a riser (V7).</b> Two of fourteen fail.
+  <ul>
+  <li>The −1 tea corner is 3.2 m from R2. Its sink drains to a pump, and the services already route the pumped line, so this
+  one is a measuring artefact.</li>
+  <li>B's top-floor bath, 3.9 m from R3, is real. The finer rule W9 says the same fixture by fixture: the tub runs 6.62 m and
+  the WC 6.1 m, against 6 m with the air valve. A separate piece of work is fixing that bath.</li>
+  <li>The page also shows that C's bath passes only through rounding (1.55 m read as 1.5 m). A's and C's tubs pass W9 only because
+  of their air valves.</li>
+  </ul></li>
+<li><b>Risers reachable for service (S2).</b> All four failing riser segments are risers drawn inside a room's rectangle. By
+  the plan's convention a riser is cut out of the room it stands in, and the room graph only joins rooms that share an edge, so it
+  saw no neighbour at all.
+  <ul>
+  <li>Each stands inside a room of the home it serves.</li>
+  <li>The hard rule RS-hatch-front, which measures the real faces, passes on every riser and floor.</li>
+  </ul>
+  A measuring artefact. Another piece of work is rebuilding the check on a finer graph.</li>
+<li><b>Rooms not reached through a bedroom (S7).</b> D's "bedroom corner" is one L-shaped bedroom drawn as two rectangles,
+  joined by open plan with no door. Nobody passes through anyone's room: a measuring artefact.</li>
+<li><b>A home on one level (X4).</b> Real. D, the small duplex, is entered on both its floors, and each floor has only two of the
+  three things the check asks for:
+  <ul>
+  <li>the lower floor: the kitchen and a guest WC;</li>
+  <li>the upper floor: the bed and the bath.</li>
+  </ul>
+  The page offers three ways to pass:
+  <ul>
+  <li>accept it by name, since D is a duplex by the programme and A is the one-level home;</li>
+  <li>add a small kitchen on D's upper floor, which has its own door to the landing;</li>
+  <li>add a bed place and a shower downstairs.</li>
+  </ul></li>
+</ul>
+
+<h2>How it is built</h2>
+<p>A new stage, <code>checks</code>, builds the pages:</p>
+<ul>
+<li><code>pages/build_checks.py</code> writes them;</li>
+<li><code>model/check_items.py</code> repeats each check item by item;</li>
+<li><code>data/sources/check-pages.json</code> holds the pages' words and the list of checks that get a page.</li>
+</ul>
+<p>A test holds every item list's failures equal to the failures the check itself reports, so a page cannot drift from the
+verdict it explains. Adding the passing checks later means adding their ids to that list, their words, and a drawing for each.</p>
+</main>
+</body>
+</html>

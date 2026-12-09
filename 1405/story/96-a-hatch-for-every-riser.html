@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>96. A hatch for every riser</title>
+<link rel="stylesheet" href="story.css">
+</head>
+<body>
+<header class="kh-site-head" data-site-head><style>.kh-site-head{display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;align-items:baseline;justify-content:space-between;padding:1rem clamp(16px,4vw,48px);border-bottom:1px solid #CFD5D2;background:#F7F7F4;color:#1A201F;font:16px/1.6 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:right}.kh-site-head .kh-brand{text-decoration:none;font-size:1.35rem;font-weight:700;color:#1A201F}.kh-site-head nav{display:flex;flex-wrap:wrap;gap:.1rem 1.1rem;font-size:.95rem}.kh-site-head nav a{text-decoration:none;color:#5A6664}.kh-site-head nav a:hover,.kh-site-head nav a[aria-current=page]{color:#1D8F8A}.kh-site-head nav a.kh-lang{margin-inline-start:.6rem;padding-inline-start:1rem;border-inline-start:1px solid #CFD5D2}@media (max-width:600px){.kh-site-head{padding:.5rem 16px .4rem;gap:0 .8rem;align-items:center}.kh-site-head .kh-brand{font-size:1.1rem}.kh-site-head nav{font-size:.8rem;line-height:1.8;gap:0 .6rem}.kh-site-head nav a.kh-lang{margin-inline-start:0;padding-inline-start:.5rem}}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kh-site-head{background:#1A201F;color:#ECEDE9;border-color:#3A4442}:root:not([data-theme=light]) .kh-site-head .kh-brand{color:#ECEDE9}:root:not([data-theme=light]) .kh-site-head nav a{color:#AEB8B5}}</style><a class="kh-brand" href="../../index.html">خونه</a><nav aria-label="بخش‌ها"><a href="../../index.html">خانه</a><a href="../../brief/index.html">شاخص‌ها</a><a href="../../story/index.html">داستان</a><a href="../../attempts/a1/index.html">طرح ۱۳۹۹</a><a href="../../attempts/a3/index.html">طرح ۱۴۰۳</a><a href="../../1405/index.html" aria-current="page">طرح ۱۴۰۵</a><a href="../../sheets/index.html">نقشه‌ها</a><a href="../../questions/index.html">پرسش‌ها</a><a href="../../concepts/index.html">مفاهیم</a><a href="../../proposal/index.html">پیشنهاد</a><a href="../../invite/index.html">دعوت</a><a href="../../all/index.html">همه در یک صفحه</a><a class="kh-lang" href="../../en/index.html" hreflang="en" lang="en">English</a></nav></header>
+<main>
+<p><a href="index.html">The story</a></p>
+<h1>96. A hatch for every riser</h1>
+<p class="date">27 November 2026</p>
+
+<p>The design page showed one spec as failing: "Risers reachable for service". The owner asked whether it matters, and if so,
+to make it happen with a proper computational method: a graph of the plan, and an optimisation over changes of layout.</p>
+
+<h2>Why it matters</h2>
+<p>A riser is the shaft the pipes run up through. Sooner or later a joint in it leaks. If the riser can only be opened by
+breaking tiles, every leak becomes demolition. If it can only be opened from inside a home it does not serve, every leak becomes
+a neighbour's problem. The best case is a hatch on the shared landing, where nobody's home has to be entered.</p>
+
+<h2>The failure was the check's own</h2>
+<p>The old check looked at each room's rectangle and asked whether it touched the riser. Four rooms are drawn as one rectangle
+with the riser cut out of them:</p>
+<ul>
+<li>A's store and A's entry hall on the first floor;</li>
+<li>C's kitchen on the second;</li>
+<li>B's bath on the third.</li>
+</ul>
+<p>A rectangle that surrounds the riser never touches it edge to edge, so all four looked unreachable. In fact each of them opens
+straight onto its riser, and each is a home that riser serves.</p>
+<p>A second, older figure on the comparison with 1403 said "6 of 10 segments touch a landing". That file was last written on
+8 November. Back then R3 met the landing along 0.3 m of a corner, which the check counted as touching. No hatch fits in 0.3 m.</p>
+
+<h2>The graph</h2>
+<p>The plan is now read as a graph, floor by floor. Its nodes are:</p>
+<ul>
+<li>the rooms;</li>
+<li>each riser on each floor (a riser segment);</li>
+<li>the landing and the lobby.</li>
+</ul>
+<p>An edge joins a riser to a room across one of its faces. Each edge records three things:</p>
+<ul>
+<li>how long the room's real floor runs along that face, measured on the floor the interiors leave between the walls;</li>
+<li>how much of that length is free of fixed furniture, with 0.7 m of floor in front to kneel on;</li>
+<li>whose floor it is: common floor, a home whose pipes are in the riser, or another home.</li>
+</ul>
+<p>Each riser segment gets a grade from its best face where a 600 mm hatch fits:</p>
+<ul>
+<li>3: on common floor;</li>
+<li>2: in the one home whose pipes alone it carries;</li>
+<li>1: in a home it serves, while it also carries other homes' pipes or the building's;</li>
+<li>0: only from another home's room;</li>
+<li>no face at all.</li>
+</ul>
+<p>A new hard rule asks every segment from the ground floor up for grade 1 at least. The spec on the design page now reads the same
+grades, so the rule and the spec cannot disagree.</p>
+
+<h2>What it found</h2>
+<p>On the ground floor all three risers open from common floor: R1 from the store, R2 from the car park, R3 from the lobby. On every
+home floor each riser opens from a home it serves. No riser can be reached only from another home.</p>
+<p>The truer measure also found two hatches 5 cm short. The old measure had counted half the thickness of a wall as floor:</p>
+<ul>
+<li>R1 beside D's desk on the second floor had 0.55 m free. The desk is now 1.15 m long instead of 1.2 m.</li>
+<li>R1 beside B's guest WC on the fourth floor also had 0.55 m. Its hatch is now declared in the tiled wall between the
+basin and the WC, with the WC's floor kept clear in front, beyond the ready place for the washer by the door.</li>
+<li>R2 on the second floor was declared on its face behind C's counter, where only 0.45 m is free since the riser was made
+smaller. Its hatch is now its north face, with 0.75 m free; the rule now checks that every declared hatch really fits.</li>
+</ul>
+<p>Grade 1 is not perfect. Every riser also carries the roof's rainwater, and on the home floors pipes from the homes above. So a repair
+inside a riser still goes through one home's door. The graph counts each such case: 40 in all. The cabinets on the landings, built in
+<a href="71-every-corner.html">chapter 71</a>, already let every home shut off its own water and heating from outside.</p>
+
+<h2>The search</h2>
+<p>To do better, a riser would need a face on the landing. The search tried 1,803 moves:</p>
+<ul>
+<li>shifting each riser on a 15 cm grid up to 1.2 m in any direction;</li>
+<li>turning it a quarter turn;</li>
+<li>pushing out one of its faces.</li>
+</ul>
+<p>The cheapest tests run first. A move is dropped as soon as it makes something worse than today: it leaves the footprint, stands in
+the lift, the stair or a landing, cuts a column or a wall, blocks a window, or stands in a door's swing. Next, the graph says whether the
+move could raise access at all. Only then are the riser rules and the drain lengths measured on the moved layout. A finer search at
+5 cm follows round the best.</p>
+<p>No move both improves access and keeps the rules. The landing is boxed in on three sides:</p>
+<ul>
+<li>the lift and the stair stand on its east side;</li>
+<li>the front doors of D and B take its south wall;</li>
+<li>A's front door, aligned with the lift for a wheelchair, takes its west wall.</li>
+</ul>
+<p>R1, the riser that carries every home's water, has the lift between it and the landing.</p>
+
+<h2>The near miss</h2>
+<p>The best move that breaks only one thing is R3, 0.70 m north on every floor. Its east face would then open 0.6 m onto the landing
+on all four home floors, and the count of repairs through someone's home would drop from 40 to 28. It would also bring all six drains
+of B's top-floor bath 0.7 m closer to their riser, which helps the drain-length problem another workflow is fixing there. B's WC would
+come inside its 6 m limit.</p>
+<p>But it costs more than the architect builds without the owner:</p>
+<ul>
+<li>It stands where A's front door swings. That door would move 0.2 m north, which leaves only 0.67 m of it in line with the lift
+door, where 0.8 m is the rule, so the lift door would move too.</li>
+<li>A's WC would drain to the other riser and need more floor depth than there is, so A's shower room would be re-planned.</li>
+<li>It takes 0.42 m² of C's entry hall.</li>
+</ul>
+<p>That option, the pockets of landing in front of R3, and the passage that R1 would need are on card wip-riser-access-graph for
+the owner. Built now: the true measure, the rule, and the two short hatches fixed.</p>
+</main>
+</body>
+</html>
