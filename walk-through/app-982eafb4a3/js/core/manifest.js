@@ -20,9 +20,19 @@ export function checkManifest(raw) {
     need((d.lift.stops || []).some((s) => ids.has(s.level) && num(s.elev)), 'lift: no stop on a level that is in the file');
     need(['x0', 'x1', 'y0', 'y1', undefined].includes(d.lift.door_side), `lift: door_side ${d.lift.door_side}`);
   }
+  list('parts').forEach((p) => { need(p.id && typeof p.scene === 'string', `part ${p.id}: scene`); need(p.id === 'shell' || (Array.isArray(p.levels) && p.levels.every((l) => ids.has(l))), `part ${p.id}: unknown level`); });
+  if (list('parts').length) for (const id of ids) need(list('parts').some((p) => (p.levels || []).includes(id)), `level ${id}: no part has it`);
   need(d.spawn && vec(d.spawn.pos, 3), 'spawn.pos is missing');
   if (errors.length) throw new Error('walk3d.json: ' + errors.slice(0, 4).join('; ') + (errors.length > 4 ? `; and ${errors.length - 4} more` : ''));
+  const ownPart = { id: 'all', levels: list('levels').map((l) => l.id), scene: 'scene.glb', bytes: 0, near: [] };   // the one-file form
+  const parts = list('parts').length ? list('parts').map((p) => ({ near: [], bytes: 0, ...p })) : [ownPart];
   const spawn = { look: [d.spawn.pos[0], d.spawn.pos[1] + 1, d.spawn.pos[2]], ...d.spawn };
   return { ...d, rooms: list('rooms'), doors: list('doors'), lamps: list('lamps').filter((l) => vec(l.pos, 3)), lightmaps: list('lightmaps'),
-    places: list('places').filter((p) => vec(p.pos, 3)), spawn, light: d.light || {} };
+    places: list('places').filter((p) => vec(p.pos, 3)), spawn, light: d.light || {}, parts, mirrors: list('mirrors'), baked_colors: list('baked_colors') };
+}
+
+/** A short mark of the building's own list: it goes behind every file's address, so an update never meets old kept files. */
+export function versionOf(text) {
+  let h = 2166136261; for (let i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return (h >>> 0).toString(36);
 }

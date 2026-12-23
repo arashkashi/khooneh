@@ -1,6 +1,8 @@
 // Reads the triangles of a plain .glb (collision.glb) without a graphics library, so the page and the tests use the
 // same collision data. Positions come back in the plan frame, 9 numbers a triangle.
 
+import { KIND } from './world.js';
+
 const COMPONENT = { 5120: Int8Array, 5121: Uint8Array, 5122: Int16Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array };
 const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 
@@ -45,18 +47,19 @@ function reader(json, bin, index) {
   return { count: a.count, at: (i, k) => dv[get](start + i * stride + k * step, true) };
 }
 
-/** Every triangle of the file's scene as a Float32Array in plan coordinates. */
-export function planTriangles(buffer) {
+/** Every triangle of the file's scene in plan coordinates, and what each belongs to (KIND, from its node's name). */
+export function planSolids(buffer) {
   const { json, bin } = parseGlb(buffer);
   if ((json.extensionsRequired || []).length) throw new Error('collision.glb must be uncompressed; it needs ' + json.extensionsRequired.join(', '));
-  const out = [];
+  const out = [], kinds = [];
   const visit = (i, parent) => {
-    const n = json.nodes[i], m = mul(parent, localMatrix(n));
+    const n = json.nodes[i], kind = KIND[String(n.name || '').split(/[ :.]/)[0]] || 0, m = mul(parent, localMatrix(n));
     if (n.mesh !== undefined) for (const p of json.meshes[n.mesh].primitives) {
       if (p.mode !== undefined && p.mode !== 4) continue;
       const pos = reader(json, bin, p.attributes.POSITION), idx = p.indices !== undefined ? reader(json, bin, p.indices) : null;
       const count = idx ? idx.count : pos.count;
       for (let k = 0; k < count - (count % 3); k++) {
+        if (k % 3 === 0) kinds.push(kind);
         const j = idx ? idx.at(k, 0) : k, x = pos.at(j, 0), y = pos.at(j, 1), z = pos.at(j, 2);
         out.push(m[0] * x + m[4] * y + m[8] * z + m[12], m[2] * x + m[6] * y + m[10] * z + m[14], m[1] * x + m[5] * y + m[9] * z + m[13]);
       }
@@ -65,8 +68,10 @@ export function planTriangles(buffer) {
   };
   const scene = json.scenes[json.scene || 0];
   for (const i of scene.nodes) visit(i, IDENTITY);
-  return Float32Array.from(out);
+  return { triangles: Float32Array.from(out), kinds: Uint8Array.from(kinds) };
 }
+
+export const planTriangles = (buffer) => planSolids(buffer).triangles;
 
 /** The 12 triangles of a plan box, for tests and small scenes. */
 export function boxTriangles([x0, y0, z0], [x1, y1, z1]) {

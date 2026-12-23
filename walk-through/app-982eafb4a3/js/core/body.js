@@ -1,5 +1,6 @@
 // Moves one person through the world, a fixed short time at a time. No graphics.
 import { ease } from './coords.js';
+import { KIND } from './world.js';
 
 export const STEP_TIME = 1 / 120;
 const HOP = 0.05;           // the longest single move, well under every body's radius, so nobody passes through a wall
@@ -7,7 +8,7 @@ const GRAVITY = 9.8;
 const PROBES = [[0.08, 0], [-0.08, 0], [0, 0.08], [0, -0.08]];  // finds the floor either side of a narrow gap (the lift's sill)
 
 export function makeBody(person, pos) {
-  return { person, pos: [...pos], vel: [0, 0], fall: 0, seenZ: pos[2], grounded: true, speed: 0, travelled: 0, blocked: 0 };
+  return { person, pos: [...pos], vel: [0, 0], fall: 0, seenZ: pos[2], grounded: true, speed: 0, travelled: 0, blocked: 0, met: 0 };
 }
 
 /** The floor for a person at p: {z, slope}, or null when there is none near enough to stand on or step down to. */
@@ -27,6 +28,7 @@ const usable = (g, person) => g && g.slope >= person.walkSlope;
 
 /** One fixed step. `wish` is the wanted plan velocity in m/s. */
 export function stepBody(world, body, wish, dt = STEP_TIME) {
+  world.met = 0;
   const { person, pos } = body, k = ease(11, dt);
   body.vel[0] += (wish[0] - body.vel[0]) * k; body.vel[1] += (wish[1] - body.vel[1]) * k;
   const from = [pos[0], pos[1]], len = Math.hypot(body.vel[0], body.vel[1]) * dt, hops = Math.max(1, Math.ceil(len / HOP));
@@ -36,6 +38,8 @@ export function stepBody(world, body, wish, dt = STEP_TIME) {
   body.travelled += went;
   const wanted = Math.hypot(wish[0], wish[1]) * dt;
   body.blocked = wanted > 0.001 && went < wanted * 0.25 ? body.blocked + dt : 0;
+
+  body.met = world.met;
 
   const g = footing(world, pos, person);
   if (g && pos[2] <= g.z + person.step + 0.01) { pos[2] = g.z; body.fall = 0; body.grounded = true; }
@@ -64,12 +68,13 @@ function hop(world, body, dx, dy) {
   if (Math.abs(dx) > Math.abs(dy)) { if (!attempt(dx, 0)) attempt(0, dy); } else if (!attempt(0, dy)) attempt(dx, 0);
 }
 
-/** A place near p where the person fits and has a floor to use; null if there is none within 1.2 m. */
-export function findPlace(world, p, person) {
+/** A place near p where the person fits and has a floor to use, never a piece of furniture; null if there is none
+ *  within 1.2 m. `ok` may refuse a spot, to keep to the same room. */
+export function findPlace(world, p, person, ok = () => true) {
   for (let ring = 0; ring <= 12; ring++) for (let i = 0; i < (ring ? 12 : 1); i++) {
     const a = (i * Math.PI) / 6, q = [p[0] + Math.cos(a) * ring * 0.1, p[1] + Math.sin(a) * ring * 0.1, p[2]];
     const g = world.below(q[0], q[1], p[2] + 0.12, p[2] - 0.6);
-    if (!usable(g, person)) continue;
+    if (!usable(g, person) || g.kind === KIND.furniture || !ok(q)) continue;
     q[2] = g.z;
     if (world.free(q, person)) return q;
   }

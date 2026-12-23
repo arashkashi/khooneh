@@ -35,6 +35,8 @@ export class Lift {
     this.door = door ? [door[0][k], door[1][k]] : [mid - DOORWAY, mid + DOORWAY];
     this.at = Math.max(0, this.stops.findIndex((s) => s.elev === this.drawnAt));
     this.z = this.stops[this.at].elev; this.share = 0; this.phase = 'idle'; this.queue = []; this.timer = 0; this.dir = 0;
+    this.ready = () => true;       // may a level be shown? The doors wait for it (the page sets this while parts load)
+    this.waiting = false;
   }
 
   get open() { return smooth(this.share); }
@@ -82,6 +84,8 @@ export class Lift {
     const blocked = this.inDoorway(person.pos, person.radius), inside = this.inCar(person.pos);
     switch (this.phase) {
       case 'opening':
+        this.waiting = this.share === 0 && !this.ready(this.level);
+        if (this.waiting) return null;
         this.share = Math.min(1, this.share + dt / DOOR_TIME);
         if (this.share === 1) { this.phase = 'open'; this.timer = DWELL; }
         return null;

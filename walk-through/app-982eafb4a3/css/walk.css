@@ -77,6 +77,11 @@ main:has(#error.early) .lang{display:none}
 #tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #map{left:var(--edge);bottom:var(--foot);background:rgba(23,29,28,.42);border-radius:10px;padding:6px;line-height:0}
 #note{top:22%;left:50%;transform:translateX(-50%);background:rgba(23,29,28,.82);color:#fff;border-radius:9px;padding:.5em 1em;max-width:min(420px,86vw);text-align:center}
+#busy{top:calc(var(--edge) + 58px);left:50%;transform:translateX(-50%);background:var(--glass);border-radius:9px;padding:.45em 1em;display:flex;gap:.6em;align-items:center;white-space:nowrap;font-weight:600}
+#busy i,#cover i{width:16px;height:16px;border-radius:50%;border:2.5px solid var(--line);border-top-color:var(--accent);animation:turn .9s linear infinite;flex:none}
+@keyframes turn{to{transform:rotate(1turn)}}
+#cover{position:fixed;inset:0;display:grid;place-items:center;background:rgba(23,29,28,.62)}
+#cover p{background:var(--bg);border-radius:12px;padding:.9em 1.4em;display:flex;gap:.7em;align-items:center;font-weight:600}
 #act{left:12px;right:12px;bottom:calc(var(--foot) + 14px);display:grid;justify-items:center;gap:10px}
 #b-act{background:var(--glass);border:0;border-radius:10px;padding:.55em 1.05em;min-height:46px;display:flex;gap:.6em;align-items:center;font-weight:600;white-space:nowrap}
 #b-act:hover{background:#fff}
@@ -86,6 +91,14 @@ main:has(#error.early) .lang{display:none}
 #lift-floors button:hover{border-color:var(--accent)}
 #lift-floors button[aria-current=true]{background:var(--accent-soft);border-color:var(--accent)}
 #lift-floors button.asked{background:var(--accent);border-color:var(--accent);color:#fff}
+#lift-floors b{font-size:1.15em;min-width:1.6em}
+#lift-floors.many{display:grid;grid-template-columns:repeat(2,minmax(150px,1fr));gap:6px}
+#lift-floors.many button{justify-content:flex-start;text-align:start;padding-block:.2em;min-height:46px;line-height:1.25}
+#lift-floors.many button span{flex:1}
+#map canvas{display:block;margin:auto}
+#floors{display:flex;justify-content:center;gap:2px;margin:6px 0 0;line-height:1.3}
+#floors span{flex:1 1 0;text-align:center;font-size:.74rem;font-weight:600;color:#fff;border-radius:4px;padding:1px 2px;white-space:nowrap}
+#floors .here{background:var(--accent)}
 #lift-doors{display:flex;gap:16px}
 #lift-doors button{background:none;border:0;color:var(--accent);min-height:36px;text-decoration:underline;text-underline-offset:3px}
 #lift-doors button:has(kbd){text-decoration:none}
@@ -106,6 +119,10 @@ main:has(#error.early) .lang{display:none}
 .cols{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:26px;padding:18px 22px 22px;overflow:auto;overscroll-behavior:contain}
 .cols section{min-width:0;display:grid;gap:16px;align-content:start}
 #places{display:grid;gap:4px}
+#places details{border:1px solid var(--line);border-radius:10px;background:#fff}
+#places summary{padding:.5em .8em;font-weight:600;min-height:42px;cursor:pointer}
+#places details button{border-width:1px 0 0;border-radius:0;width:100%}
+#places button small{color:var(--muted);float:inline-end;font-size:.82rem}
 #places h4{margin:.5em 0 .1em;font-size:.84rem;font-weight:600;color:var(--muted)}
 #places h4:first-child{margin-top:0}
 #places button{text-align:start;background:#fff;border:1px solid var(--line);border-radius:8px;padding:.45em .8em;min-height:42px}
@@ -125,6 +142,7 @@ label.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--accent)
 @media (pointer:coarse){.keys,#b-act kbd,#lift-floors kbd,#lift-doors kbd,.help h3{display:none}.touch{display:block}#b-run{display:block}}
 @media (max-width:900px){.cols{grid-template-columns:1fr 1fr}.help{grid-column:1/-1}.help .keys{grid-template-columns:auto 1fr auto 1fr}}
 @media (max-width:620px){
+  #busy{top:calc(var(--edge) + 96px)}
   .sheet{margin:auto 0 0;border-radius:16px 16px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));gap:13px}
   .sheet h1{font-size:1.4rem}[lang=fa] .sheet h1{font-size:1.32rem}
   .cols{grid-template-columns:1fr;padding:14px 16px 20px}#menu header{padding:12px 16px}

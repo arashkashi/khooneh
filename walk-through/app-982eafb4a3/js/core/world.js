@@ -6,6 +6,9 @@
 // never shake it.
 
 const CELL = 0.5;
+/** What a solid is, from the first word of its name in collision.glb. Only these two are treated differently: nobody is
+ *  ever put down on furniture, and a `stop` is where the model ends, which the page says in words. */
+export const KIND = { other: 0, furniture: 1, stop: 2 };
 
 function closestOnTriangle(px, py, pz, t, o, out) {
   // Ericson, Real-Time Collision Detection, 5.1.5
@@ -61,10 +64,13 @@ function lineToTriangle(x, y, z0, z1, t, o, best) {
 }
 
 export class World {
-  constructor(triangles) {
-    this.t = triangles;
+  /** solids: the triangles, or {triangles, kinds} as planSolids() gives them. */
+  constructor(solids) {
+    const triangles = solids.triangles || solids;
+    this.t = triangles; this.kinds = solids.kinds || new Uint8Array(triangles.length / 9); this.met = 0;
     this.count = triangles.length / 9;
     this.n = new Float32Array(this.count * 3);
+    this.lo = new Float32Array(this.count); this.hi = new Float32Array(this.count);
     this.cells = new Map();
     this.seen = new Uint32Array(this.count);
     this.stamp = 0;
@@ -81,6 +87,7 @@ export class World {
     if (len < 1e-10) return;
     this.n.set([nx / len, ny / len, nz / len], i * 3);
     const lo = [0, 1, 2].map((k) => Math.min(t[o + k], t[o + 3 + k], t[o + 6 + k])), hi = [0, 1, 2].map((k) => Math.max(t[o + k], t[o + 3 + k], t[o + 6 + k]));
+    this.lo[i] = lo[2]; this.hi[i] = hi[2];
     for (let k = 0; k < 3; k++) { this.min[k] = Math.min(this.min[k], lo[k]); this.max[k] = Math.max(this.max[k], hi[k]); }
     for (let cx = Math.floor(lo[0] / CELL); cx <= Math.floor(hi[0] / CELL); cx++) for (let cy = Math.floor(lo[1] / CELL); cy <= Math.floor(hi[1] / CELL); cy++) {
       const key = cx * 100003 + cy, list = this.cells.get(key);
@@ -103,9 +110,10 @@ export class World {
 
   /** The highest surface straight below (x, y) between zTop and zLow: {z, slope (cosine)} or null. */
   below(x, y, zTop, zLow) {
-    let z = -Infinity, slope = 1;
+    let z = -Infinity, slope = 1, kind = 0;
     const t = this.t;
     this.near(x, y, x, y, (i) => {
+      if (this.hi[i] < zLow || this.lo[i] > zTop) return;
       const nz = this.n[i * 3 + 2];
       if (Math.abs(nz) < 0.02) return;
       const o = i * 9, x0 = t[o], y0 = t[o + 1], ux = t[o + 3] - x0, uy = t[o + 4] - y0, vx = t[o + 6] - x0, vy = t[o + 7] - y0, det = ux * vy - uy * vx;
@@ -113,14 +121,14 @@ export class World {
       if (a < -1e-5 || b < -1e-5 || a + b > 1 + 1e-5) return;
       const h = t[o + 2] + a * (t[o + 5] - t[o + 2]) + b * (t[o + 8] - t[o + 2]);
       // Of two surfaces at the same height (a ramp's end on a floor) the flatter one counts.
-      if (h <= zTop && h >= zLow && (h > z + 1e-3 || (h > z - 1e-3 && Math.abs(nz) > slope))) { z = Math.max(z, h); slope = Math.abs(nz); }
+      if (h <= zTop && h >= zLow && (h > z + 1e-3 || (h > z - 1e-3 && Math.abs(nz) > slope))) { z = Math.max(z, h); slope = Math.abs(nz); kind = this.kinds[i]; }
     });
     for (const m of this.movers.values()) {
       if (!m.floor || m.z1 > zTop || m.z1 < zLow || m.z1 < z) continue;
       const [lx, ly] = toBox(m, x, y);
-      if (Math.abs(lx) <= m.hx && Math.abs(ly) <= m.hy) { z = m.z1; slope = 1; }
+      if (Math.abs(lx) <= m.hx && Math.abs(ly) <= m.hy) { z = m.z1; slope = 1; kind = 0; }
     }
-    return z === -Infinity ? null : { z, slope };
+    return z === -Infinity ? null : { z, slope, kind };
   }
 
   /** Pushes the capsule {radius, step, height, walkSlope} standing at p out of everything; p changes in place. Returns true if touched. */
@@ -131,9 +139,9 @@ export class World {
       let moved = false;
       const z0 = p[2] + body.step + r, z1 = Math.max(z0, p[2] + body.height - r), limit = p[2] + body.step + 0.02;
       this.near(p[0] - r, p[1] - r, p[0] + r, p[1] + r, (i) => {
+        if (this.hi[i] < p[2] + body.step || this.lo[i] > p[2] + body.height) return;
         const nz = Math.abs(this.n[i * 3 + 2]), o = i * 9, t = this.t;
         if (nz > 0.999) { if (t[o + 2] < limit) return; } // a flat top low enough to step on, never an obstacle
-        if (Math.max(t[o + 2], t[o + 5], t[o + 8]) < p[2] + body.step || Math.min(t[o + 2], t[o + 5], t[o + 8]) > p[2] + body.height) return;
         lineToTriangle(p[0], p[1], z0, z1, t, o, best);
         if (best.d2 >= r * r - 1e-9) return;
         if (nz >= body.walkSlope && best.at < z0) return; // ground: below() deals with it
@@ -145,7 +153,7 @@ export class World {
           best.x = nx; best.y = ny;
         }
         const k = (r - d + 1e-4) / h;
-        p[0] += best.x * k; p[1] += best.y * k; moved = touched = true;
+        p[0] += best.x * k; p[1] += best.y * k; moved = touched = true; this.met |= 1 << this.kinds[i];
       });
       for (const m of this.movers.values()) if (m.solid && pushFromBox(p, body, m)) moved = touched = true;
       if (!moved) break;
@@ -158,9 +166,11 @@ export class World {
 
   /** How far a ray gets before it meets something: the distance, at most `far`. `dir` is a unit vector. */
   ray(from, dir, far) {
-    const t = this.t, [px, py, pz] = from, [dx, dy, dz] = dir;
+    this.hitKind = 0;
+    const t = this.t, zLow = Math.min(from[2], from[2] + dir[2] * far), zTop = Math.max(from[2], from[2] + dir[2] * far), [px, py, pz] = from, [dx, dy, dz] = dir;
     let hit = far;
     const test = (i) => {
+      if (this.hi[i] < zLow || this.lo[i] > zTop) return;
       const o = i * 9, e1x = t[o + 3] - t[o], e1y = t[o + 4] - t[o + 1], e1z = t[o + 5] - t[o + 2], e2x = t[o + 6] - t[o], e2y = t[o + 7] - t[o + 1], e2z = t[o + 8] - t[o + 2];
       const hx = dy * e2z - dz * e2y, hy = dz * e2x - dx * e2z, hz = dx * e2y - dy * e2x, det = e1x * hx + e1y * hy + e1z * hz;
       if (Math.abs(det) < 1e-12) return;
@@ -169,7 +179,7 @@ export class World {
       const qx = sy * e1z - sz * e1y, qy = sz * e1x - sx * e1z, qz = sx * e1y - sy * e1x, v = f * (dx * qx + dy * qy + dz * qz);
       if (v < 0 || u + v > 1) return;
       const s = f * (e2x * qx + e2y * qy + e2z * qz);
-      if (s > 1e-4 && s < hit) hit = s;
+      if (s > 1e-4 && s < hit) { hit = s; this.hitKind = this.kinds[i]; }
     };
     const ex = px + dx * far, ey = py + dy * far;
     this.near(Math.min(px, ex), Math.min(py, ey), Math.max(px, ex), Math.max(py, ey), test);

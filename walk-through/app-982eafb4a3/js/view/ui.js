@@ -1,5 +1,5 @@
 // Everything on the page that is not the 3D picture: start screen, texts in two languages, menu, buttons, messages.
-import { say, floorLabel } from '../core/words.js';
+import { say, floorLabel, floorCode, liftKeys } from '../core/words.js';
 import { shortName } from '../core/rooms.js';
 
 const $ = (s, root = document) => root.querySelector(s), $$ = (s, root = document) => [...root.querySelectorAll(s)];
@@ -14,7 +14,7 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 export class Ui {
   /** settings: {lang, person, light, view, quality, speed, map}. on: callbacks, see main.js. */
   constructor(settings, on) {
-    this.s = settings; this.on = on; this.state = {};
+    this.s = settings; this.on = on; this.state = {}; this.local = /^(127\.|localhost)/.test(location.hostname);
     this.canvas = $('#view'); this.stick = $('#stick'); this.mapBox = $('#map'); this.mapCanvas = $('#map canvas'); this.menu = $('#menu'); this.touching = matchMedia('(pointer: coarse)').matches;
     for (const box of $$('[data-people]')) for (const id of Object.keys(PICTURE)) {
       const l = el('label', { innerHTML: `<input type="radio" name="who-${box.dataset.people}" value="${id}"><svg viewBox="0 0 48 48" aria-hidden="true">${PICTURE[id]}</svg><b data-t="${id}"></b><small data-t="${id}Note"></small>` });
@@ -74,23 +74,44 @@ export class Ui {
   /** The parts of the menu that come from the building's own file. */
   building(data) {
     this.state.data = data; const { lang } = this.s, box = $('#places'), levels = [...data.levels].sort((a, b) => a.elev - b.elev); box.replaceChildren();
-    const levelOf = (p) => levels.filter((l) => l.elev <= p.pos[2] + 0.6).pop() || levels[0];
-    for (const l of levels) {
-      const here = data.places.filter((p) => levelOf(p) === l); if (!here.length) continue;
-      box.append(el('h4', { textContent: floorLabel(l, lang) }));
-      for (const p of here) { const b = el('button', { type: 'button', textContent: p[lang === 'fa' ? 'name_fa' : 'name_en'] || p.name_en }); b.addEventListener('click', () => this.on.place(p)); box.append(b); }
+    const levelOf = (p) => levels.filter((l) => l.elev <= p.pos[2] + 0.6).pop() || levels[0], fa = lang === 'fa';
+    // By home where the file says so, else by storey. With many groups each folds, and the one the person is in stays open.
+    const groups = new Map(), grouped = data.places.some((p) => p.group_en);
+    for (const p of grouped ? data.places : levels.flatMap((l) => data.places.filter((q) => levelOf(q) === l))) { const g = grouped ? (fa ? p.group_fa : p.group_en) || p.group_en || this.t('otherPlaces') : floorLabel(levelOf(p), lang); groups.set(g, [...(groups.get(g) || []), p]); }
+    let first = true; const fold = groups.size > 3;
+    for (const [g, here] of groups) {
+      const home = fold ? el('details', { open: first, name: 'places' }, el('summary', { textContent: g })) : box; first = false; if (fold) box.append(home); else box.append(el('h4', { textContent: g }));
+      for (const p of here) { const b = el('button', { type: 'button', textContent: p[lang === 'fa' ? 'name_fa' : 'name_en'] || p.name_en }); if (grouped) b.append(el('small', { textContent: this.code(levelOf(p)), dir: 'ltr' })); b.addEventListener('click', () => this.on.place(p)); home.append(b); }
     }
+  }
+
+  /** A storey's short sign, in the digits of the language. */
+  code(level) { const c = floorCode(level, this.state.data.levels); return this.s.lang !== 'fa' ? c : c === 'G' ? 'همکف' : c === 'R' ? 'بام' : c.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]); }
+
+  /** The strip of storeys under the map: which one this is. */
+  strip(level) {
+    const levels = [...this.state.data.levels].sort((a, b) => a.elev - b.elev), box = $('#floors'); box.hidden = levels.length < 2;
+    box.replaceChildren(...levels.map((l) => el('span', { textContent: this.code(l), className: l.id === level ? 'here' : '', dir: 'ltr' })));
   }
 
   begin() { $('#start').hidden = true; $('#hud').hidden = false; this.canvas.focus({ preventScroll: true }); }
   openMenu() { if (!this.menu.open) { this.menu.showModal(); $('#b-resume').focus(); } }
 
   fail(kind, fill = {}, detail = '') {
+    if (kind === 'errorMissing' && !this.local) kind = 'errorGone';                    // the family cannot run an exporter
     this.state.error = [kind, fill, detail]; $('#start').hidden = false; $('#hud').hidden = true; if (this.menu.open) this.menu.close();
     $('#ready').hidden = true; $('#error').hidden = false; $('#error-title').textContent = this.t('errorTitle'); $('#error-text').textContent = this.t(kind, fill);
-    const act = kind === 'errorMissing' ? el('a', { href: '?assets=assets-test', textContent: this.t('testScene') }) : el('button', { type: 'button', textContent: this.t('reload'), onclick: () => location.reload() });
+    const act = kind === 'errorMissing' && this.local ? el('a', { href: '?assets=assets-test', textContent: this.t('testScene') }) : el('button', { type: 'button', textContent: this.t('reload'), onclick: () => location.reload() });
     $('#error-act').replaceChildren(act); const d = $('#error details'); d.hidden = !detail; $('pre', d).textContent = detail;
   }
+
+  /** A small note that stays while a floor loads; null takes it away. */
+  busy(name, share) {
+    const n = $('#busy'), say1 = name ? this.t('loadingFloor', { x: name }) + ' ' + this.t('percent', { n: Math.round(share * 100) }) : '';
+    if (n.dataset.say !== say1) { n.dataset.say = say1; n.hidden = !name; $('span', n).textContent = say1; }
+  }
+  /** Covers the picture while a jump waits for its floor. */
+  cover(name) { const c = $('#cover'); c.hidden = !name; if (name) $('span', c).textContent = this.t('loadingFloor', { x: name }); }
 
   note(key, seconds = 3.2, fill = {}) {
     const n = $('#note'); n.textContent = this.t(key, fill); n.hidden = false; clearTimeout(this.noteOff); this.noteOff = setTimeout(() => { n.hidden = true; }, seconds * 1000);
@@ -99,6 +120,7 @@ export class Ui {
   /** Called a few times a second; touches the page only where something changed. */
   tell({ place, action, lift, inCar, held }) {
     const { lang } = this.s;
+    this.once('strip', place.level.id, () => this.strip(place.level.id));
     this.once('room', (place.room ? place.room.id : '-') + place.level.id, () => {
       const r = place.room, fa = r ? shortName(r.name_fa).head : say('fa', 'street'), en = r ? shortName(r.name_en).head : say('en', 'street');
       $('#room-fa').textContent = fa; $('#room-en').textContent = en; $('#floor').textContent = floorLabel(place.level, lang); this.mapCanvas.setAttribute('aria-label', this.t('map', { x: floorLabel(place.level, lang) + (r ? ', ' + (lang === 'fa' ? fa : en) : '') }));
@@ -111,7 +133,8 @@ export class Ui {
     this.once('lift', [lift.at, lift.phase, lift.queue.join(), held].join('|'), () => {
       const moving = lift.phase === 'moving', name = (s) => floorLabel(s, lang), asked = moving ? lift.at : lift.queue[0];
       $('#lift-say').textContent = held ? this.t('stepIn') : moving ? this.t('goingTo', { x: name(lift.stops[lift.at]) }) : asked !== undefined ? this.t('goingTo', { x: name(lift.stops[asked]) }) : this.t('chooseFloor');
-      $('#lift-floors').replaceChildren(...lift.stops.map((s, i) => { const b = el('button', { type: 'button', className: i === asked ? 'asked' : '', onclick: () => this.on.lift(s.level) }, el('kbd', { textContent: String(i + 1) }), el('span', { textContent: name(s) })); if (i === lift.at && !moving) b.setAttribute('aria-current', 'true'); return b; }));
+      const keys = liftKeys(lift.stops, this.state.data.levels), many = lift.stops.length > 4, order = lift.stops.map((s, i) => [s, i]); if (many) order.sort((a, b) => b[0].elev - a[0].elev); $('#lift-floors').className = many ? 'many' : '';   // the highest on top, as in a lift
+      $('#lift-floors').replaceChildren(...order.map(([s, i]) => { const b = el('button', { type: 'button', className: i === asked ? 'asked' : '', onclick: () => this.on.lift(s.level) }, ...(this.code(s) === name(s) ? [] : [el('b', { textContent: this.code(s), dir: 'ltr' })]), el('span', { textContent: name(s) }), el('kbd', { textContent: String(keys[i]) })); if (i === lift.at && !moving) b.setAttribute('aria-current', 'true'); return b; }));
       $('#b-lopen').disabled = $('#b-lshut').disabled = moving;
     });
   }

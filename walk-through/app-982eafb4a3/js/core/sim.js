@@ -1,5 +1,5 @@
 // One walk without pictures: the person, the doors, the lift and the rooms together. The page draws it; the tests walk it.
-import { World } from './world.js';
+import { World, KIND } from './world.js';
 import { PEOPLE } from './people.js';
 import { makeBody, stepBody, placeBody, findPlace, STEP_TIME } from './body.js';
 import { Door } from './doors.js';
@@ -7,6 +7,7 @@ import { Lift } from './lift.js';
 import { Rooms } from './rooms.js';
 import { angleDelta, ease, lookFrom, wishDirection } from './coords.js';
 
+const STUCK = 2;       // seconds of pushing at nothing visible before a person is helped on
 const REACH = 1.6;      // the E key works on a door or a call button this near
 
 export class Sim {
@@ -17,6 +18,9 @@ export class Sim {
     this.doors = data.doors.map((d) => new Door(d));
     this.lift = data.lift ? new Lift(data) : null;
     this.floor = Math.min(...data.levels.map((l) => l.elev), this.world.min[2]) - 2;
+    this.ready = () => true;   // may a level be shown yet? The page answers while the building's parts load
+    this.sees = (from, dir, far) => this.world.ray(from, dir, far);   // the page looks at what is drawn instead
+    this.waiting = null; this.endNote = 0;
     this.events = []; this.rest = 0; this.liftWas = null;
     for (const d of this.doors) d.mount(this.world);
     if (this.lift) this.lift.mount(this.world);
@@ -63,8 +67,9 @@ export class Sim {
 
   /** Jump to {pos, look}. The place is given at the floor or at eye height; the feet go to the floor below it. */
   goTo(place) {
-    const [x, y, z] = place.pos, lv = this.rooms.level(z + 0.3);
-    const p = findPlace(this.world, [x, y, z], this.body.person) || findPlace(this.world, [x, y, lv.elev], this.body.person);
+    const [x, y, z] = place.pos, lv = this.rooms.level(z + 0.3), room = this.rooms.at([x, y, z + 0.3]), low = lv.floor ?? lv.elev, who = this.body.person;
+    const here = (q) => !room || room === this.rooms.at([q[0], q[1], z + 0.3]);
+    const p = findPlace(this.world, [x, y, z], who, here) || findPlace(this.world, [x, y, low], who, here) || findPlace(this.world, [x, y, z], who) || findPlace(this.world, [x, y, low], who);
     if (!p) return false;
     placeBody(this.body, p);
     if (place.look) { this.heading = this.facing = lookFrom(place.pos, place.look).heading; this.pitch = 0; }
@@ -119,6 +124,35 @@ export class Sim {
     return this.events;
   }
 
+  /** On a stair the next storey may still be loading: nobody walks up into an empty one, they wait where they are. */
+  waitFor(was) {
+    const level = this.rooms.level(this.body.pos[2]).id;
+    if (level === this.rooms.level(was[2]).id || this.ready(level)) { if (this.waiting && this.ready(this.waiting)) this.waiting = null; return; }
+    this.waiting = level; this.body.pos = was; this.body.vel = [0, 0]; this.body.fall = 0; this.body.blocked = 0;
+  }
+
+  /** Somebody has pushed for two seconds against nothing they can see: puts them half a step further on, if there is a
+   *  floor at about the same height, room for the body, and nothing in sight or at the model's end in between. */
+  unstick(wx, wy) {
+    const { body, world } = this, who = body.person, p = body.pos, a0 = Math.atan2(wy, wx), rise = Math.max(who.step, who.id === 'wheelchair' ? 0 : 0.27);
+    body.blocked = STUCK - 1;                                   // and again only after another second
+    for (const far of [0.2, 0.35, 0.5, 0.65]) for (const turn of [0, 0.4, -0.4, 0.85, -0.85, 1.3, -1.3]) {
+      const c = Math.cos(a0 + turn), s = Math.sin(a0 + turn), q = [p[0] + c * far, p[1] + s * far, p[2]], g = world.below(q[0], q[1], p[2] + rise, p[2] - rise);
+      if (!g || g.slope < who.walkSlope || g.kind === KIND.furniture) continue;
+      q[2] = g.z;
+      if (!world.free(q, who)) continue;
+      const clear = [0.3, 0.6, 0.92].every((h) => [-0.7, 0, 0.7].every((side) => {
+        const from = [p[0] - s * side * who.radius, p[1] + c * side * who.radius, Math.max(p[2], q[2]) + who.height * h];
+        world.ray(from, [c, s, 0], far + who.radius); if (world.hitKind === KIND.stop) return false;
+        return this.sees(from, [c, s, 0], far + who.radius) >= far + who.radius - 1e-3;
+      }));
+      if (!clear) continue;
+      const eye = body.seenZ; body.pos = q; body.vel = [0, 0]; body.fall = 0; body.seenZ = eye; body.blocked = 0;
+      return true;
+    }
+    return false;
+  }
+
   tick(dt, input) {
     const { body, world } = this, person = this.person;
     for (const d of this.doors) {
@@ -135,8 +169,12 @@ export class Sim {
       if (riding) { body.pos[2] += this.lift.z - z; body.seenZ += this.lift.z - z; }
       if (e) this.events.push({ kind: 'lift', what: e, level: this.lift.level });
     }
-    const v = input.run ? body.person.run : body.person.walk, [wx, wy] = wishDirection(input.right || 0, input.forward || 0, this.heading);
+    const v = input.run ? body.person.run : body.person.walk, [wx, wy] = wishDirection(input.right || 0, input.forward || 0, this.heading), was = [...body.pos];
     stepBody(world, body, [wx * v, wy * v], dt);
+    if (!riding) this.waitFor(was);
+    const pushing = Math.hypot(wx, wy) > 0.3; this.endNote -= dt;
+    if (pushing && body.met & (1 << KIND.stop) && body.blocked > 0.2 && this.endNote <= 0) { this.endNote = 6; this.events.push({ kind: 'end' }); }
+    if (pushing && body.blocked > STUCK && !this.waiting && this.unstick(wx, wy)) this.events.push({ kind: 'unstuck' });
     if (riding) { body.pos[2] = this.lift.floorZ; body.fall = 0; body.grounded = true; } // whatever the shaft holds, the rider stays on the car's floor
     if (Math.hypot(wx, wy) > 0.05 && Math.hypot(body.vel[0], body.vel[1]) > 0.15) this.facing += angleDelta(this.facing, Math.atan2(body.vel[1], body.vel[0])) * ease(10, dt);
     else if (body.speed < 0.1) { // standing: the body follows once the head has turned well away
