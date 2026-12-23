@@ -3,6 +3,22 @@
  "design": "1405",
  "levels": [
   {
+   "id": "ai-minus2",
+   "name_en": "Level −2: plant room and stores only",
+   "name_fa": "تراز ‎−۲: فقط موتورخانه و انباری",
+   "elev": -6.52,
+   "floor": -6.495,
+   "clear": 2.82
+  },
+  {
+   "id": "ai-basement",
+   "name_en": "Basement: the residents' shared space and the court",
+   "name_fa": "زیرزمین: فضای مشترک ساکنان و گودال باغچه",
+   "elev": -3.4,
+   "floor": -3.375,
+   "clear": 3.1
+  },
+  {
    "id": "ai-ground",
    "name_en": "Ground: cars, and a walkway from street to yard",
    "name_fa": "همکف: خودروها و راه پیاده از خیابان تا حیاط",
@@ -17,9 +33,527 @@
    "elev": 2.96,
    "floor": 2.985,
    "clear": 3.1
+  },
+  {
+   "id": "ai-second",
+   "name_en": "Second floor: the caretaker, and the lower floor of the small duplex",
+   "name_fa": "طبقهٔ دوم: سرایدار، و طبقهٔ پایین دوبلکس کوچک",
+   "elev": 6.36,
+   "floor": 6.385,
+   "clear": 3.1
+  },
+  {
+   "id": "ai-third",
+   "name_en": "Third floor: the big home's children's floor, and the small duplex's bedroom",
+   "name_fa": "طبقهٔ سوم: طبقهٔ بچه‌های خانهٔ بزرگ، و اتاق خواب دوبلکس کوچک",
+   "elev": 9.76,
+   "floor": 9.785,
+   "clear": 3.1
+  },
+  {
+   "id": "ai-fourth",
+   "name_en": "Fourth floor: the big home's living floor, about 2.92 m clear",
+   "name_fa": "طبقهٔ چهارم: طبقهٔ زندگی خانهٔ بزرگ، ارتفاع آزاد حدود ۲٫۹۲ متر",
+   "elev": 13.16,
+   "floor": 13.185,
+   "clear": 3.1
+  },
+  {
+   "id": "ai-roof",
+   "name_en": "Roof kitchen garden for every home",
+   "name_fa": "بام باغچهٔ خوراکی برای همهٔ واحدها",
+   "elev": 16.56,
+   "floor": 16.585,
+   "clear": 20.0
   }
  ],
  "rooms": [
+  {
+   "id": "stair",
+   "level": "ai-minus2",
+   "kind": "circulation",
+   "name_en": "shared stair, down to the plant room",
+   "name_fa": "پلهٔ مشترک، تا موتورخانه",
+   "label_en": "shared stair",
+   "label_fa": "پلهٔ مشترک",
+   "rects": [
+    [
+     7.95,
+     0.3,
+     10.25,
+     5.3
+    ]
+   ],
+   "area": 11.5
+  },
+  {
+   "id": "lift",
+   "level": "ai-minus2",
+   "kind": "circulation",
+   "name_en": "lift",
+   "name_fa": "آسانسور",
+   "label_en": "lift",
+   "label_fa": "آسانسور",
+   "rects": [
+    [
+     7.95,
+     5.3,
+     10.25,
+     7.3
+    ]
+   ],
+   "area": 4.6
+  },
+  {
+   "id": "landing",
+   "level": "ai-minus2",
+   "kind": "circulation",
+   "name_en": "landing",
+   "name_fa": "پاگرد",
+   "label_en": "landing",
+   "label_fa": "پاگرد",
+   "rects": [
+    [
+     6.6,
+     3.4,
+     7.95,
+     7.6
+    ]
+   ],
+   "area": 5.67
+  },
+  {
+   "id": "R3",
+   "level": "ai-minus2",
+   "kind": "service",
+   "name_en": "riser R3",
+   "name_fa": "رایزر ۳",
+   "label_en": "riser R3",
+   "label_fa": "رایزر ۳",
+   "rects": [
+    [
+     5.7,
+     6.8,
+     6.6,
+     7.6
+    ]
+   ],
+   "area": 0.72
+  },
+  {
+   "id": "w-plant",
+   "level": "ai-minus2",
+   "kind": "service",
+   "name_en": "plant room: the central condensing boiler (its flue up riser R1 to above the stair-house roof), water tanks and pumps, the 15 m³ rain tank for the roof garden, sump pump with alarm",
+   "name_fa": "موتورخانه: دیگ چگالشی مرکزی (دودکشش از رایزر R1 تا بالای بام خرپشته)، منبع و پمپ آب، مخزن ۱۵ مترمکعبی آب باران برای باغ بام، پمپ کف‌کش با هشدار",
+   "label_en": "plant room",
+   "label_fa": "موتورخانه",
+   "rects": [
+    [
+     0.25,
+     0.3,
+     7.95,
+     3.4
+    ]
+   ],
+   "area": 23.87
+  },
+  {
+   "id": "w-stores",
+   "level": "ai-minus2",
+   "kind": "storage",
+   "name_en": "stores: one locked cage per home, and one for shared things",
+   "name_fa": "انباری: یک قفسهٔ قفل‌دار برای هر خانه و یکی برای وسایل مشترک",
+   "label_en": "stores",
+   "label_fa": "انباری",
+   "rects": [
+    [
+     0.25,
+     3.4,
+     6.6,
+     7.6
+    ]
+   ],
+   "area": 26.67
+  },
+  {
+   "id": "stair",
+   "level": "ai-basement",
+   "kind": "circulation",
+   "name_en": "shared stair, window to the morning",
+   "name_fa": "پلهٔ مشترک، پنجره رو به صبح",
+   "label_en": "shared stair",
+   "label_fa": "پلهٔ مشترک",
+   "rects": [
+    [
+     7.95,
+     0.3,
+     10.25,
+     5.3
+    ]
+   ],
+   "area": 11.5
+  },
+  {
+   "id": "lift",
+   "level": "ai-basement",
+   "kind": "circulation",
+   "name_en": "lift, 1100 × 1400 mm car, rescue device",
+   "name_fa": "آسانسور با کابین ۱۱۰۰ × ۱۴۰۰ و سیستم نجات",
+   "label_en": "lift",
+   "label_fa": "آسانسور با کابین ۱۱۰۰ × ۱۴۰۰ و سیستم نجات",
+   "rects": [
+    [
+     7.95,
+     5.3,
+     10.25,
+     7.3
+    ]
+   ],
+   "area": 4.6
+  },
+  {
+   "id": "landing",
+   "level": "ai-basement",
+   "kind": "circulation",
+   "name_en": "landing with a seat",
+   "name_fa": "پاگرد با نیمکت",
+   "label_en": "landing with a seat",
+   "label_fa": "پاگرد با نیمکت",
+   "rects": [
+    [
+     6.6,
+     3.4,
+     7.95,
+     7.3
+    ]
+   ],
+   "area": 5.27
+  },
+  {
+   "id": "R1",
+   "level": "ai-basement",
+   "kind": "service",
+   "name_en": "supply riser R1",
+   "name_fa": "رایزر تأمین",
+   "label_en": "supply riser R1",
+   "label_fa": "رایزر تأمین",
+   "rects": [
+    [
+     9.4,
+     7.3,
+     10.25,
+     9.4
+    ]
+   ],
+   "area": 1.78
+  },
+  {
+   "id": "R2",
+   "level": "ai-basement",
+   "kind": "service",
+   "name_en": "main drain riser R2",
+   "name_fa": "رایزر اصلی فاضلاب",
+   "label_en": "main drain riser R2",
+   "label_fa": "رایزر اصلی فاضلاب",
+   "rects": [
+    [
+     0.25,
+     7.95,
+     1.0,
+     8.8
+    ]
+   ],
+   "area": 0.64
+  },
+  {
+   "id": "R3",
+   "level": "ai-basement",
+   "kind": "service",
+   "name_en": "riser R3",
+   "name_fa": "رایزر ۳",
+   "label_en": "riser R3",
+   "label_fa": "رایزر ۳",
+   "rects": [
+    [
+     5.7,
+     6.8,
+     6.6,
+     7.6
+    ]
+   ],
+   "area": 0.72
+  },
+  {
+   "id": "w-gym",
+   "level": "ai-basement",
+   "kind": "living",
+   "name_en": "gym for residents, lit and ventilated, no window; the folded table tennis table in its east corner",
+   "name_fa": "باشگاه کوچک ساکنان، با نور و تهویه، بی‌پنجره؛ میز پینگ‌پنگ تاشده در گوشهٔ شرقی آن",
+   "label_en": "gym for residents",
+   "label_fa": "باشگاه کوچک ساکنان",
+   "rects": [
+    [
+     0.25,
+     0.3,
+     7.95,
+     3.4
+    ]
+   ],
+   "area": 23.87
+  },
+  {
+   "id": "w-changing",
+   "level": "ai-basement",
+   "kind": "bath",
+   "name_en": "wet room: WC, small basin and a level shower; its extract duct through W-X3 into riser R1 and up to the roof",
+   "name_fa": "سرویس خیس: توالت، روشویی کوچک و دوش هم‌سطح؛ کانال هواکشش از دیوار W-X3 به رایزر R1 و تا بام",
+   "label_en": "wet room",
+   "label_fa": "سرویس خیس",
+   "rects": [
+    [
+     8.75,
+     9.4,
+     10.25,
+     11.55
+    ]
+   ],
+   "area": 3.23
+  },
+  {
+   "id": "w-mid",
+   "level": "ai-basement",
+   "kind": "living",
+   "name_en": "open middle: one free floor from the gym to the shared room, the west wall clear, kept for what comes next; the table tennis table rolls in from the gym, the event chairs come from the store bay",
+   "name_fa": "میانهٔ باز: یک کف آزاد از باشگاه تا اتاق مشترک، دیوار غربی خالی، برای کاربری‌های آینده؛ میز پینگ‌پنگ از باشگاه و صندلی‌های مراسم از تورفتگی انبار می‌آیند",
+   "label_en": "open middle",
+   "label_fa": "میانهٔ باز",
+   "rects": [
+    [
+     0.25,
+     3.4,
+     6.6,
+     9.4
+    ]
+   ],
+   "area": 38.1
+  },
+  {
+   "id": "w-foyer",
+   "level": "ai-basement",
+   "kind": "hall",
+   "name_en": "foyer from the lift, on the line to the tree",
+   "name_fa": "پیش‌ورودی از آسانسور، روی خط دید تا درخت",
+   "label_en": "foyer from the lift",
+   "label_fa": "پیش‌ورودی از آسانسور",
+   "rects": [
+    [
+     6.6,
+     7.3,
+     7.95,
+     9.4
+    ]
+   ],
+   "area": 2.84
+  },
+  {
+   "id": "w-store",
+   "level": "ai-basement",
+   "kind": "storage",
+   "name_en": "store bay off the foyer: about 40 stacked chairs for gatherings",
+   "name_fa": "تورفتگی انبار کنار پیش‌ورودی: حدود ۴۰ صندلی روی هم برای مراسم",
+   "label_en": "store bay off the foyer",
+   "label_fa": "تورفتگی انبار کنار پیش‌ورودی",
+   "rects": [
+    [
+     7.95,
+     7.3,
+     9.4,
+     9.4
+    ]
+   ],
+   "area": 3.05
+  },
+  {
+   "id": "w-room",
+   "level": "ai-basement",
+   "kind": "living",
+   "name_en": "shared room: open floor, to be decided; glass onto the garden pocket and through it to the birch",
+   "name_fa": "اتاق مشترک: کف باز، کاربری بعداً؛ شیشه رو به باغچهٔ درونی و از آن تا توس",
+   "label_en": "shared room",
+   "label_fa": "اتاق مشترک",
+   "rects": [
+    [
+     0.25,
+     9.4,
+     8.75,
+     12.0
+    ]
+   ],
+   "area": 22.1
+  },
+  {
+   "id": "w-room-se",
+   "level": "ai-basement",
+   "kind": "living",
+   "name_en": "the shared room's floor south of the wet room, open to the east bay",
+   "name_fa": "کف اتاق مشترک جنوب سرویس، باز به بخش شرقی",
+   "label_en": "the shared room's floor south of the wet room",
+   "label_fa": "کف اتاق مشترک جنوب سرویس",
+   "rects": [
+    [
+     8.75,
+     11.55,
+     10.25,
+     12.0
+    ]
+   ],
+   "area": 0.67
+  },
+  {
+   "id": "w-tea",
+   "level": "ai-basement",
+   "kind": "kitchen",
+   "name_en": "tea corner: a counter with a sink under the court glass, a small fridge, shelves behind a curtain",
+   "name_fa": "گوشهٔ چای: پیشخوان با سینک زیر شیشهٔ گودال، یخچال کوچک، قفسه پشت پرده",
+   "label_en": "tea corner",
+   "label_fa": "گوشهٔ چای",
+   "rects": [
+    [
+     0.25,
+     12.0,
+     2.55,
+     14.0
+    ]
+   ],
+   "area": 4.6
+  },
+  {
+   "id": "w-room-w",
+   "level": "ai-basement",
+   "kind": "living",
+   "name_en": "west bay of the shared room: open floor beside the tea corner; glass to the court and the garden pocket",
+   "name_fa": "بخش غربی اتاق مشترک: کف باز کنار گوشهٔ چای؛ شیشه رو به گودال و باغچهٔ درونی",
+   "label_en": "west bay of the shared room",
+   "label_fa": "بخش غربی اتاق مشترک",
+   "rects": [
+    [
+     2.55,
+     12.0,
+     3.55,
+     14.0
+    ]
+   ],
+   "area": 2.0
+  },
+  {
+   "id": "w-room-e",
+   "level": "ai-basement",
+   "kind": "living",
+   "name_en": "east bay of the shared room: open floor and the door to the court",
+   "name_fa": "بخش شرقی اتاق مشترک: کف باز و در گودال",
+   "label_en": "east bay of the shared room",
+   "label_fa": "بخش شرقی اتاق مشترک",
+   "rects": [
+    [
+     7.45,
+     12.0,
+     10.25,
+     14.0
+    ]
+   ],
+   "area": 5.6
+  },
+  {
+   "id": "w-green",
+   "level": "ai-basement",
+   "kind": "green",
+   "name_en": "garden pocket: the court's planting running into −1, glass on three sides, open to the court",
+   "name_fa": "باغچهٔ درونی: کاشت گودال که به درون زیرزمین می‌رود، شیشه در سه سو، رو به گودال باز",
+   "label_en": "garden pocket",
+   "label_fa": "باغچهٔ درونی",
+   "rects": [
+    [
+     3.55,
+     12.0,
+     7.45,
+     14.2
+    ]
+   ],
+   "area": 8.58
+  },
+  {
+   "id": "sunken-garden",
+   "level": "ai-basement",
+   "kind": "green",
+   "name_en": "sunken court with the silver birch, floor at −3.40, paving falling to −3.48",
+   "name_fa": "گودال باغچه با درخت توس، کف ‎−۳٫۴۰ با شیب تا ‎−۳٫۴۸",
+   "label_en": "sunken court with the silver birch",
+   "label_fa": "گودال باغچه با درخت توس",
+   "rects": [
+    [
+     0.25,
+     14.2,
+     7.8,
+     19.7
+    ]
+   ],
+   "area": 41.52
+  },
+  {
+   "id": "court-tree",
+   "level": "ai-basement",
+   "kind": "green",
+   "name_en": "tree pit for the silver birch, on natural ground",
+   "name_fa": "گودال درخت توس، روی خاک طبیعی",
+   "label_en": "tree pit for the silver birch",
+   "label_fa": "گودال درخت توس",
+   "rects": [
+    [
+     4.1,
+     16.45,
+     6.9,
+     19.25
+    ]
+   ],
+   "area": 7.84
+  },
+  {
+   "id": "court-basin",
+   "level": "ai-basement",
+   "kind": "outdoor",
+   "name_en": "raised stone basin outside the glass",
+   "name_fa": "حوض سنگی بالاآمده بیرون شیشه",
+   "label_en": "raised stone basin outside the glass",
+   "label_fa": "حوض سنگی بالاآمده بیرون شیشه",
+   "rects": [
+    [
+     1.05,
+     14.35,
+     3.45,
+     15.35
+    ]
+   ],
+   "area": 2.4
+  },
+  {
+   "id": "garden-stair",
+   "level": "ai-basement",
+   "kind": "outdoor",
+   "name_en": "two-flight stair down from the bridge, landing beside the doors",
+   "name_fa": "پلهٔ دوبازو از پل، با پاگرد کنار درها",
+   "label_en": "two-flight stair down from the bridge",
+   "label_fa": "پلهٔ دوبازو از پل",
+   "rects": [
+    [
+     7.8,
+     14.2,
+     10.25,
+     19.7
+    ]
+   ],
+   "area": 13.48
+  },
   {
    "id": "stair",
    "level": "ai-ground",
@@ -721,9 +1255,2007 @@
     ]
    ],
    "area": 7.2
+  },
+  {
+   "id": "stair",
+   "level": "ai-second",
+   "kind": "circulation",
+   "name_en": "shared stair, window to the morning",
+   "name_fa": "پلهٔ مشترک، پنجره رو به صبح",
+   "label_en": "shared stair",
+   "label_fa": "پلهٔ مشترک",
+   "rects": [
+    [
+     7.95,
+     0.3,
+     10.25,
+     5.3
+    ]
+   ],
+   "area": 11.5
+  },
+  {
+   "id": "lift",
+   "level": "ai-second",
+   "kind": "circulation",
+   "name_en": "lift, 1100 × 1400 mm car, rescue device",
+   "name_fa": "آسانسور با کابین ۱۱۰۰ × ۱۴۰۰ و سیستم نجات",
+   "label_en": "lift",
+   "label_fa": "آسانسور با کابین ۱۱۰۰ × ۱۴۰۰ و سیستم نجات",
+   "rects": [
+    [
+     7.95,
+     5.3,
+     10.25,
+     7.3
+    ]
+   ],
+   "area": 4.6
+  },
+  {
+   "id": "landing",
+   "level": "ai-second",
+   "kind": "circulation",
+   "name_en": "landing with a seat",
+   "name_fa": "پاگرد با نیمکت",
+   "label_en": "landing with a seat",
+   "label_fa": "پاگرد با نیمکت",
+   "rects": [
+    [
+     6.6,
+     3.4,
+     7.95,
+     7.3
+    ]
+   ],
+   "area": 5.27
+  },
+  {
+   "id": "R1",
+   "level": "ai-second",
+   "kind": "service",
+   "name_en": "supply riser R1",
+   "name_fa": "رایزر تأمین",
+   "label_en": "supply riser R1",
+   "label_fa": "رایزر تأمین",
+   "rects": [
+    [
+     9.4,
+     7.3,
+     10.25,
+     9.4
+    ]
+   ],
+   "area": 1.78
+  },
+  {
+   "id": "R2",
+   "level": "ai-second",
+   "kind": "service",
+   "name_en": "main drain riser R2",
+   "name_fa": "رایزر اصلی فاضلاب",
+   "label_en": "main drain riser R2",
+   "label_fa": "رایزر اصلی فاضلاب",
+   "rects": [
+    [
+     0.25,
+     7.95,
+     1.0,
+     8.8
+    ]
+   ],
+   "area": 0.64
+  },
+  {
+   "id": "R3",
+   "level": "ai-second",
+   "kind": "service",
+   "name_en": "riser R3",
+   "name_fa": "رایزر ۳",
+   "label_en": "riser R3",
+   "label_fa": "رایزر ۳",
+   "rects": [
+    [
+     6.0,
+     7.3,
+     6.65,
+     8.2
+    ]
+   ],
+   "area": 0.58
+  },
+  {
+   "id": "c-bed",
+   "level": "ai-second",
+   "kind": "bedroom",
+   "name_en": "couple bedroom",
+   "name_fa": "اتاق خواب زوج",
+   "label_en": "couple bedroom",
+   "label_fa": "اتاق خواب زوج",
+   "rects": [
+    [
+     0.25,
+     0.3,
+     4.37,
+     3.4
+    ]
+   ],
+   "area": 12.77
+  },
+  {
+   "id": "c-hall",
+   "level": "ai-second",
+   "kind": "living",
+   "name_en": "family hall by the bedrooms and the bath",
+   "name_fa": "هال کنار اتاق خواب‌ها و حمام",
+   "label_en": "family hall by the bedrooms and the bath",
+   "label_fa": "هال کنار اتاق خواب‌ها و حمام",
+   "rects": [
+    [
+     2.9,
+     3.4,
+     4.75,
+     5.2
+    ]
+   ],
+   "area": 3.33
+  },
+  {
+   "id": "c-hall-s",
+   "level": "ai-second",
+   "kind": "living",
+   "name_en": "the hall by the kitchen's opening: the twin fridge and freezer on the bath wall, open to the living room",
+   "name_fa": "هال کنار دهانهٔ آشپزخانه: یخچال و فریزر دوقلو کنار دیوار حمام، باز به نشیمن",
+   "label_en": "the hall by the kitchen's opening",
+   "label_fa": "هال کنار دهانهٔ آشپزخانه",
+   "rects": [
+    [
+     2.9,
+     5.2,
+     4.75,
+     9.4
+    ]
+   ],
+   "area": 7.77
+  },
+  {
+   "id": "c-bath",
+   "level": "ai-second",
+   "kind": "bath",
+   "name_en": "bathroom: tub and a separate shower, washing machine",
+   "name_fa": "حمام: وان و دوش جدا، ماشین لباس‌شویی",
+   "label_en": "bathroom",
+   "label_fa": "حمام",
+   "rects": [
+    [
+     0.25,
+     3.4,
+     2.9,
+     6.4
+    ]
+   ],
+   "area": 7.95
+  },
+  {
+   "id": "c-room2",
+   "level": "ai-second",
+   "kind": "bedroom",
+   "name_en": "second room: a child, a guest or work, one bed",
+   "name_fa": "اتاق دوم: فرزند، مهمان یا کار، یک تخت",
+   "label_en": "second room",
+   "label_fa": "اتاق دوم",
+   "rects": [
+    [
+     4.37,
+     0.3,
+     7.95,
+     3.4
+    ]
+   ],
+   "area": 11.1
+  },
+  {
+   "id": "c-kitchen",
+   "level": "ai-second",
+   "kind": "kitchen",
+   "name_en": "kitchen beside the living room, over the first floor's store",
+   "name_fa": "آشپزخانه کنار نشیمن، روی انباری طبقهٔ اول",
+   "label_en": "kitchen beside the living room",
+   "label_fa": "آشپزخانه کنار نشیمن",
+   "rects": [
+    [
+     0.25,
+     6.4,
+     2.9,
+     9.4
+    ]
+   ],
+   "area": 7.95
+  },
+  {
+   "id": "c-entry",
+   "level": "ai-second",
+   "kind": "hall",
+   "name_en": "entry hall, shoes off at the door",
+   "name_fa": "راهروی ورودی، کفش دم در",
+   "label_en": "entry hall",
+   "label_fa": "راهروی ورودی",
+   "rects": [
+    [
+     4.75,
+     3.4,
+     6.6,
+     7.3
+    ]
+   ],
+   "area": 7.21
+  },
+  {
+   "id": "c-living",
+   "level": "ai-second",
+   "kind": "living",
+   "name_en": "caretaker's living room on the yard",
+   "name_fa": "نشیمن سرایدار رو به حیاط",
+   "label_en": "caretaker's living room on the yard",
+   "label_fa": "نشیمن سرایدار رو به حیاط",
+   "rects": [
+    [
+     0.25,
+     9.4,
+     4.75,
+     14.0
+    ]
+   ],
+   "area": 20.7
+  },
+  {
+   "id": "d-wc",
+   "level": "ai-second",
+   "kind": "bath",
+   "name_en": "guest WC and basin by the entry",
+   "name_fa": "توالت و روشویی مهمان کنار ورودی",
+   "label_en": "guest WC and basin by the entry",
+   "label_fa": "توالت و روشویی مهمان کنار ورودی",
+   "rects": [
+    [
+     4.75,
+     7.3,
+     6.0,
+     9.4
+    ]
+   ],
+   "area": 2.63
+  },
+  {
+   "id": "d-entry",
+   "level": "ai-second",
+   "kind": "hall",
+   "name_en": "entry hall, shoes off at the door, the guest WC beside it",
+   "name_fa": "راهروی ورودی، کفش دم در، توالت مهمان کنارش",
+   "label_en": "entry hall",
+   "label_fa": "راهروی ورودی",
+   "rects": [
+    [
+     6.0,
+     7.3,
+     7.95,
+     9.4
+    ]
+   ],
+   "area": 4.1
+  },
+  {
+   "id": "d-nook",
+   "level": "ai-second",
+   "kind": "living",
+   "name_en": "work nook off the entry: a desk and shelves, out of the living room's way",
+   "name_fa": "گوشهٔ کار کنار ورودی: میز کار و قفسه، بیرون از راه نشیمن",
+   "label_en": "work nook off the entry",
+   "label_fa": "گوشهٔ کار کنار ورودی",
+   "rects": [
+    [
+     7.95,
+     7.3,
+     9.4,
+     9.25
+    ]
+   ],
+   "area": 2.83
+  },
+  {
+   "id": "d-spiral",
+   "level": "ai-second",
+   "kind": "circulation",
+   "name_en": "spiral stair up to the bedroom",
+   "name_fa": "پلهٔ گرد به اتاق خواب",
+   "label_en": "spiral stair up to the bedroom",
+   "label_fa": "پلهٔ گرد به اتاق خواب",
+   "rects": [
+    [
+     4.75,
+     9.4,
+     6.6,
+     11.2
+    ]
+   ],
+   "area": 3.33
+  },
+  {
+   "id": "d-dining",
+   "level": "ai-second",
+   "kind": "living",
+   "name_en": "dining, by the entry",
+   "name_fa": "ناهارخوری کنار ورودی",
+   "label_en": "dining",
+   "label_fa": "ناهارخوری کنار ورودی",
+   "rects": [
+    [
+     6.6,
+     9.4,
+     8.4,
+     11.2
+    ]
+   ],
+   "area": 3.24
+  },
+  {
+   "id": "d-living",
+   "level": "ai-second",
+   "kind": "living",
+   "name_en": "living room on the yard",
+   "name_fa": "نشیمن رو به حیاط",
+   "label_en": "living room on the yard",
+   "label_fa": "نشیمن رو به حیاط",
+   "rects": [
+    [
+     4.75,
+     11.2,
+     8.4,
+     14.0
+    ]
+   ],
+   "area": 10.22
+  },
+  {
+   "id": "d-kitchen",
+   "level": "ai-second",
+   "kind": "kitchen",
+   "name_en": "kitchen on the yard wall, open to the living room",
+   "name_fa": "آشپزخانه رو به حیاط، باز به نشیمن",
+   "label_en": "kitchen on the yard wall",
+   "label_fa": "آشپزخانه رو به حیاط",
+   "rects": [
+    [
+     8.4,
+     9.4,
+     10.25,
+     14.0
+    ]
+   ],
+   "area": 8.51
+  },
+  {
+   "id": "d-balcony",
+   "level": "ai-second",
+   "kind": "outdoor",
+   "name_en": "floating balcony, stopped short of the kitchen window below",
+   "name_fa": "بالکن معلق، کوتاه‌تر از پنجرهٔ آشپزخانهٔ پایین",
+   "label_en": "floating balcony",
+   "label_fa": "بالکن معلق",
+   "rects": [
+    [
+     4.75,
+     14.0,
+     7.75,
+     15.8
+    ]
+   ],
+   "area": 5.4
+  },
+  {
+   "id": "stair",
+   "level": "ai-third",
+   "kind": "circulation",
+   "name_en": "shared stair, window to the morning",
+   "name_fa": "پلهٔ مشترک، پنجره رو به صبح",
+   "label_en": "shared stair",
+   "label_fa": "پلهٔ مشترک",
+   "rects": [
+    [
+     7.95,
+     0.3,
+     10.25,
+     5.3
+    ]
+   ],
+   "area": 11.5
+  },
+  {
+   "id": "lift",
+   "level": "ai-third",
+   "kind": "circulation",
+   "name_en": "lift, 1100 × 1400 mm car, rescue device",
+   "name_fa": "آسانسور با کابین ۱۱۰۰ × ۱۴۰۰ و سیستم نجات",
+   "label_en": "lift",
+   "label_fa": "آسانسور با کابین ۱۱۰۰ × ۱۴۰۰ و سیستم نجات",
+   "rects": [
+    [
+     7.95,
+     5.3,
+     10.25,
+     7.3
+    ]
+   ],
+   "area": 4.6
+  },
+  {
+   "id": "landing",
+   "level": "ai-third",
+   "kind": "circulation",
+   "name_en": "landing with a seat",
+   "name_fa": "پاگرد با نیمکت",
+   "label_en": "landing with a seat",
+   "label_fa": "پاگرد با نیمکت",
+   "rects": [
+    [
+     6.6,
+     3.4,
+     7.95,
+     7.3
+    ]
+   ],
+   "area": 5.27
+  },
+  {
+   "id": "R1",
+   "level": "ai-third",
+   "kind": "service",
+   "name_en": "supply riser R1",
+   "name_fa": "رایزر تأمین",
+   "label_en": "supply riser R1",
+   "label_fa": "رایزر تأمین",
+   "rects": [
+    [
+     9.4,
+     7.3,
+     10.25,
+     9.4
+    ]
+   ],
+   "area": 1.78
+  },
+  {
+   "id": "R2",
+   "level": "ai-third",
+   "kind": "service",
+   "name_en": "main drain riser R2",
+   "name_fa": "رایزر اصلی فاضلاب",
+   "label_en": "main drain riser R2",
+   "label_fa": "رایزر اصلی فاضلاب",
+   "rects": [
+    [
+     0.25,
+     7.95,
+     1.0,
+     8.8
+    ]
+   ],
+   "area": 0.64
+  },
+  {
+   "id": "R3",
+   "level": "ai-third",
+   "kind": "service",
+   "name_en": "riser R3",
+   "name_fa": "رایزر ۳",
+   "label_en": "riser R3",
+   "label_fa": "رایزر ۳",
+   "rects": [
+    [
+     6.0,
+     7.3,
+     6.65,
+     8.2
+    ]
+   ],
+   "area": 0.58
+  },
+  {
+   "id": "b-bed1",
+   "level": "ai-third",
+   "kind": "bedroom",
+   "name_en": "bedroom, one bed",
+   "name_fa": "اتاق خواب یک‌نفره",
+   "label_en": "bedroom",
+   "label_fa": "اتاق خواب یک‌نفره",
+   "rects": [
+    [
+     0.3,
+     0.3,
+     3.0,
+     4.3
+    ]
+   ],
+   "area": 10.8
+  },
+  {
+   "id": "b-bed2",
+   "level": "ai-third",
+   "kind": "bedroom",
+   "name_en": "bedroom, one bed",
+   "name_fa": "اتاق خواب یک‌نفره",
+   "label_en": "bedroom",
+   "label_fa": "اتاق خواب یک‌نفره",
+   "rects": [
+    [
+     3.0,
+     0.3,
+     5.65,
+     4.3
+    ]
+   ],
+   "area": 10.6
+  },
+  {
+   "id": "b-read",
+   "level": "ai-third",
+   "kind": "living",
+   "name_en": "homework corner at the street window, open to the play hall",
+   "name_fa": "گوشهٔ درس کنار پنجرهٔ خیابان، باز به هال بازی",
+   "label_en": "homework corner at the street window",
+   "label_fa": "گوشهٔ درس کنار پنجرهٔ خیابان",
+   "rects": [
+    [
+     5.65,
+     0.3,
+     7.95,
+     3.4
+    ]
+   ],
+   "area": 7.13
+  },
+  {
+   "id": "b-hall-n",
+   "level": "ai-third",
+   "kind": "living",
+   "name_en": "play hall, its corner by the sitting corner",
+   "name_fa": "هال بازی، گوشهٔ کنار گوشهٔ نشیمن",
+   "label_en": "play hall",
+   "label_fa": "هال بازی",
+   "rects": [
+    [
+     5.65,
+     3.4,
+     6.6,
+     4.3
+    ]
+   ],
+   "area": 0.85
+  },
+  {
+   "id": "b-hall",
+   "level": "ai-third",
+   "kind": "living",
+   "name_en": "play hall at the top of the stair, second door to the landing",
+   "name_fa": "هال بازی بالای پله، در دوم به پاگرد",
+   "label_en": "play hall at the top of the stair",
+   "label_fa": "هال بازی بالای پله",
+   "rects": [
+    [
+     0.3,
+     4.3,
+     6.6,
+     5.95
+    ]
+   ],
+   "area": 10.4
+  },
+  {
+   "id": "b-nook",
+   "level": "ai-third",
+   "kind": "living",
+   "name_en": "children's nook beside the stair, open to the play hall",
+   "name_fa": "کنج بچه‌ها کنار پله، باز به هال بازی",
+   "label_en": "children's nook beside the stair",
+   "label_fa": "کنج بچه‌ها کنار پله",
+   "rects": [
+    [
+     0.3,
+     5.95,
+     1.0,
+     7.95
+    ]
+   ],
+   "area": 1.4
+  },
+  {
+   "id": "b-stair",
+   "level": "ai-third",
+   "kind": "circulation",
+   "name_en": "private stair up to the living floor",
+   "name_fa": "پلهٔ داخلی به طبقهٔ زندگی",
+   "label_en": "private stair up to the living floor",
+   "label_fa": "پلهٔ داخلی به طبقهٔ زندگی",
+   "rects": [
+    [
+     1.0,
+     5.95,
+     2.0,
+     9.4
+    ]
+   ],
+   "area": 3.45
+  },
+  {
+   "id": "b-under",
+   "level": "ai-third",
+   "kind": "storage",
+   "name_en": "store under the stair: shelves stepping down with the flight behind a curtain, open to the passage",
+   "name_fa": "انباری زیر پله: قفسه‌هایی که با پله پایین می‌آیند، پشت پرده، باز به راهرو",
+   "label_en": "store under the stair",
+   "label_fa": "انباری زیر پله",
+   "rects": [
+    [
+     2.0,
+     5.95,
+     2.9,
+     9.4
+    ]
+   ],
+   "area": 3.1
+  },
+  {
+   "id": "b-pass",
+   "level": "ai-third",
+   "kind": "hall",
+   "name_en": "way to the covered terrace",
+   "name_fa": "راه به مهتابی سرپوشیده",
+   "label_en": "way to the covered terrace",
+   "label_fa": "راه به مهتابی سرپوشیده",
+   "rects": [
+    [
+     2.9,
+     5.95,
+     4.75,
+     9.4
+    ]
+   ],
+   "area": 6.38
+  },
+  {
+   "id": "b-bath",
+   "level": "ai-third",
+   "kind": "bath",
+   "name_en": "bathroom with the washing machine, beside the terrace",
+   "name_fa": "حمام با ماشین لباس‌شویی، کنار مهتابی",
+   "label_en": "bathroom with the washing machine",
+   "label_fa": "حمام با ماشین لباس‌شویی",
+   "rects": [
+    [
+     4.75,
+     5.95,
+     6.6,
+     9.4
+    ]
+   ],
+   "area": 6.38
+  },
+  {
+   "id": "b-loggia",
+   "level": "ai-third",
+   "kind": "outdoor",
+   "name_en": "covered terrace: drying in sun and air, play",
+   "name_fa": "مهتابی سرپوشیده: خشک کردن رخت در آفتاب و هوا، بازی",
+   "label_en": "covered terrace",
+   "label_fa": "مهتابی سرپوشیده",
+   "rects": [
+    [
+     0.3,
+     9.4,
+     4.75,
+     14.0
+    ]
+   ],
+   "area": 20.47
+  },
+  {
+   "id": "d-spiral-up",
+   "level": "ai-third",
+   "kind": "circulation",
+   "name_en": "spiral stair down to the living room, standing in the open upper landing, a rail round its opening",
+   "name_fa": "پلهٔ گرد به نشیمن، در پاگرد باز بالا، با نرده دور دهانه‌اش",
+   "label_en": "spiral stair down to the living room",
+   "label_fa": "پلهٔ گرد به نشیمن",
+   "rects": [
+    [
+     4.75,
+     9.4,
+     6.6,
+     11.2
+    ]
+   ],
+   "area": 3.33
+  },
+  {
+   "id": "d-vest",
+   "level": "ai-third",
+   "kind": "hall",
+   "name_en": "upper entry from the shared landing, its door to the loft",
+   "name_fa": "ورودی بالا از پاگرد مشترک، با در به اتاق باز",
+   "label_en": "upper entry from the shared landing",
+   "label_fa": "ورودی بالا از پاگرد مشترک",
+   "rects": [
+    [
+     6.6,
+     7.3,
+     7.95,
+     9.0
+    ]
+   ],
+   "area": 2.3
+  },
+  {
+   "id": "d-linen",
+   "level": "ai-third",
+   "kind": "storage",
+   "name_en": "laundry and linen store off the upper entry, behind a curtain in its doorway: the washing machine, and towels and bedding on shelves",
+   "name_fa": "رخت‌شوی‌خانه و انبار ملافه کنار ورودی بالا، پشت پرده‌ای در درگاهش: ماشین لباسشویی، و حوله و رختخواب روی قفسه",
+   "label_en": "laundry and linen store off the upper entry",
+   "label_fa": "رخت‌شوی‌خانه و انبار ملافه کنار ورودی بالا",
+   "rects": [
+    [
+     7.95,
+     7.3,
+     9.4,
+     9.25
+    ]
+   ],
+   "area": 2.83
+  },
+  {
+   "id": "d-hall",
+   "level": "ai-third",
+   "kind": "hall",
+   "name_en": "upper landing round the spiral, open to the bedroom",
+   "name_fa": "پاگرد بالا دور پلهٔ گرد، باز به اتاق خواب",
+   "label_en": "upper landing round the spiral",
+   "label_fa": "پاگرد بالا دور پلهٔ گرد",
+   "rects": [
+    [
+     6.6,
+     9.0,
+     7.95,
+     11.2
+    ]
+   ],
+   "area": 2.97
+  },
+  {
+   "id": "d-bath",
+   "level": "ai-third",
+   "kind": "bath",
+   "name_en": "bathroom: a 1.6 m tub, a separate level shower, the WC and a basin; the washing hung to dry in winter",
+   "name_fa": "حمام: وان ۱٫۶ متری، دوش هم‌سطح جدا، توالت و روشویی؛ بند رخت برای زمستان",
+   "label_en": "bathroom",
+   "label_fa": "حمام",
+   "rects": [
+    [
+     7.95,
+     9.4,
+     10.2,
+     11.8
+    ]
+   ],
+   "area": 5.4
+  },
+  {
+   "id": "d-bed",
+   "level": "ai-third",
+   "kind": "bedroom",
+   "name_en": "couple bedroom on the yard, open to the upper landing; its wardrobe alcove beside it",
+   "name_fa": "اتاق خواب زوج رو به حیاط، باز به پاگرد بالا؛ با طاقچهٔ لباس کنارش",
+   "label_en": "couple bedroom on the yard",
+   "label_fa": "اتاق خواب زوج رو به حیاط",
+   "rects": [
+    [
+     4.75,
+     11.2,
+     7.95,
+     14.0
+    ]
+   ],
+   "area": 8.96
+  },
+  {
+   "id": "d-bed-corner",
+   "level": "ai-third",
+   "kind": "bedroom",
+   "name_en": "the bedroom's corner south of the bath, by the wardrobe alcove: part of the bedroom",
+   "name_fa": "گوشهٔ اتاق خواب جنوب حمام، کنار طاقچهٔ لباس: بخشی از اتاق خواب",
+   "label_en": "the bedroom's corner south of the bath",
+   "label_fa": "گوشهٔ اتاق خواب جنوب حمام",
+   "rects": [
+    [
+     7.95,
+     11.8,
+     9.15,
+     14.0
+    ]
+   ],
+   "area": 2.64
+  },
+  {
+   "id": "d-closet",
+   "level": "ai-third",
+   "kind": "storage",
+   "name_en": "wardrobe alcove: rail and shelves behind a curtain, open to the bedroom",
+   "name_fa": "طاقچهٔ لباس: رگال و قفسه پشت پرده، باز به اتاق خواب",
+   "label_en": "wardrobe alcove",
+   "label_fa": "طاقچهٔ لباس",
+   "rects": [
+    [
+     9.15,
+     11.8,
+     10.2,
+     14.0
+    ]
+   ],
+   "area": 2.31
+  },
+  {
+   "id": "stair",
+   "level": "ai-fourth",
+   "kind": "circulation",
+   "name_en": "shared stair, window to the morning",
+   "name_fa": "پلهٔ مشترک، پنجره رو به صبح",
+   "label_en": "shared stair",
+   "label_fa": "پلهٔ مشترک",
+   "rects": [
+    [
+     7.95,
+     0.3,
+     10.25,
+     5.3
+    ]
+   ],
+   "area": 11.5
+  },
+  {
+   "id": "lift",
+   "level": "ai-fourth",
+   "kind": "circulation",
+   "name_en": "lift, 1100 × 1400 mm car, rescue device",
+   "name_fa": "آسانسور با کابین ۱۱۰۰ × ۱۴۰۰ و سیستم نجات",
+   "label_en": "lift",
+   "label_fa": "آسانسور با کابین ۱۱۰۰ × ۱۴۰۰ و سیستم نجات",
+   "rects": [
+    [
+     7.95,
+     5.3,
+     10.25,
+     7.3
+    ]
+   ],
+   "area": 4.6
+  },
+  {
+   "id": "landing",
+   "level": "ai-fourth",
+   "kind": "circulation",
+   "name_en": "landing with a seat",
+   "name_fa": "پاگرد با نیمکت",
+   "label_en": "landing with a seat",
+   "label_fa": "پاگرد با نیمکت",
+   "rects": [
+    [
+     6.6,
+     3.4,
+     7.95,
+     7.3
+    ]
+   ],
+   "area": 5.27
+  },
+  {
+   "id": "R1",
+   "level": "ai-fourth",
+   "kind": "service",
+   "name_en": "supply riser R1",
+   "name_fa": "رایزر تأمین",
+   "label_en": "supply riser R1",
+   "label_fa": "رایزر تأمین",
+   "rects": [
+    [
+     9.4,
+     7.3,
+     10.25,
+     9.4
+    ]
+   ],
+   "area": 1.78
+  },
+  {
+   "id": "R2",
+   "level": "ai-fourth",
+   "kind": "service",
+   "name_en": "main drain riser R2",
+   "name_fa": "رایزر اصلی فاضلاب",
+   "label_en": "main drain riser R2",
+   "label_fa": "رایزر اصلی فاضلاب",
+   "rects": [
+    [
+     0.25,
+     7.95,
+     1.0,
+     8.8
+    ]
+   ],
+   "area": 0.64
+  },
+  {
+   "id": "R3",
+   "level": "ai-fourth",
+   "kind": "service",
+   "name_en": "riser R3",
+   "name_fa": "رایزر ۳",
+   "label_en": "riser R3",
+   "label_fa": "رایزر ۳",
+   "rects": [
+    [
+     6.0,
+     7.3,
+     6.65,
+     8.2
+    ]
+   ],
+   "area": 0.58
+  },
+  {
+   "id": "b-bed4",
+   "level": "ai-fourth",
+   "kind": "bedroom",
+   "name_en": "couple bedroom, room for a desk and a sofa",
+   "name_fa": "اتاق خواب زوج، با جای میز کار و مبل",
+   "label_en": "couple bedroom",
+   "label_fa": "اتاق خواب زوج",
+   "rects": [
+    [
+     0.3,
+     0.3,
+     4.85,
+     3.4
+    ]
+   ],
+   "area": 14.11
+  },
+  {
+   "id": "b-bath2",
+   "level": "ai-fourth",
+   "kind": "bath",
+   "name_en": "couple's bathroom, en-suite: tub, separate shower, WC, two basins",
+   "name_fa": "حمام زوج، داخل اتاق خواب: وان، دوش جدا، توالت، دو روشویی",
+   "label_en": "couple's bathroom",
+   "label_fa": "حمام زوج",
+   "rects": [
+    [
+     4.85,
+     0.3,
+     7.95,
+     3.4
+    ]
+   ],
+   "area": 9.61
+  },
+  {
+   "id": "b-hall4",
+   "level": "ai-fourth",
+   "kind": "living",
+   "name_en": "family hall at the top of the stair",
+   "name_fa": "هال بالای پله",
+   "label_en": "family hall at the top of the stair",
+   "label_fa": "هال بالای پله",
+   "rects": [
+    [
+     0.3,
+     3.4,
+     4.75,
+     5.95
+    ]
+   ],
+   "area": 11.35
+  },
+  {
+   "id": "b-way",
+   "level": "ai-fourth",
+   "kind": "hall",
+   "name_en": "passage from the living room to the family hall, open to the entry",
+   "name_fa": "گذرگاه از نشیمن به هال خانواده، باز به ورودی",
+   "label_en": "passage from the living room to the family hall",
+   "label_fa": "گذرگاه از نشیمن به هال خانواده",
+   "rects": [
+    [
+     2.9,
+     5.95,
+     4.75,
+     9.4
+    ]
+   ],
+   "area": 6.38
+  },
+  {
+   "id": "b-pantry",
+   "level": "ai-fourth",
+   "kind": "storage",
+   "name_en": "walk-in pantry off the passage: shelves on both long walls, a curtain in its doorway",
+   "name_fa": "انباری آذوقهٔ ایستاده کنار گذرگاه: قفسه روی هر دو دیوار بلند، با پرده در درگاهش",
+   "label_en": "walk-in pantry off the passage",
+   "label_fa": "انباری آذوقهٔ ایستاده کنار گذرگاه",
+   "rects": [
+    [
+     4.75,
+     3.4,
+     6.6,
+     7.3
+    ]
+   ],
+   "area": 7.21
+  },
+  {
+   "id": "rl-tube-b",
+   "level": "ai-fourth",
+   "kind": "service",
+   "name_en": "light tube to the play hall below, in a lined casing",
+   "name_fa": "لولهٔ نور به هال بازی پایین، در جعبهٔ پوشش‌دار",
+   "label_en": "light tube to the play hall below",
+   "label_fa": "لولهٔ نور به هال بازی پایین",
+   "rects": [
+    [
+     4.8,
+     5.12,
+     5.38,
+     5.69
+    ]
+   ],
+   "area": 0.33
+  },
+  {
+   "id": "b-nook4",
+   "level": "ai-fourth",
+   "kind": "living",
+   "name_en": "bay by the stair, kept clear in front of riser R2's hatch, open to the family hall",
+   "name_fa": "فرورفتگی کنار پله، جلوی دریچهٔ رایزر R2 خالی، باز به هال",
+   "label_en": "bay by the stair",
+   "label_fa": "فرورفتگی کنار پله",
+   "rects": [
+    [
+     0.3,
+     5.95,
+     1.0,
+     7.95
+    ]
+   ],
+   "area": 1.4
+  },
+  {
+   "id": "b-stair-up",
+   "level": "ai-fourth",
+   "kind": "circulation",
+   "name_en": "private stair down to the children's floor",
+   "name_fa": "پلهٔ داخلی به طبقهٔ بچه‌ها",
+   "label_en": "private stair down to the children's floor",
+   "label_fa": "پلهٔ داخلی به طبقهٔ بچه‌ها",
+   "rects": [
+    [
+     1.0,
+     5.95,
+     2.9,
+     9.4
+    ]
+   ],
+   "area": 6.55
+  },
+  {
+   "id": "b-hall3",
+   "level": "ai-fourth",
+   "kind": "hall",
+   "name_en": "entry hall, shoes off at the door",
+   "name_fa": "راهروی ورودی، کفش دم در",
+   "label_en": "entry hall",
+   "label_fa": "راهروی ورودی",
+   "rects": [
+    [
+     4.75,
+     7.3,
+     7.95,
+     9.4
+    ]
+   ],
+   "area": 6.72
+  },
+  {
+   "id": "b-wc",
+   "level": "ai-fourth",
+   "kind": "bath",
+   "name_en": "guest WC and basin off the entry",
+   "name_fa": "توالت و روشویی مهمان کنار ورودی",
+   "label_en": "guest WC and basin off the entry",
+   "label_fa": "توالت و روشویی مهمان کنار ورودی",
+   "rects": [
+    [
+     7.95,
+     7.3,
+     9.4,
+     9.25
+    ]
+   ],
+   "area": 2.83
+  },
+  {
+   "id": "b-kitchen",
+   "level": "ai-fourth",
+   "kind": "kitchen",
+   "name_en": "kitchen on the yard wall with an island, open to the living room",
+   "name_fa": "آشپزخانه رو به حیاط با جزیره، باز به نشیمن",
+   "label_en": "kitchen on the yard wall with an island",
+   "label_fa": "آشپزخانه رو به حیاط با جزیره",
+   "rects": [
+    [
+     0.3,
+     9.4,
+     3.4,
+     14.0
+    ]
+   ],
+   "area": 14.26
+  },
+  {
+   "id": "b-living",
+   "level": "ai-fourth",
+   "kind": "living",
+   "name_en": "living and dining for eight, 3.12 m clear throughout",
+   "name_fa": "نشیمن و ناهارخوری برای هشت نفر، ارتفاع آزاد ۳٫۱۲ متر در همه‌جا",
+   "label_en": "living and dining for eight",
+   "label_fa": "نشیمن و ناهارخوری برای هشت نفر",
+   "rects": [
+    [
+     3.4,
+     9.4,
+     10.2,
+     14.0
+    ]
+   ],
+   "area": 31.28
+  },
+  {
+   "id": "b-balcony2",
+   "level": "ai-fourth",
+   "kind": "outdoor",
+   "name_en": "floating balcony, from the column, clear of the bedroom window below",
+   "name_fa": "بالکن معلق، از ستون، دور از پنجرهٔ اتاق خواب پایین",
+   "label_en": "floating balcony",
+   "label_fa": "بالکن معلق",
+   "rects": [
+    [
+     7.45,
+     14.0,
+     10.2,
+     14.9
+    ]
+   ],
+   "area": 2.48
+  },
+  {
+   "id": "stair",
+   "level": "ai-roof",
+   "kind": "circulation",
+   "name_en": "shared stair",
+   "name_fa": "پلهٔ مشترک",
+   "label_en": "shared stair",
+   "label_fa": "پلهٔ مشترک",
+   "rects": [
+    [
+     7.95,
+     0.3,
+     10.25,
+     5.3
+    ]
+   ],
+   "area": 11.5
+  },
+  {
+   "id": "lift",
+   "level": "ai-roof",
+   "kind": "circulation",
+   "name_en": "lift, stops at the roof: soil in, harvest down",
+   "name_fa": "آسانسور، تا بام: خاک بالا، محصول پایین",
+   "label_en": "lift",
+   "label_fa": "آسانسور",
+   "rects": [
+    [
+     7.95,
+     5.3,
+     10.25,
+     7.3
+    ]
+   ],
+   "area": 4.6
+  },
+  {
+   "id": "landing",
+   "level": "ai-roof",
+   "kind": "circulation",
+   "name_en": "landing, door to the roof",
+   "name_fa": "پاگرد و در بام",
+   "label_en": "landing",
+   "label_fa": "پاگرد و در بام",
+   "rects": [
+    [
+     6.6,
+     3.4,
+     7.95,
+     7.3
+    ]
+   ],
+   "area": 5.27
+  },
+  {
+   "id": "roof-bed-s1",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "shared bed on the street parapet: sabzi",
+   "name_fa": "کرت مشترک کنار جان‌پناه خیابان: سبزی",
+   "label_en": "shared bed on the street parapet",
+   "label_fa": "کرت مشترک کنار جان‌پناه خیابان",
+   "rects": [
+    [
+     0.3,
+     0.3,
+     3.6,
+     1.05
+    ]
+   ],
+   "area": 2.48
+  },
+  {
+   "id": "roof-walk-f1",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "walk between beds",
+   "name_fa": "راه میان کرت‌ها",
+   "label_en": "walk between beds",
+   "label_fa": "راه میان کرت‌ها",
+   "rects": [
+    [
+     0.3,
+     1.05,
+     3.6,
+     1.65
+    ]
+   ],
+   "area": 1.98
+  },
+  {
+   "id": "roof-bed-s2",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "shared bed: sabzi, cold-frame lids in winter",
+   "name_fa": "کرت مشترک: سبزی، با درپوش شیشه‌ای در زمستان",
+   "label_en": "shared bed",
+   "label_fa": "کرت مشترک",
+   "rects": [
+    [
+     0.3,
+     1.65,
+     3.6,
+     2.85
+    ]
+   ],
+   "area": 3.96
+  },
+  {
+   "id": "roof-walk-f2",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "walk between beds",
+   "name_fa": "راه میان کرت‌ها",
+   "label_en": "walk between beds",
+   "label_fa": "راه میان کرت‌ها",
+   "rects": [
+    [
+     0.3,
+     2.85,
+     3.6,
+     3.45
+    ]
+   ],
+   "area": 1.98
+  },
+  {
+   "id": "roof-bed-s3",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "shared bed: greens and strawberries",
+   "name_fa": "کرت مشترک: سبزی برگی و توت‌فرنگی",
+   "label_en": "shared bed",
+   "label_fa": "کرت مشترک",
+   "rects": [
+    [
+     0.3,
+     3.45,
+     3.6,
+     4.3
+    ]
+   ],
+   "area": 2.8
+  },
+  {
+   "id": "roof-walk-f3",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "walk, and the way to clean the roof lights",
+   "name_fa": "راه، و دسترسی شستن نورگیرها",
+   "label_en": "walk",
+   "label_fa": "راه",
+   "rects": [
+    [
+     0.3,
+     4.3,
+     3.6,
+     4.9
+    ]
+   ],
+   "area": 1.98
+  },
+  {
+   "id": "roof-dry",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "drying yard: laundry lines, sun trays for tomatoes and fruit leather",
+   "name_fa": "حیاط خشک‌کن: بند رخت، سینی آفتاب برای گوجه و لواشک",
+   "label_en": "drying yard",
+   "label_fa": "حیاط خشک‌کن",
+   "rects": [
+    [
+     3.6,
+     0.3,
+     4.85,
+     4.9
+    ]
+   ],
+   "area": 5.75
+  },
+  {
+   "id": "roof-sun",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "sunny yard over B's bath, open to the drying yard: more lines, sun trays for tomatoes and fruit leather",
+   "name_fa": "حیاط آفتابی روی حمام B، باز به حیاط خشک‌کن: بند رخت بیشتر، سینی آفتاب برای گوجه و لواشک",
+   "label_en": "sunny yard over B's bath",
+   "label_fa": "حیاط آفتابی روی حمام B",
+   "rects": [
+    [
+     4.85,
+     0.3,
+     7.95,
+     3.4
+    ]
+   ],
+   "area": 9.61
+  },
+  {
+   "id": "roof-compost",
+   "level": "ai-roof",
+   "kind": "service",
+   "name_en": "compost: two-chamber tumbler, worm bin, dry-leaf bin",
+   "name_fa": "کمپوست: بشکهٔ چرخان دوخانه، جعبهٔ کرم، مخزن برگ خشک",
+   "label_en": "compost",
+   "label_fa": "کمپوست",
+   "rects": [
+    [
+     4.85,
+     3.4,
+     6.6,
+     4.9
+    ]
+   ],
+   "area": 2.63
+  },
+  {
+   "id": "roof-work",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "potting and harvest station under the vine: sink, bench, scale, store, herb racks",
+   "name_fa": "ایستگاه کاشت و برداشت زیر تاک: سینک، میز کار، ترازو، انبارک، آویز سبزی",
+   "label_en": "potting and harvest station under the vine",
+   "label_fa": "ایستگاه کاشت و برداشت زیر تاک",
+   "rects": [
+    [
+     3.0,
+     4.9,
+     6.6,
+     7.3
+    ]
+   ],
+   "area": 8.64
+  },
+  {
+   "id": "roof-lights",
+   "level": "ai-roof",
+   "kind": "void",
+   "name_en": "roof lights over B's stair and hall, kept clear",
+   "name_fa": "نورگیرهای بالای پله و هال B، باز",
+   "label_en": "roof lights over B's stair and hall",
+   "label_fa": "نورگیرهای بالای پله و هال B",
+   "rects": [
+    [
+     0.3,
+     4.9,
+     3.0,
+     7.3
+    ]
+   ],
+   "area": 6.48
+  },
+  {
+   "id": "roof-seat-vine",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "seat at the end of the vine walk: winter sun, summer shade",
+   "name_fa": "نشیمن انتهای راه تاک: آفتاب زمستان، سایهٔ تابستان",
+   "label_en": "seat at the end of the vine walk",
+   "label_fa": "نشیمن انتهای راه تاک",
+   "rects": [
+    [
+     0.3,
+     7.3,
+     1.15,
+     8.2
+    ]
+   ],
+   "area": 0.76
+  },
+  {
+   "id": "roof-path",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "main path under the grape arbour",
+   "name_fa": "راه اصلی زیر داربست انگور",
+   "label_en": "main path under the grape arbour",
+   "label_fa": "راه اصلی زیر داربست انگور",
+   "rects": [
+    [
+     1.15,
+     7.3,
+     6.6,
+     8.2
+    ]
+   ],
+   "area": 4.9
+  },
+  {
+   "id": "roof-arrival",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "arrival from the stair-house door; trolley turns here",
+   "name_fa": "ورود از در خرپشته؛ جای چرخش چرخ‌دستی",
+   "label_en": "arrival from the stair-house door; trolley turns here",
+   "label_fa": "ورود از در خرپشته",
+   "rects": [
+    [
+     6.6,
+     7.3,
+     8.75,
+     8.2
+    ]
+   ],
+   "area": 1.93
+  },
+  {
+   "id": "roof-tap",
+   "level": "ai-roof",
+   "kind": "service",
+   "name_en": "water point: tap, hose reel, irrigation header and 200 L buffer tank over the column",
+   "name_fa": "نقطهٔ آب: شیر، قرقرهٔ شلنگ، سرآبیاری و مخزن ۲۰۰ لیتری روی ستون",
+   "label_en": "water point",
+   "label_fa": "نقطهٔ آب",
+   "rects": [
+    [
+     6.8,
+     8.2,
+     8.75,
+     9.4
+    ]
+   ],
+   "area": 2.34
+  },
+  {
+   "id": "roof-corner-e",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "garden corner beside the arrival: a tool chest against the lift wall, pots and room to turn the trolley (the shaft's reserved outlet until 18 November)",
+   "name_fa": "گوشهٔ باغچه کنار ورود: صندوق ابزار کنار دیوار آسانسور، گلدان‌ها و جای چرخش چرخ‌دستی (تا ۲۷ آبان جای خروجی شفت)",
+   "label_en": "garden corner beside the arrival",
+   "label_fa": "گوشهٔ باغچه کنار ورود",
+   "rects": [
+    [
+     8.75,
+     7.3,
+     10.2,
+     9.4
+    ]
+   ],
+   "area": 3.04
+  },
+  {
+   "id": "roof-bed-a",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "A's plot: tomatoes, aubergines, peppers, sabzi",
+   "name_fa": "کرت A: گوجه، بادمجان، فلفل، سبزی",
+   "label_en": "A's plot",
+   "label_fa": "کرت A",
+   "rects": [
+    [
+     0.3,
+     8.2,
+     5.9,
+     9.4
+    ]
+   ],
+   "area": 6.72
+  },
+  {
+   "id": "roof-tree-1",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "pomegranate in a 250 L insulated container, over the column",
+   "name_fa": "انار در ظرف عایق ۲۵۰ لیتری، روی ستون",
+   "label_en": "pomegranate in a 250 L insulated container",
+   "label_fa": "انار در ظرف عایق ۲۵۰ لیتری",
+   "rects": [
+    [
+     0.3,
+     9.4,
+     0.95,
+     10.0
+    ]
+   ],
+   "area": 0.39
+  },
+  {
+   "id": "roof-walk-1",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "walk between beds",
+   "name_fa": "راه میان کرت‌ها",
+   "label_en": "walk between beds",
+   "label_fa": "راه میان کرت‌ها",
+   "rects": [
+    [
+     0.95,
+     9.4,
+     5.9,
+     10.0
+    ]
+   ],
+   "area": 2.97
+  },
+  {
+   "id": "roof-bed-b",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "B's plot, with a children's corner",
+   "name_fa": "کرت B، با گوشهٔ بچه‌ها",
+   "label_en": "B's plot",
+   "label_fa": "کرت B",
+   "rects": [
+    [
+     0.3,
+     10.0,
+     5.9,
+     11.2
+    ]
+   ],
+   "area": 6.72
+  },
+  {
+   "id": "roof-walk-2",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "walk between beds",
+   "name_fa": "راه میان کرت‌ها",
+   "label_en": "walk between beds",
+   "label_fa": "راه میان کرت‌ها",
+   "rects": [
+    [
+     0.3,
+     11.2,
+     5.9,
+     11.8
+    ]
+   ],
+   "area": 3.36
+  },
+  {
+   "id": "roof-seat-lee",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "seat in the lee of the windbreak: summer evenings",
+   "name_fa": "نشیمن پناه‌باد: عصرهای تابستان",
+   "label_en": "seat in the lee of the windbreak",
+   "label_fa": "نشیمن پناه‌باد",
+   "rects": [
+    [
+     0.3,
+     11.8,
+     1.45,
+     12.9
+    ]
+   ],
+   "area": 1.26
+  },
+  {
+   "id": "roof-bed-d",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "D's plot: salad and herbs, low upkeep",
+   "name_fa": "کرت D: سالاد و سبزی، کم‌زحمت",
+   "label_en": "D's plot",
+   "label_fa": "کرت D",
+   "rects": [
+    [
+     1.45,
+     11.8,
+     3.65,
+     12.9
+    ]
+   ],
+   "area": 2.42
+  },
+  {
+   "id": "roof-bed-c",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "C's plot",
+   "name_fa": "کرت C",
+   "label_en": "C's plot",
+   "label_fa": "کرت C",
+   "rects": [
+    [
+     3.65,
+     11.8,
+     5.9,
+     12.9
+    ]
+   ],
+   "area": 2.47
+  },
+  {
+   "id": "roof-tree-2",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "sour cherry on dwarf rootstock, 250 L insulated container, over the column",
+   "name_fa": "آلبالو روی پایهٔ پاکوتاه، ظرف عایق ۲۵۰ لیتری، روی ستون",
+   "label_en": "sour cherry on dwarf rootstock",
+   "label_fa": "آلبالو روی پایهٔ پاکوتاه",
+   "rects": [
+    [
+     0.3,
+     12.9,
+     0.95,
+     13.5
+    ]
+   ],
+   "area": 0.39
+  },
+  {
+   "id": "roof-walk-3",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "walk along the hedge",
+   "name_fa": "راه کنار پرچین",
+   "label_en": "walk along the hedge",
+   "label_fa": "راه کنار پرچین",
+   "rects": [
+    [
+     0.95,
+     12.9,
+     10.2,
+     13.5
+    ]
+   ],
+   "area": 5.55
+  },
+  {
+   "id": "roof-spine",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "cross path: trolley to every row",
+   "name_fa": "راه عرضی: چرخ‌دستی تا هر ردیف",
+   "label_en": "cross path",
+   "label_fa": "راه عرضی",
+   "rects": [
+    [
+     5.9,
+     8.2,
+     6.8,
+     12.9
+    ]
+   ],
+   "area": 4.23
+  },
+  {
+   "id": "roof-tree-3",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "fig in a 300 L insulated container, over the column, wrapped in winter",
+   "name_fa": "انجیر در ظرف عایق ۳۰۰ لیتری، روی ستون، پوشیده در زمستان",
+   "label_en": "fig in a 300 L insulated container",
+   "label_fa": "انجیر در ظرف عایق ۳۰۰ لیتری",
+   "rects": [
+    [
+     6.8,
+     9.4,
+     7.5,
+     10.1
+    ]
+   ],
+   "area": 0.49
+  },
+  {
+   "id": "roof-bed-e2",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "mint and tarragon trough by the table",
+   "name_fa": "تشتک نعناع و ترخون کنار میز",
+   "label_en": "mint and tarragon trough by the table",
+   "label_fa": "تشتک نعناع و ترخون کنار میز",
+   "rects": [
+    [
+     6.8,
+     10.1,
+     7.5,
+     11.7
+    ]
+   ],
+   "area": 1.12
+  },
+  {
+   "id": "roof-table",
+   "level": "ai-roof",
+   "kind": "outdoor",
+   "name_en": "harvest table for the building's gatherings, under the vine",
+   "name_fa": "میز برداشت برای دورهمی‌های ساختمان، زیر تاک",
+   "label_en": "harvest table for the building's gatherings",
+   "label_fa": "میز برداشت برای دورهمی‌های ساختمان",
+   "rects": [
+    [
+     7.5,
+     9.4,
+     10.2,
+     11.7
+    ]
+   ],
+   "area": 6.21
+  },
+  {
+   "id": "roof-bed-e",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "shared bed: tomatoes and cucumbers",
+   "name_fa": "کرت مشترک: گوجه و خیار",
+   "label_en": "shared bed",
+   "label_fa": "کرت مشترک",
+   "rects": [
+    [
+     6.8,
+     11.7,
+     10.2,
+     12.9
+    ]
+   ],
+   "area": 4.08
+  },
+  {
+   "id": "roof-hedge",
+   "level": "ai-roof",
+   "kind": "green",
+   "name_en": "windbreak: grapes on the trellis, goji and sanjed in a planter",
+   "name_fa": "بادشکن: انگور روی داربست، گوجی و سنجد در گلدان",
+   "label_en": "windbreak",
+   "label_fa": "بادشکن",
+   "rects": [
+    [
+     0.3,
+     13.5,
+     10.2,
+     14.0
+    ]
+   ],
+   "area": 4.95
   }
  ],
  "doors": [
+  {
+   "node": "door:B2:landing|w-plant",
+   "id": "B2:landing|w-plant",
+   "level": "ai-minus2",
+   "type": "D-stair-fire",
+   "rooms": [
+    "w-plant",
+    "landing"
+   ],
+   "hinge": [
+    7.6,
+    3.385,
+    -6.495
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.71,
+     3.355,
+     -6.495
+    ],
+    [
+     7.6,
+     3.415,
+     -4.405
+    ]
+   ],
+   "part": "ai-minus2"
+  },
+  {
+   "node": "door:B2:landing|w-stores",
+   "id": "B2:landing|w-stores",
+   "level": "ai-minus2",
+   "type": "D-stair-fire",
+   "rooms": [
+    "w-stores",
+    "landing"
+   ],
+   "hinge": [
+    6.535,
+    3.5,
+    -6.495
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.505,
+     3.5,
+     -6.495
+    ],
+    [
+     6.565,
+     4.39,
+     -4.405
+    ]
+   ],
+   "part": "ai-minus2"
+  },
+  {
+   "node": "door:B:landing|w-foyer",
+   "id": "B:landing|w-foyer",
+   "level": "ai-basement",
+   "type": "D-front",
+   "rooms": [
+    "landing",
+    "w-foyer"
+   ],
+   "hinge": [
+    6.95,
+    7.36,
+    -3.375
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.95,
+     7.325,
+     -3.375
+    ],
+    [
+     7.74,
+     7.395,
+     -1.285
+    ]
+   ],
+   "part": "ai-basement"
+  },
+  {
+   "node": "door:B:w-changing|w-room",
+   "id": "B:w-changing|w-room",
+   "level": "ai-basement",
+   "type": "D-bath",
+   "rooms": [
+    "w-room",
+    "w-changing"
+   ],
+   "hinge": [
+    8.725,
+    9.7,
+    -3.375
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     8.705,
+     9.7,
+     -3.375
+    ],
+    [
+     8.745,
+     10.49,
+     -1.285
+    ]
+   ],
+   "part": "ai-basement"
+  },
+  {
+   "node": "door:B:garden-stair|w-room-e",
+   "id": "B:garden-stair|w-room-e",
+   "level": "ai-basement",
+   "type": "D-glazed-court",
+   "rooms": [
+    "w-room-e",
+    "garden-stair"
+   ],
+   "hinge": [
+    8.0,
+    14.04,
+    -3.375
+   ],
+   "axis_sign": 1,
+   "open_deg": 90,
+   "box": [
+    [
+     8.0,
+     14.005,
+     -3.375
+    ],
+    [
+     8.89,
+     14.075,
+     -1.285
+    ]
+   ],
+   "part": "ai-basement"
+  },
+  {
+   "node": "door:B:w-green|w-room-e",
+   "id": "B:w-green|w-room-e",
+   "level": "ai-basement",
+   "type": "D-glazed-court",
+   "rooms": [
+    "w-green",
+    "w-room-e"
+   ],
+   "hinge": [
+    7.44,
+    12.05,
+    -3.375
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     7.405,
+     12.05,
+     -3.375
+    ],
+    [
+     7.475,
+     12.89,
+     -1.285
+    ]
+   ],
+   "part": "ai-basement"
+  },
   {
    "node": "door:G:None|lobby",
    "id": "G:None|lobby",
@@ -751,7 +3283,8 @@
      0.295,
      2.115
     ]
-   ]
+   ],
+   "part": "ai-ground"
   },
   {
    "node": "door:G:bridge|lobby",
@@ -780,7 +3313,8 @@
      14.075,
      2.115
     ]
-   ]
+   ],
+   "part": "ai-ground"
   },
   {
    "node": "door:G:lobby|stair",
@@ -809,7 +3343,8 @@
      5.0,
      2.115
     ]
-   ]
+   ],
+   "part": "ai-ground"
   },
   {
    "node": "door:F1:a-entry|landing",
@@ -838,7 +3373,8 @@
      6.8,
      5.075
     ]
-   ]
+   ],
+   "part": "ai-first"
   },
   {
    "node": "door:F1:a-bed|a-hall",
@@ -867,7 +3403,8 @@
      3.395,
      5.075
     ]
-   ]
+   ],
+   "part": "ai-first"
   },
   {
    "node": "door:F1:a-entry|a-room2",
@@ -896,7 +3433,8 @@
      3.395,
      5.075
     ]
-   ]
+   ],
+   "part": "ai-first"
   },
   {
    "node": "door:F1:a-bath|a-hall",
@@ -925,7 +3463,8 @@
      4.64,
      5.075
     ]
-   ]
+   ],
+   "part": "ai-first"
   },
   {
    "node": "door:F1:a-entry|a-wc",
@@ -954,7 +3493,8 @@
      9.14,
      5.075
     ]
-   ]
+   ],
+   "part": "ai-first"
   },
   {
    "node": "door:F1:a-balcony|a-living",
@@ -983,7 +3523,8 @@
      14.075,
      5.545
     ]
-   ]
+   ],
+   "part": "ai-first"
   },
   {
    "node": "door:F1:a-bath|a-bed",
@@ -1012,7 +3553,638 @@
      3.395,
      5.075
     ]
-   ]
+   ],
+   "part": "ai-first"
+  },
+  {
+   "node": "door:F2:c-entry|landing",
+   "id": "F2:c-entry|landing",
+   "level": "ai-second",
+   "type": "D-front",
+   "rooms": [
+    "c-entry",
+    "landing"
+   ],
+   "hinge": [
+    6.54,
+    3.8,
+    6.385
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.505,
+     3.8,
+     6.385
+    ],
+    [
+     6.575,
+     4.74,
+     8.475
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "door:F2:c-bed|c-hall",
+   "id": "F2:c-bed|c-hall",
+   "level": "ai-second",
+   "type": "D-room",
+   "rooms": [
+    "c-bed",
+    "c-hall"
+   ],
+   "hinge": [
+    4.3,
+    3.375,
+    6.385
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     3.46,
+     3.355,
+     6.385
+    ],
+    [
+     4.3,
+     3.395,
+     8.475
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "door:F2:c-entry|c-room2",
+   "id": "F2:c-entry|c-room2",
+   "level": "ai-second",
+   "type": "D-room",
+   "rooms": [
+    "c-room2",
+    "c-entry"
+   ],
+   "hinge": [
+    6.1,
+    3.375,
+    6.385
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     5.26,
+     3.355,
+     6.385
+    ],
+    [
+     6.1,
+     3.395,
+     8.475
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "door:F2:c-bath|c-hall",
+   "id": "F2:c-bath|c-hall",
+   "level": "ai-second",
+   "type": "D-bath",
+   "rooms": [
+    "c-bath",
+    "c-hall"
+   ],
+   "hinge": [
+    2.925,
+    3.75,
+    6.385
+   ],
+   "axis_sign": 1,
+   "open_deg": 90,
+   "box": [
+    [
+     2.905,
+     3.75,
+     6.385
+    ],
+    [
+     2.945,
+     4.59,
+     8.475
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "door:F2:d-entry|landing",
+   "id": "F2:d-entry|landing",
+   "level": "ai-second",
+   "type": "D-front",
+   "rooms": [
+    "landing",
+    "d-entry"
+   ],
+   "hinge": [
+    6.7,
+    7.36,
+    6.385
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.7,
+     7.325,
+     6.385
+    ],
+    [
+     7.64,
+     7.395,
+     8.475
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "door:F2:d-entry|d-wc",
+   "id": "F2:d-entry|d-wc",
+   "level": "ai-second",
+   "type": "D-bath",
+   "rooms": [
+    "d-wc",
+    "d-entry"
+   ],
+   "hinge": [
+    6.025,
+    9.1,
+    6.385
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.005,
+     8.26,
+     6.385
+    ],
+    [
+     6.045,
+     9.1,
+     8.475
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "door:F2:d-balcony|d-living",
+   "id": "F2:d-balcony|d-living",
+   "level": "ai-second",
+   "type": "D-glazed-yard",
+   "rooms": [
+    "d-living",
+    "d-balcony"
+   ],
+   "hinge": [
+    7.45,
+    14.04,
+    6.385
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.56,
+     14.005,
+     6.385
+    ],
+    [
+     7.45,
+     14.075,
+     8.945
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "door:F3:b-hall|landing",
+   "id": "F3:b-hall|landing",
+   "level": "ai-third",
+   "type": "D-front",
+   "rooms": [
+    "b-hall",
+    "landing"
+   ],
+   "hinge": [
+    6.54,
+    5.9,
+    9.785
+   ],
+   "axis_sign": 1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.505,
+     5.01,
+     9.785
+    ],
+    [
+     6.575,
+     5.9,
+     11.875
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "door:F3:b-bed1|b-hall",
+   "id": "F3:b-bed1|b-hall",
+   "level": "ai-third",
+   "type": "D-room",
+   "rooms": [
+    "b-bed1",
+    "b-hall"
+   ],
+   "hinge": [
+    2.9,
+    4.275,
+    9.785
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     2.06,
+     4.255,
+     9.785
+    ],
+    [
+     2.9,
+     4.295,
+     11.875
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "door:F3:b-bed2|b-hall",
+   "id": "F3:b-bed2|b-hall",
+   "level": "ai-third",
+   "type": "D-room",
+   "rooms": [
+    "b-bed2",
+    "b-hall"
+   ],
+   "hinge": [
+    3.4,
+    4.275,
+    9.785
+   ],
+   "axis_sign": 1,
+   "open_deg": 90,
+   "box": [
+    [
+     3.4,
+     4.255,
+     9.785
+    ],
+    [
+     4.24,
+     4.295,
+     11.875
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "door:F3:b-bath|b-pass",
+   "id": "F3:b-bath|b-pass",
+   "level": "ai-third",
+   "type": "D-bath",
+   "rooms": [
+    "b-pass",
+    "b-bath"
+   ],
+   "hinge": [
+    4.725,
+    6.2,
+    9.785
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     4.705,
+     6.2,
+     9.785
+    ],
+    [
+     4.745,
+     7.04,
+     11.875
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "door:F3:b-loggia|b-pass",
+   "id": "F3:b-loggia|b-pass",
+   "level": "ai-third",
+   "type": "D-glazed-terrace",
+   "rooms": [
+    "b-pass",
+    "b-loggia"
+   ],
+   "hinge": [
+    4.3,
+    9.56,
+    9.785
+   ],
+   "axis_sign": 1,
+   "open_deg": 90,
+   "box": [
+    [
+     3.41,
+     9.525,
+     9.785
+    ],
+    [
+     4.3,
+     9.595,
+     12.345
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "door:F3:d-vest|landing",
+   "id": "F3:d-vest|landing",
+   "level": "ai-third",
+   "type": "D-front",
+   "rooms": [
+    "landing",
+    "d-vest"
+   ],
+   "hinge": [
+    6.7,
+    7.36,
+    9.785
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.7,
+     7.325,
+     9.785
+    ],
+    [
+     7.64,
+     7.395,
+     11.875
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "door:F3:d-bath|d-hall",
+   "id": "F3:d-bath|d-hall",
+   "level": "ai-third",
+   "type": "D-bath",
+   "rooms": [
+    "d-hall",
+    "d-bath"
+   ],
+   "hinge": [
+    7.975,
+    9.8,
+    9.785
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     7.955,
+     9.8,
+     9.785
+    ],
+    [
+     7.995,
+     10.64,
+     11.875
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "door:F4:b-bed4|b-hall4",
+   "id": "F4:b-bed4|b-hall4",
+   "level": "ai-fourth",
+   "type": "D-room",
+   "rooms": [
+    "b-bed4",
+    "b-hall4"
+   ],
+   "hinge": [
+    4.7,
+    3.375,
+    13.185
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     3.91,
+     3.355,
+     13.185
+    ],
+    [
+     4.7,
+     3.395,
+     15.275
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "door:F4:b-hall4|b-way",
+   "id": "F4:b-hall4|b-way",
+   "level": "ai-fourth",
+   "type": "D-room",
+   "rooms": [
+    "b-hall4",
+    "b-way"
+   ],
+   "hinge": [
+    4.7,
+    5.925,
+    13.185
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     3.86,
+     5.905,
+     13.185
+    ],
+    [
+     4.7,
+     5.945,
+     15.275
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "door:F4:b-bath2|b-bed4",
+   "id": "F4:b-bath2|b-bed4",
+   "level": "ai-fourth",
+   "type": "D-bath",
+   "rooms": [
+    "b-bed4",
+    "b-bath2"
+   ],
+   "hinge": [
+    4.825,
+    0.35,
+    13.185
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     4.805,
+     0.35,
+     13.185
+    ],
+    [
+     4.845,
+     1.19,
+     15.275
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "door:F4:b-balcony2|b-living",
+   "id": "F4:b-balcony2|b-living",
+   "level": "ai-fourth",
+   "type": "D-glazed-yard",
+   "rooms": [
+    "b-living",
+    "b-balcony2"
+   ],
+   "hinge": [
+    8.0,
+    14.04,
+    13.185
+   ],
+   "axis_sign": 1,
+   "open_deg": 90,
+   "box": [
+    [
+     8.0,
+     14.005,
+     13.185
+    ],
+    [
+     8.99,
+     14.075,
+     15.745
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "door:F4:b-hall3|landing",
+   "id": "F4:b-hall3|landing",
+   "level": "ai-fourth",
+   "type": "D-front",
+   "rooms": [
+    "landing",
+    "b-hall3"
+   ],
+   "hinge": [
+    6.7,
+    7.36,
+    13.185
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.7,
+     7.325,
+     13.185
+    ],
+    [
+     7.64,
+     7.395,
+     15.275
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "door:F4:b-hall3|b-wc",
+   "id": "F4:b-hall3|b-wc",
+   "level": "ai-fourth",
+   "type": "D-bath",
+   "rooms": [
+    "b-hall3",
+    "b-wc"
+   ],
+   "hinge": [
+    7.975,
+    9.0,
+    13.185
+   ],
+   "axis_sign": 1,
+   "open_deg": 90,
+   "box": [
+    [
+     7.955,
+     8.21,
+     13.185
+    ],
+    [
+     7.995,
+     9.0,
+     15.275
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "door:R:landing|roof-arrival",
+   "id": "R:landing|roof-arrival",
+   "level": "ai-roof",
+   "type": "D-roof",
+   "rooms": [
+    "landing",
+    "roof-arrival"
+   ],
+   "hinge": [
+    7.7,
+    7.335,
+    16.585
+   ],
+   "axis_sign": -1,
+   "open_deg": 90,
+   "box": [
+    [
+     6.81,
+     7.305,
+     16.585
+    ],
+    [
+     7.7,
+     7.365,
+     18.675
+    ]
+   ],
+   "part": "ai-roof"
   }
  ],
  "lift": {
@@ -1032,12 +4204,36 @@
   ],
   "stops": [
    {
+    "level": "ai-minus2",
+    "elev": -6.52
+   },
+   {
+    "level": "ai-basement",
+    "elev": -3.4
+   },
+   {
     "level": "ai-ground",
     "elev": 0.0
    },
    {
     "level": "ai-first",
     "elev": 2.96
+   },
+   {
+    "level": "ai-second",
+    "elev": 6.36
+   },
+   {
+    "level": "ai-third",
+    "elev": 9.76
+   },
+   {
+    "level": "ai-fourth",
+    "elev": 13.16
+   },
+   {
+    "level": "ai-roof",
+    "elev": 16.56
    }
   ],
   "door_side": "x0",
@@ -1070,6 +4266,46 @@
     0.0
    ],
    "lift:car:leaf:4": [
+    0.0,
+    0.225,
+    0.0
+   ],
+   "lift:ai-minus2:leaf:1": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "lift:ai-minus2:leaf:2": [
+    0.0,
+    -0.225,
+    0.0
+   ],
+   "lift:ai-minus2:leaf:3": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "lift:ai-minus2:leaf:4": [
+    0.0,
+    0.225,
+    0.0
+   ],
+   "lift:ai-basement:leaf:1": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "lift:ai-basement:leaf:2": [
+    0.0,
+    -0.225,
+    0.0
+   ],
+   "lift:ai-basement:leaf:3": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "lift:ai-basement:leaf:4": [
     0.0,
     0.225,
     0.0
@@ -1113,6 +4349,86 @@
     0.0,
     0.225,
     0.0
+   ],
+   "lift:ai-second:leaf:1": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "lift:ai-second:leaf:2": [
+    0.0,
+    -0.225,
+    0.0
+   ],
+   "lift:ai-second:leaf:3": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "lift:ai-second:leaf:4": [
+    0.0,
+    0.225,
+    0.0
+   ],
+   "lift:ai-third:leaf:1": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "lift:ai-third:leaf:2": [
+    0.0,
+    -0.225,
+    0.0
+   ],
+   "lift:ai-third:leaf:3": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "lift:ai-third:leaf:4": [
+    0.0,
+    0.225,
+    0.0
+   ],
+   "lift:ai-fourth:leaf:1": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "lift:ai-fourth:leaf:2": [
+    0.0,
+    -0.225,
+    0.0
+   ],
+   "lift:ai-fourth:leaf:3": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "lift:ai-fourth:leaf:4": [
+    0.0,
+    0.225,
+    0.0
+   ],
+   "lift:ai-roof:leaf:1": [
+    0.0,
+    -0.45,
+    0.0
+   ],
+   "lift:ai-roof:leaf:2": [
+    0.0,
+    -0.225,
+    0.0
+   ],
+   "lift:ai-roof:leaf:3": [
+    0.0,
+    0.45,
+    0.0
+   ],
+   "lift:ai-roof:leaf:4": [
+    0.0,
+    0.225,
+    0.0
    ]
   }
  },
@@ -1140,109 +4456,1472 @@
    "look": [
     7.0,
     4.0,
-    1.46
-   ]
+    1.5
+   ],
+   "group_en": "Street",
+   "group_fa": "خیابان"
   },
   {
-   "name_en": "Entry corridor",
-   "name_fa": "راهروی ورودی",
+   "name_en": "Gateway",
+   "name_fa": "ورودی",
    "pos": [
-    7.0,
-    1.6,
+    7.5,
+    8.4,
     0.025
    ],
    "look": [
-    7.0,
-    9.0,
+    7.5,
+    5.4,
     1.475
-   ]
+   ],
+   "level": "ai-ground",
+   "group_en": "Ground floor and yard",
+   "group_fa": "همکف و حیاط"
   },
   {
-   "name_en": "Lift",
-   "name_fa": "آسانسور",
+   "name_en": "Two cars",
+   "name_fa": "دو خودرو",
    "pos": [
-    7.1,
-    6.9,
+    3.9,
+    0.9,
     0.025
    ],
    "look": [
-    8.6,
-    6.2,
+    3.9,
+    3.9,
     1.475
-   ]
+   ],
+   "level": "ai-ground",
+   "group_en": "Ground floor and yard",
+   "group_fa": "همکف و حیاط"
   },
   {
-   "name_en": "First-floor landing",
-   "name_fa": "پاگرد طبقهٔ اول",
+   "name_en": "Motorcycles",
+   "name_fa": "موتورها",
    "pos": [
-    7.3,
-    4.6,
+    4.2,
+    11.4,
+    0.025
+   ],
+   "look": [
+    4.2,
+    8.4,
+    1.475
+   ],
+   "level": "ai-ground",
+   "group_en": "Ground floor and yard",
+   "group_fa": "همکف و حیاط"
+  },
+  {
+   "name_en": "Open-air car place on a deck over the court's west third",
+   "name_fa": "جای خودروی روباز روی عرشه‌ای بالای یک‌سوم غربی گودال",
+   "pos": [
+    0.6,
+    16.8,
+    0.0
+   ],
+   "look": [
+    2.72,
+    14.68,
+    1.45
+   ],
+   "level": "ai-ground",
+   "group_en": "Ground floor and yard",
+   "group_fa": "همکف و حیاط"
+  },
+  {
+   "name_en": "Couple bedroom",
+   "name_fa": "اتاق خواب زوج",
+   "pos": [
+    2.4,
+    3.0,
     2.985
    ],
    "look": [
-    7.4,
-    7.0,
+    3.55,
+    5.77,
     4.435
-   ]
+   ],
+   "level": "ai-first",
+   "group_en": "Home A",
+   "group_fa": "خانهٔ A"
   },
   {
-   "name_en": "Home A: living room",
-   "name_fa": "خانهٔ A: نشیمن",
+   "name_en": "Family hall and dining",
+   "name_fa": "هال و ناهارخوری",
    "pos": [
-    5.6,
-    9.9,
+    3.9,
+    8.1,
     2.985
+   ],
+   "look": [
+    6.02,
+    10.22,
+    4.435
+   ],
+   "level": "ai-first",
+   "group_en": "Home A",
+   "group_fa": "خانهٔ A"
+  },
+  {
+   "name_en": "Bathroom",
+   "name_fa": "حمام",
+   "pos": [
+    2.1,
+    4.2,
+    2.985
+   ],
+   "look": [
+    4.87,
+    5.35,
+    4.435
+   ],
+   "level": "ai-first",
+   "group_en": "Home A",
+   "group_fa": "خانهٔ A"
+  },
+  {
+   "name_en": "Second bedroom",
+   "name_fa": "اتاق خواب دوم",
+   "pos": [
+    5.7,
+    2.1,
+    2.985
+   ],
+   "look": [
+    5.7,
+    5.1,
+    4.435
+   ],
+   "level": "ai-first",
+   "group_en": "Home A",
+   "group_fa": "خانهٔ A"
+  },
+  {
+   "name_en": "Shower room by the entrance",
+   "name_fa": "حمام کنار ورودی",
+   "pos": [
+    8.1,
+    8.1,
+    2.985
+   ],
+   "look": [
+    5.33,
+    9.25,
+    4.435
+   ],
+   "level": "ai-first",
+   "group_en": "Home A",
+   "group_fa": "خانهٔ A"
+  },
+  {
+   "name_en": "Living and dining",
+   "name_fa": "نشیمن و ناهارخوری",
+   "pos": [
+    6.0,
+    12.9,
+    2.985
+   ],
+   "look": [
+    8.12,
+    15.02,
+    4.435
+   ],
+   "level": "ai-first",
+   "group_en": "Home A",
+   "group_fa": "خانهٔ A"
+  },
+  {
+   "name_en": "Kitchen on the yard wall with an island at the living room's edge",
+   "name_fa": "آشپزخانه رو به حیاط با جزیره در لبهٔ نشیمن",
+   "pos": [
+    9.0,
+    12.6,
+    2.985
+   ],
+   "look": [
+    6.88,
+    10.48,
+    4.435
+   ],
+   "level": "ai-first",
+   "group_en": "Home A",
+   "group_fa": "خانهٔ A"
+  },
+  {
+   "name_en": "Floating balcony",
+   "name_fa": "بالکن معلق",
+   "pos": [
+    6.6,
+    15.0,
+    3.0
+   ],
+   "look": [
+    7.75,
+    17.77,
+    4.45
+   ],
+   "level": "ai-first",
+   "group_en": "Home A",
+   "group_fa": "خانهٔ A"
+  },
+  {
+   "name_en": "Couple bedroom",
+   "name_fa": "اتاق خواب زوج",
+   "pos": [
+    3.6,
+    2.7,
+    6.385
+   ],
+   "look": [
+    4.75,
+    5.47,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home C",
+   "group_fa": "خانهٔ C"
+  },
+  {
+   "name_en": "The hall by the kitchen's opening",
+   "name_fa": "هال کنار دهانهٔ آشپزخانه",
+   "pos": [
+    3.3,
+    9.0,
+    6.385
+   ],
+   "look": [
+    4.45,
+    6.23,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home C",
+   "group_fa": "خانهٔ C"
+  },
+  {
+   "name_en": "Bathroom",
+   "name_fa": "حمام",
+   "pos": [
+    1.5,
+    4.2,
+    6.385
+   ],
+   "look": [
+    4.5,
+    4.2,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home C",
+   "group_fa": "خانهٔ C"
+  },
+  {
+   "name_en": "Second room",
+   "name_fa": "اتاق دوم",
+   "pos": [
+    6.0,
+    2.4,
+    6.385
+   ],
+   "look": [
+    4.85,
+    5.17,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home C",
+   "group_fa": "خانهٔ C"
+  },
+  {
+   "name_en": "Kitchen beside the living room",
+   "name_fa": "آشپزخانه کنار نشیمن",
+   "pos": [
+    2.4,
+    8.4,
+    6.385
+   ],
+   "look": [
+    4.52,
+    6.28,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home C",
+   "group_fa": "خانهٔ C"
+  },
+  {
+   "name_en": "Caretaker's living room on the yard",
+   "name_fa": "نشیمن سرایدار رو به حیاط",
+   "pos": [
+    3.0,
+    9.9,
+    6.385
+   ],
+   "look": [
+    4.15,
+    7.13,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home C",
+   "group_fa": "خانهٔ C"
+  },
+  {
+   "name_en": "Living room on the yard",
+   "name_fa": "نشیمن رو به حیاط",
+   "pos": [
+    7.2,
+    12.6,
+    6.385
+   ],
+   "look": [
+    7.2,
+    15.6,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home D",
+   "group_fa": "خانهٔ D"
+  },
+  {
+   "name_en": "Kitchen on the yard wall",
+   "name_fa": "آشپزخانه رو به حیاط",
+   "pos": [
+    8.7,
+    12.3,
+    6.385
+   ],
+   "look": [
+    5.93,
+    13.45,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home D",
+   "group_fa": "خانهٔ D"
+  },
+  {
+   "name_en": "Floating balcony",
+   "name_fa": "بالکن معلق",
+   "pos": [
+    6.9,
+    15.0,
+    6.385
+   ],
+   "look": [
+    6.9,
+    18.0,
+    7.835
+   ],
+   "level": "ai-second",
+   "group_en": "Home D",
+   "group_fa": "خانهٔ D"
+  },
+  {
+   "name_en": "Bathroom",
+   "name_fa": "حمام",
+   "pos": [
+    9.0,
+    10.8,
+    9.785
+   ],
+   "look": [
+    6.23,
+    9.65,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home D",
+   "group_fa": "خانهٔ D"
+  },
+  {
+   "name_en": "Couple bedroom on the yard",
+   "name_fa": "اتاق خواب زوج رو به حیاط",
+   "pos": [
+    7.2,
+    11.4,
+    9.785
+   ],
+   "look": [
+    7.2,
+    8.4,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home D",
+   "group_fa": "خانهٔ D"
+  },
+  {
+   "name_en": "Bedroom",
+   "name_fa": "اتاق خواب یک‌نفره",
+   "pos": [
+    1.8,
+    3.0,
+    9.785
+   ],
+   "look": [
+    2.95,
+    5.77,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Bedroom",
+   "name_fa": "اتاق خواب یک‌نفره",
+   "pos": [
+    3.9,
+    3.3,
+    9.785
+   ],
+   "look": [
+    3.9,
+    6.3,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Homework corner at the street window",
+   "name_fa": "گوشهٔ درس کنار پنجرهٔ خیابان",
+   "pos": [
+    6.6,
+    1.8,
+    9.785
+   ],
+   "look": [
+    5.45,
+    4.57,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Play hall at the top of the stair",
+   "name_fa": "هال بازی بالای پله",
+   "pos": [
+    4.2,
+    5.1,
+    9.785
+   ],
+   "look": [
+    4.2,
+    8.1,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Bathroom with the washing machine",
+   "name_fa": "حمام با ماشین لباس‌شویی",
+   "pos": [
+    5.4,
+    6.6,
+    9.785
+   ],
+   "look": [
+    2.63,
+    5.45,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Covered terrace",
+   "name_fa": "مهتابی سرپوشیده",
+   "pos": [
+    3.6,
+    13.2,
+    9.785
+   ],
+   "look": [
+    3.6,
+    16.2,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Couple bedroom",
+   "name_fa": "اتاق خواب زوج",
+   "pos": [
+    1.5,
+    0.9,
+    13.185
+   ],
+   "look": [
+    4.5,
+    0.9,
+    14.635
+   ],
+   "level": "ai-fourth",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Couple's bathroom",
+   "name_fa": "حمام زوج",
+   "pos": [
+    6.9,
+    1.8,
+    13.185
+   ],
+   "look": [
+    4.13,
+    0.65,
+    14.635
+   ],
+   "level": "ai-fourth",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Family hall at the top of the stair",
+   "name_fa": "هال بالای پله",
+   "pos": [
+    2.7,
+    4.8,
+    13.185
+   ],
+   "look": [
+    2.7,
+    7.8,
+    14.635
+   ],
+   "level": "ai-fourth",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Kitchen on the yard wall with an island",
+   "name_fa": "آشپزخانه رو به حیاط با جزیره",
+   "pos": [
+    2.7,
+    9.9,
+    13.185
+   ],
+   "look": [
+    5.47,
+    11.05,
+    14.635
+   ],
+   "level": "ai-fourth",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Living and dining for eight",
+   "name_fa": "نشیمن و ناهارخوری برای هشت نفر",
+   "pos": [
+    6.9,
+    13.2,
+    13.185
+   ],
+   "look": [
+    6.9,
+    10.2,
+    14.635
+   ],
+   "level": "ai-fourth",
+   "group_en": "Home B",
+   "group_fa": "خانهٔ B"
+  },
+  {
+   "name_en": "Landing: Roof kitchen garden for every home",
+   "name_fa": "پاگرد: بام باغچهٔ خوراکی برای همهٔ واحدها",
+   "pos": [
+    7.2,
+    4.2,
+    16.585
+   ],
+   "look": [
+    5.08,
+    6.32,
+    18.035
+   ],
+   "level": "ai-roof",
+   "group_en": "Roof garden",
+   "group_fa": "باغ بام"
+  },
+  {
+   "name_en": "Drying yard",
+   "name_fa": "حیاط خشک‌کن",
+   "pos": [
+    4.2,
+    2.7,
+    16.585
+   ],
+   "look": [
+    6.32,
+    4.82,
+    18.035
+   ],
+   "level": "ai-roof",
+   "group_en": "Roof garden",
+   "group_fa": "باغ بام"
+  },
+  {
+   "name_en": "Sunny yard over B's bath",
+   "name_fa": "حیاط آفتابی روی حمام B",
+   "pos": [
+    5.7,
+    2.4,
+    16.585
+   ],
+   "look": [
+    6.85,
+    5.17,
+    18.035
+   ],
+   "level": "ai-roof",
+   "group_en": "Roof garden",
+   "group_fa": "باغ بام"
+  },
+  {
+   "name_en": "Potting and harvest station under the vine",
+   "name_fa": "ایستگاه کاشت و برداشت زیر تاک",
+   "pos": [
+    4.5,
+    6.3,
+    16.585
+   ],
+   "look": [
+    6.62,
+    4.18,
+    18.035
+   ],
+   "level": "ai-roof",
+   "group_en": "Roof garden",
+   "group_fa": "باغ بام"
+  },
+  {
+   "name_en": "Main path under the grape arbour",
+   "name_fa": "راه اصلی زیر داربست انگور",
+   "pos": [
+    5.4,
+    7.5,
+    16.585
+   ],
+   "look": [
+    6.55,
+    4.73,
+    18.035
+   ],
+   "level": "ai-roof",
+   "group_en": "Roof garden",
+   "group_fa": "باغ بام"
+  },
+  {
+   "name_en": "Walk along the hedge",
+   "name_fa": "راه کنار پرچین",
+   "pos": [
+    2.1,
+    13.2,
+    16.585
+   ],
+   "look": [
+    5.1,
+    13.2,
+    18.035
+   ],
+   "level": "ai-roof",
+   "group_en": "Roof garden",
+   "group_fa": "باغ بام"
+  },
+  {
+   "name_en": "Cross path",
+   "name_fa": "راه عرضی",
+   "pos": [
+    6.3,
+    9.0,
+    16.585
+   ],
+   "look": [
+    7.45,
+    6.23,
+    18.035
+   ],
+   "level": "ai-roof",
+   "group_en": "Roof garden",
+   "group_fa": "باغ بام"
+  },
+  {
+   "name_en": "Harvest table for the building's gatherings",
+   "name_fa": "میز برداشت برای دورهمی‌های ساختمان",
+   "pos": [
+    8.7,
+    10.8,
+    16.585
+   ],
+   "look": [
+    7.55,
+    8.03,
+    18.035
+   ],
+   "level": "ai-roof",
+   "group_en": "Roof garden",
+   "group_fa": "باغ بام"
+  },
+  {
+   "name_en": "Landing: Basement",
+   "name_fa": "پاگرد: زیرزمین",
+   "pos": [
+    7.2,
+    5.4,
+    -3.375
+   ],
+   "look": [
+    7.2,
+    8.4,
+    -1.925
+   ],
+   "level": "ai-basement",
+   "group_en": "Shared floor, −1",
+   "group_fa": "طبقهٔ مشترک، ۱−"
+  },
+  {
+   "name_en": "Gym for residents",
+   "name_fa": "باشگاه کوچک ساکنان",
+   "pos": [
+    2.7,
+    3.0,
+    -3.375
+   ],
+   "look": [
+    2.7,
+    6.0,
+    -1.925
+   ],
+   "level": "ai-basement",
+   "group_en": "Shared floor, −1",
+   "group_fa": "طبقهٔ مشترک، ۱−"
+  },
+  {
+   "name_en": "Open middle",
+   "name_fa": "میانهٔ باز",
+   "pos": [
+    3.3,
+    8.1,
+    -3.375
+   ],
+   "look": [
+    4.45,
+    10.87,
+    -1.925
+   ],
+   "level": "ai-basement",
+   "group_en": "Shared floor, −1",
+   "group_fa": "طبقهٔ مشترک، ۱−"
+  },
+  {
+   "name_en": "Shared room",
+   "name_fa": "اتاق مشترک",
+   "pos": [
+    5.4,
+    10.2,
+    -3.375
+   ],
+   "look": [
+    5.4,
+    7.2,
+    -1.925
+   ],
+   "level": "ai-basement",
+   "group_en": "Shared floor, −1",
+   "group_fa": "طبقهٔ مشترک، ۱−"
+  },
+  {
+   "name_en": "Tea corner",
+   "name_fa": "گوشهٔ چای",
+   "pos": [
+    1.8,
+    12.3,
+    -3.375
+   ],
+   "look": [
+    4.8,
+    12.3,
+    -1.925
+   ],
+   "level": "ai-basement",
+   "group_en": "Shared floor, −1",
+   "group_fa": "طبقهٔ مشترک، ۱−"
+  },
+  {
+   "name_en": "East bay of the shared room",
+   "name_fa": "بخش شرقی اتاق مشترک",
+   "pos": [
+    9.3,
+    13.2,
+    -3.375
+   ],
+   "look": [
+    7.18,
+    11.08,
+    -1.925
+   ],
+   "level": "ai-basement",
+   "group_en": "Shared floor, −1",
+   "group_fa": "طبقهٔ مشترک، ۱−"
+  },
+  {
+   "name_en": "Two-flight stair down from the bridge",
+   "name_fa": "پلهٔ دوبازو از پل",
+   "pos": [
+    8.4,
+    15.0,
+    -3.4
+   ],
+   "look": [
+    5.63,
+    13.85,
+    -1.95
+   ],
+   "level": "ai-basement",
+   "group_en": "Shared floor, −1",
+   "group_fa": "طبقهٔ مشترک، ۱−"
+  },
+  {
+   "name_en": "Landing: Level −2",
+   "name_fa": "پاگرد: تراز ‎−۲",
+   "pos": [
+    7.2,
+    4.2,
+    -6.495
+   ],
+   "look": [
+    4.2,
+    4.2,
+    -5.045
+   ],
+   "level": "ai-minus2",
+   "group_en": "Plant and stores, −2",
+   "group_fa": "موتورخانه و انباری، ۲−"
+  },
+  {
+   "name_en": "Stores",
+   "name_fa": "انباری",
+   "pos": [
+    6.0,
+    5.4,
+    -6.495
    ],
    "look": [
     3.0,
-    13.5,
-    4.435
-   ]
-  },
-  {
-   "name_en": "Home A: kitchen",
-   "name_fa": "خانهٔ A: آشپزخانه",
-   "pos": [
-    6.7,
-    10.4,
-    2.985
+    5.4,
+    -5.045
    ],
-   "look": [
-    9.4,
-    13.0,
-    4.435
-   ]
-  },
-  {
-   "name_en": "Home A: balcony",
-   "name_fa": "خانهٔ A: بالکن",
-   "pos": [
-    6.9,
-    14.7,
-    2.985
-   ],
-   "look": [
-    6.0,
-    20.0,
-    4.435
-   ]
-  },
-  {
-   "name_en": "Home A: couple bedroom",
-   "name_fa": "خانهٔ A: اتاق خواب زوج",
-   "pos": [
-    3.8,
-    2.9,
-    2.985
-   ],
-   "look": [
-    1.6,
-    1.0,
-    4.435
-   ]
+   "level": "ai-minus2",
+   "group_en": "Plant and stores, −2",
+   "group_fa": "موتورخانه و انباری، ۲−"
   }
  ],
  "lamps": [
+  {
+   "pos": [
+    7.62,
+    5.61,
+    -4.405
+   ],
+   "kind": "wall",
+   "watts": 12.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · B2-lift-light",
+   "part": "ai-minus2"
+  },
+  {
+   "pos": [
+    9.1,
+    1.55,
+    -3.88
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    9.1,
+    4.05,
+    -3.88
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    7.275,
+    4.45,
+    -3.88
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-minus2"
+  },
+  {
+   "pos": [
+    1.837,
+    5.5,
+    -3.88
+   ],
+   "kind": "downlight",
+   "watts": 80.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · w-stores",
+   "part": "ai-minus2"
+  },
+  {
+   "pos": [
+    5.012,
+    5.5,
+    -3.88
+   ],
+   "kind": "downlight",
+   "watts": 80.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · w-stores",
+   "part": "ai-minus2"
+  },
+  {
+   "pos": [
+    7.275,
+    6.55,
+    -3.88
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-minus2"
+  },
+  {
+   "pos": [
+    8.95,
+    15.82,
+    -2.921
+   ],
+   "kind": "ceiling",
+   "watts": 1.5,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "step light lamp",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    8.95,
+    16.38,
+    -2.563
+   ],
+   "kind": "ceiling",
+   "watts": 1.5,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "step light lamp.001",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    8.95,
+    16.94,
+    -2.205
+   ],
+   "kind": "ceiling",
+   "watts": 1.5,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "step light lamp.002",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    8.95,
+    17.5,
+    -1.847
+   ],
+   "kind": "ceiling",
+   "watts": 1.5,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "step light lamp.003",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    7.075,
+    13.7,
+    -1.4
+   ],
+   "kind": "wall",
+   "watts": 6.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp.005",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    8.4,
+    14.375,
+    -1.4
+   ],
+   "kind": "wall",
+   "watts": 8.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp.002",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    0.425,
+    15.3,
+    -1.4
+   ],
+   "kind": "wall",
+   "watts": 8.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    0.425,
+    18.1,
+    -1.4
+   ],
+   "kind": "wall",
+   "watts": 8.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp.001",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    7.62,
+    5.61,
+    -1.285
+   ],
+   "kind": "wall",
+   "watts": 12.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · B-lift-light",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    1.65,
+    13.15,
+    -1.15
+   ],
+   "kind": "ceiling",
+   "watts": 18.4,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-tea",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    9.1,
+    1.55,
+    -0.48
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    9.1,
+    4.05,
+    -0.48
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    7.275,
+    4.375,
+    -0.48
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    7.275,
+    6.325,
+    -0.48
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    8.675,
+    8.35,
+    -0.48
+   ],
+   "kind": "downlight",
+   "watts": 18.3,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · w-store",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    9.5,
+    11.775,
+    -0.48
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · w-room-se",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    3.05,
+    13.0,
+    -0.48
+   ],
+   "kind": "ceiling",
+   "watts": 35.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · w-room-w",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    8.85,
+    13.0,
+    -0.48
+   ],
+   "kind": "ceiling",
+   "watts": 35.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · w-room-e",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    1.8,
+    1.86,
+    -0.34
+   ],
+   "kind": "ceiling",
+   "watts": 95.5,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-gym",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    4.2,
+    1.86,
+    -0.34
+   ],
+   "kind": "ceiling",
+   "watts": 36.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-gym.001",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    6.6,
+    1.86,
+    -0.34
+   ],
+   "kind": "ceiling",
+   "watts": 36.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-gym.002",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    6.8,
+    10.66,
+    -0.34
+   ],
+   "kind": "ceiling",
+   "watts": 21.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-room.003",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    1.75,
+    11.56,
+    -0.34
+   ],
+   "kind": "ceiling",
+   "watts": 88.4,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-room",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    4.65,
+    11.81,
+    -0.34
+   ],
+   "kind": "ceiling",
+   "watts": 33.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-room.001",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    9.15,
+    11.81,
+    -0.34
+   ],
+   "kind": "ceiling",
+   "watts": 33.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-room.002",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    4.75,
+    5.2,
+    -0.33
+   ],
+   "kind": "ceiling",
+   "watts": 152.4,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-mid",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    4.75,
+    8.0,
+    -0.33
+   ],
+   "kind": "ceiling",
+   "watts": 27.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-mid.001",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    7.3,
+    8.3,
+    -0.33
+   ],
+   "kind": "ceiling",
+   "watts": 11.3,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-foyer",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    9.5,
+    10.55,
+    -0.33
+   ],
+   "kind": "ceiling",
+   "watts": 12.9,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-changing",
+   "part": "ai-basement"
+  },
+  {
+   "pos": [
+    1.2,
+    12.55,
+    -0.33
+   ],
+   "kind": "ceiling",
+   "watts": 12.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "lamp · w-tea.001",
+   "part": "ai-basement"
+  },
   {
    "pos": [
     10.075,
@@ -1256,7 +5935,8 @@
     0.8,
     0.6
    ],
-   "name": "wall light lamp.003"
+   "name": "wall light lamp.003",
+   "part": "shell"
   },
   {
    "pos": [
@@ -1271,7 +5951,8 @@
     0.8,
     0.6
    ],
-   "name": "wall light lamp.004"
+   "name": "wall light lamp.004",
+   "part": "shell"
   },
   {
    "pos": [
@@ -1286,7 +5967,8 @@
     0.82,
     0.62
    ],
-   "name": "lift · wall light lamp"
+   "name": "lift · wall light lamp",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1301,7 +5983,8 @@
     0.72,
     0.45
    ],
-   "name": "wall light lamp · street-lamp"
+   "name": "wall light lamp · street-lamp",
+   "part": "shell"
   },
   {
    "pos": [
@@ -1316,7 +5999,8 @@
     0.93,
     0.84
    ],
-   "name": "lift car · lamp"
+   "name": "lift car · lamp",
+   "part": "shell"
   },
   {
    "pos": [
@@ -1331,7 +6015,8 @@
     0.72,
     0.45
    ],
-   "name": "wall light lamp · corridor-light-1"
+   "name": "wall light lamp · corridor-light-1",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1346,7 +6031,8 @@
     0.72,
     0.45
    ],
-   "name": "wall light lamp · corridor-light-2"
+   "name": "wall light lamp · corridor-light-2",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1361,7 +6047,8 @@
     0.72,
     0.45
    ],
-   "name": "wall light lamp · corridor-light-3"
+   "name": "wall light lamp · corridor-light-3",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1376,7 +6063,8 @@
     0.72,
     0.45
    ],
-   "name": "wall light lamp · corridor-light-4"
+   "name": "wall light lamp · corridor-light-4",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1391,7 +6079,8 @@
     0.72,
     0.45
    ],
-   "name": "wall light lamp · corridor-light-5"
+   "name": "wall light lamp · corridor-light-5",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1406,7 +6095,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · stair"
+   "name": "lamp, switched on · stair",
+   "part": "shell"
   },
   {
    "pos": [
@@ -1421,7 +6111,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · cars-1"
+   "name": "lamp, switched on · cars-1",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1436,7 +6127,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · cars-1"
+   "name": "lamp, switched on · cars-1",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1451,7 +6143,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · lobby"
+   "name": "lamp, switched on · lobby",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1466,7 +6159,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · stair"
+   "name": "lamp, switched on · stair",
+   "part": "shell"
   },
   {
    "pos": [
@@ -1481,7 +6175,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · aisle-w"
+   "name": "lamp, switched on · aisle-w",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1496,7 +6191,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · strip-w"
+   "name": "lamp, switched on · strip-w",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1511,7 +6207,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · cars-2"
+   "name": "lamp, switched on · cars-2",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1526,7 +6223,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · drive"
+   "name": "lamp, switched on · drive",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1541,7 +6239,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · store-n"
+   "name": "lamp, switched on · store-n",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1556,12 +6255,13 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · cars-2"
+   "name": "lamp, switched on · cars-2",
+   "part": "ai-ground"
   },
   {
    "pos": [
-    0.775,
-    10.338,
+    1.0,
+    9.7,
     2.48
    ],
    "kind": "downlight",
@@ -1571,7 +6271,24 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · store-w"
+   "name": "lamp, switched on · store-w",
+   "part": "ai-ground"
+  },
+  {
+   "pos": [
+    1.0,
+    9.7,
+    2.48
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · store-w",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1586,7 +6303,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · store-e"
+   "name": "lamp, switched on · store-e",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1601,7 +6319,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · lobby"
+   "name": "lamp, switched on · lobby",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1616,7 +6335,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · bikes"
+   "name": "lamp, switched on · bikes",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1631,22 +6351,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · drive"
-  },
-  {
-   "pos": [
-    0.775,
-    12.213,
-    2.48
-   ],
-   "kind": "downlight",
-   "watts": 18.0,
-   "color": [
-    1.0,
-    0.8,
-    0.58
-   ],
-   "name": "lamp, switched on · store-w"
+   "name": "lamp, switched on · drive",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1661,7 +6367,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · store-e"
+   "name": "lamp, switched on · store-e",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1676,7 +6383,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · bikes"
+   "name": "lamp, switched on · bikes",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1691,7 +6399,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · drive-w"
+   "name": "lamp, switched on · drive-w",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1706,7 +6415,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · yard-way"
+   "name": "lamp, switched on · yard-way",
+   "part": "ai-ground"
   },
   {
    "pos": [
@@ -1721,7 +6431,8 @@
     0.8,
     0.58
    ],
-   "name": "table lamp, switched on · a-bed.001"
+   "name": "table lamp, switched on · a-bed.001",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1736,7 +6447,8 @@
     0.8,
     0.58
    ],
-   "name": "table lamp, switched on · a-bed"
+   "name": "table lamp, switched on · a-bed",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1751,7 +6463,8 @@
     0.8,
     0.58
    ],
-   "name": "table lamp, switched on · a-room2"
+   "name": "table lamp, switched on · a-room2",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1766,7 +6479,8 @@
     0.72,
     0.45
    ],
-   "name": "wall light lamp · F1-lift-light"
+   "name": "wall light lamp · F1-lift-light",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1781,7 +6495,8 @@
     0.72,
     0.45
    ],
-   "name": "wall light lamp · F1-a-entry-door-light"
+   "name": "wall light lamp · F1-a-entry-door-light",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1796,7 +6511,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · stair"
+   "name": "lamp, switched on · stair",
+   "part": "shell"
   },
   {
    "pos": [
@@ -1811,7 +6527,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-bed"
+   "name": "lamp, switched on · a-bed",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1826,7 +6543,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-room2"
+   "name": "lamp, switched on · a-room2",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1841,7 +6559,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · stair"
+   "name": "lamp, switched on · stair",
+   "part": "shell"
   },
   {
    "pos": [
@@ -1856,7 +6575,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-bath"
+   "name": "lamp, switched on · a-bath",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1871,7 +6591,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · landing"
+   "name": "lamp, switched on · landing",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1886,7 +6607,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-entry"
+   "name": "lamp, switched on · a-entry",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1901,7 +6623,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-bath"
+   "name": "lamp, switched on · a-bath",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1916,7 +6639,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-hall"
+   "name": "lamp, switched on · a-hall",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1931,7 +6655,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · landing"
+   "name": "lamp, switched on · landing",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1946,7 +6671,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-entry"
+   "name": "lamp, switched on · a-entry",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1961,7 +6687,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-store"
+   "name": "lamp, switched on · a-store",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1976,7 +6703,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-wc"
+   "name": "lamp, switched on · a-wc",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -1991,7 +6719,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-kitchen"
+   "name": "lamp, switched on · a-kitchen",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -2006,7 +6735,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-living"
+   "name": "lamp, switched on · a-living",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -2021,7 +6751,8 @@
     0.8,
     0.58
    ],
-   "name": "lamp, switched on · a-kitchen"
+   "name": "lamp, switched on · a-kitchen",
+   "part": "ai-first"
   },
   {
    "pos": [
@@ -2036,13 +6767,1609 @@
     0.72,
     0.45
    ],
-   "name": "ceiling light lamp · F1-stair-light"
+   "name": "ceiling light lamp · F1-stair-light",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    1.55,
+    0.45,
+    7.155
+   ],
+   "kind": "table",
+   "watts": 20.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "table lamp, switched on · c-bed.001",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    3.575,
+    0.5,
+    7.175
+   ],
+   "kind": "table",
+   "watts": 20.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "table lamp, switched on · c-bed",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    4.595,
+    1.325,
+    7.555
+   ],
+   "kind": "table",
+   "watts": 15.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "table lamp, switched on · c-room2",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    9.175,
+    8.425,
+    7.555
+   ],
+   "kind": "table",
+   "watts": 15.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "table lamp, switched on · d-nook",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    5.15,
+    9.155,
+    8.335
+   ],
+   "kind": "mirror",
+   "watts": 15.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-wc",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    7.62,
+    5.61,
+    8.475
+   ],
+   "kind": "wall",
+   "watts": 12.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · F2-lift-light",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    6.83,
+    4.275,
+    8.715
+   ],
+   "kind": "wall",
+   "watts": 6.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · F2-c-entry-door-light",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    7.175,
+    7.07,
+    8.715
+   ],
+   "kind": "wall",
+   "watts": 6.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · F2-d-entry-door-light",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    9.1,
+    1.55,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    2.31,
+    1.85,
+    9.28
+   ],
+   "kind": "ceiling",
+   "watts": 57.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-bed",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    6.16,
+    1.85,
+    9.28
+   ],
+   "kind": "ceiling",
+   "watts": 49.9,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-room2",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    9.1,
+    4.05,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    1.575,
+    4.15,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 23.9,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-bath",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    3.772,
+    4.188,
+    9.28
+   ],
+   "kind": "ceiling",
+   "watts": 35.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-hall",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    5.675,
+    4.375,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 21.6,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-entry",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    7.275,
+    4.375,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    1.268,
+    5.6,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 23.9,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-bath",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    5.65,
+    6.0,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 21.6,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-entry",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    7.275,
+    6.325,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    1.575,
+    7.9,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 47.7,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-kitchen",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    8.675,
+    8.275,
+    9.28
+   ],
+   "kind": "ceiling",
+   "watts": 35.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-nook",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    5.375,
+    8.35,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-wc",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    3.35,
+    8.45,
+    9.28
+   ],
+   "kind": "ceiling",
+   "watts": 46.6,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-hall-s",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    6.95,
+    8.6,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 24.6,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-entry",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    5.675,
+    10.3,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 20.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-spiral",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    7.35,
+    10.35,
+    9.28
+   ],
+   "kind": "ceiling",
+   "watts": 35.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-dining",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    9.429,
+    10.726,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 19.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-kitchen",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    2.5,
+    11.7,
+    9.28
+   ],
+   "kind": "ceiling",
+   "watts": 93.2,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-living",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    6.575,
+    12.6,
+    9.28
+   ],
+   "kind": "ceiling",
+   "watts": 46.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-living",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    9.325,
+    12.85,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 19.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-kitchen",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
+    8.55,
+    4.6,
+    9.51
+   ],
+   "kind": "ceiling",
+   "watts": 30.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "ceiling light lamp · F2-stair-light",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    2.775,
+    0.475,
+    10.955
+   ],
+   "kind": "table",
+   "watts": 15.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "table lamp, switched on · b-bed1",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    3.225,
+    1.325,
+    10.955
+   ],
+   "kind": "table",
+   "watts": 15.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "table lamp, switched on · b-bed2",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    7.62,
+    5.61,
+    11.875
+   ],
+   "kind": "wall",
+   "watts": 12.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · F3-lift-light",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    6.83,
+    5.45,
+    12.115
+   ],
+   "kind": "wall",
+   "watts": 6.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · F3-b-hall-door-light",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    7.175,
+    7.07,
+    12.115
+   ],
+   "kind": "wall",
+   "watts": 6.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · F3-d-vest-door-light",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    6.962,
+    1.169,
+    12.68
+   ],
+   "kind": "ceiling",
+   "watts": 32.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-read",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    9.1,
+    1.55,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    1.279,
+    2.3,
+    12.68
+   ],
+   "kind": "ceiling",
+   "watts": 48.6,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-bed1",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    3.965,
+    2.3,
+    12.68
+   ],
+   "kind": "ceiling",
+   "watts": 47.7,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-bed2",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    6.125,
+    3.85,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-hall-n",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    9.1,
+    4.05,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    7.275,
+    4.375,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    3.7,
+    5.1,
+    12.68
+   ],
+   "kind": "ceiling",
+   "watts": 62.4,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-hall",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    7.275,
+    6.325,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    3.825,
+    6.812,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 19.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-pass",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    1.433,
+    6.861,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-stair",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    0.65,
+    6.95,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-nook",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    5.05,
+    7.166,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 19.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-bath",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    2.45,
+    7.675,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.6,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-under",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    7.275,
+    8.15,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-vest",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    8.675,
+    8.535,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-linen",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    1.5,
+    8.538,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-stair",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    3.825,
+    8.538,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 19.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-pass",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    5.675,
+    8.538,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 19.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-bath",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    7.275,
+    10.1,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-hall",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    5.675,
+    10.3,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 20.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-spiral-up",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    8.869,
+    10.865,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 32.4,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-bath",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    6.35,
+    12.6,
+    12.68
+   ],
+   "kind": "ceiling",
+   "watts": 40.3,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-bed",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    9.45,
+    12.847,
+    12.68
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-closet",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    8.55,
+    12.9,
+    12.68
+   ],
+   "kind": "ceiling",
+   "watts": 35.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · d-bed-corner",
+   "part": "ai-third"
+  },
+  {
+   "pos": [
+    8.55,
+    4.6,
+    12.91
+   ],
+   "kind": "ceiling",
+   "watts": 30.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "ceiling light lamp · F3-stair-light",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    8.975,
+    7.645,
+    15.135
+   ],
+   "kind": "mirror",
+   "watts": 15.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-wc",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    7.62,
+    5.61,
+    15.275
+   ],
+   "kind": "wall",
+   "watts": 12.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · F4-lift-light",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    7.175,
+    7.07,
+    15.515
+   ],
+   "kind": "wall",
+   "watts": 6.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · F4-b-hall3-door-light",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    9.1,
+    1.55,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    7.05,
+    1.8,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 28.8,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-bath2",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    2.575,
+    1.85,
+    16.08
+   ],
+   "kind": "ceiling",
+   "watts": 63.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-bed4",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    5.625,
+    1.85,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 28.8,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-bath2",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    9.1,
+    4.05,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    7.275,
+    4.375,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    2.45,
+    4.7,
+    16.08
+   ],
+   "kind": "ceiling",
+   "watts": 68.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-hall4",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    5.467,
+    5.6,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 21.6,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-pantry",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    5.467,
+    6.3,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 21.6,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-pantry",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    7.275,
+    6.325,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    3.825,
+    6.812,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 19.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-way",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    0.65,
+    7.5,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-nook4",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    1.924,
+    7.5,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 19.7,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-stair-up",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    5.55,
+    8.25,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 20.2,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-hall3",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    8.675,
+    8.275,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-wc",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    7.15,
+    8.35,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 20.2,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-hall3",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    1.95,
+    8.538,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 19.7,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-stair-up",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    3.825,
+    8.538,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 19.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-way",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    1.85,
+    10.55,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 32.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-kitchen",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    6.75,
+    11.35,
+    16.08
+   ],
+   "kind": "ceiling",
+   "watts": 140.8,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-living",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    1.85,
+    12.85,
+    16.08
+   ],
+   "kind": "downlight",
+   "watts": 32.1,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · b-kitchen",
+   "part": "ai-fourth"
+  },
+  {
+   "pos": [
+    8.55,
+    4.6,
+    16.31
+   ],
+   "kind": "ceiling",
+   "watts": 30.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "ceiling light lamp · F4-stair-light",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    6.75,
+    7.475,
+    18.46
+   ],
+   "kind": "wall",
+   "watts": 0.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp · roof (off in films)",
+   "part": "ai-roof"
+  },
+  {
+   "pos": [
+    7.95,
+    7.475,
+    18.46
+   ],
+   "kind": "wall",
+   "watts": 0.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp · roof (off in films).001",
+   "part": "ai-roof"
+  },
+  {
+   "pos": [
+    9.6,
+    7.475,
+    18.46
+   ],
+   "kind": "wall",
+   "watts": 0.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp · roof (off in films).002",
+   "part": "ai-roof"
+  },
+  {
+   "pos": [
+    4.625,
+    6.1,
+    18.61
+   ],
+   "kind": "wall",
+   "watts": 0.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp · roof lantern (off in films).002",
+   "part": "ai-roof"
+  },
+  {
+   "pos": [
+    1.975,
+    7.75,
+    18.61
+   ],
+   "kind": "wall",
+   "watts": 0.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp · roof lantern (off in films)",
+   "part": "ai-roof"
+  },
+  {
+   "pos": [
+    4.375,
+    7.75,
+    18.61
+   ],
+   "kind": "wall",
+   "watts": 0.0,
+   "color": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "name": "wall light lamp · roof lantern (off in films).001",
+   "part": "ai-roof"
+  },
+  {
+   "pos": [
+    7.82,
+    5.61,
+    18.675
+   ],
+   "kind": "wall",
+   "watts": 12.0,
+   "color": [
+    1.0,
+    0.72,
+    0.45
+   ],
+   "name": "wall light lamp · R-lift-light",
+   "part": "ai-roof"
+  },
+  {
+   "pos": [
+    9.1,
+    1.55,
+    18.88
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    9.1,
+    4.05,
+    18.88
+   ],
+   "kind": "downlight",
+   "watts": 34.5,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · stair",
+   "part": "shell"
+  },
+  {
+   "pos": [
+    7.275,
+    4.375,
+    18.88
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-roof"
+  },
+  {
+   "pos": [
+    7.275,
+    6.325,
+    18.88
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · landing",
+   "part": "ai-roof"
   }
  ],
  "mirrors": [
   {
    "node": "mirror:1",
-   "group": "a-hall",
+   "group": "basement-w-gym",
+   "center": [
+    3.5,
+    0.32,
+    -2.195
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "box": [
+    [
+     1.5,
+     0.3,
+     -3.12
+    ],
+    [
+     5.5,
+     0.32,
+     -1.27
+    ]
+   ],
+   "part": "ai-basement"
+  },
+  {
+   "node": "mirror:2",
+   "group": "first-a-entry",
    "center": [
     6.504,
     5.15,
@@ -2064,11 +8391,201 @@
      5.65,
      4.935
     ]
-   ]
+   ],
+   "part": "ai-first"
   },
   {
-   "node": "mirror:2",
-   "group": "a-bath",
+   "node": "mirror:3",
+   "group": "fourth-b-hall3",
+   "center": [
+    5.35,
+    7.362,
+    14.81
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "box": [
+    [
+     4.85,
+     7.346,
+     14.485
+    ],
+    [
+     5.85,
+     7.362,
+     15.135
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "mirror:4",
+   "group": "second-c-entry",
+   "center": [
+    5.375,
+    7.204,
+    8.01
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "box": [
+    [
+     4.875,
+     7.188,
+     7.685
+    ],
+    [
+     5.875,
+     7.204,
+     8.335
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "mirror:5",
+   "group": "third-b-bath",
+   "center": [
+    4.82,
+    7.65,
+    11.335
+   ],
+   "normal": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "box": [
+    [
+     4.807,
+     7.349,
+     10.984
+    ],
+    [
+     4.821,
+     7.951,
+     11.686
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "mirror:6",
+   "group": "second-d-rest",
+   "center": [
+    5.175,
+    9.2,
+    7.935
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "box": [
+    [
+     4.858,
+     9.2,
+     7.585
+    ],
+    [
+     5.45,
+     9.35,
+     8.285
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "mirror:7",
+   "group": "basement-common-rest",
+   "center": [
+    9.1,
+    11.35,
+    -1.825
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "box": [
+    [
+     8.808,
+     11.35,
+     -2.175
+    ],
+    [
+     9.35,
+     11.5,
+     -1.475
+    ]
+   ],
+   "part": "ai-basement"
+  },
+  {
+   "node": "mirror:8",
+   "group": "fourth-b-rest",
+   "center": [
+    8.971,
+    7.6,
+    14.735
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "box": [
+    [
+     8.6,
+     7.458,
+     14.385
+    ],
+    [
+     9.35,
+     7.6,
+     15.085
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "mirror:9",
+   "group": "second-c-bath",
+   "center": [
+    2.7,
+    5.025,
+    7.935
+   ],
+   "normal": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "box": [
+    [
+     2.7,
+     4.85,
+     7.585
+    ],
+    [
+     2.842,
+     5.45,
+     8.285
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "mirror:10",
+   "group": "first-a-bath",
    "center": [
     0.4,
     6.246,
@@ -2090,37 +8607,12 @@
      6.55,
      4.885
     ]
-   ]
+   ],
+   "part": "ai-first"
   },
   {
-   "node": "mirror:3",
-   "group": "far",
-   "center": [
-    0.258,
-    6.546,
-    4.535
-   ],
-   "normal": [
-    -1.0,
-    -0.0,
-    0.0
-   ],
-   "box": [
-    [
-     0.258,
-     5.95,
-     4.185
-    ],
-    [
-     0.4,
-     6.55,
-     4.885
-    ]
-   ]
-  },
-  {
-   "node": "mirror:4",
-   "group": "a-wc",
+   "node": "mirror:11",
+   "group": "first-a-rest",
    "center": [
     9.2,
     8.871,
@@ -2142,129 +8634,223 @@
      9.192,
      4.885
     ]
-   ]
+   ],
+   "part": "ai-first"
+  },
+  {
+   "node": "mirror:12",
+   "group": "fourth-b-bath2",
+   "center": [
+    6.15,
+    3.2,
+    14.735
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "box": [
+    [
+     5.85,
+     3.2,
+     14.385
+    ],
+    [
+     6.45,
+     3.342,
+     15.085
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "mirror:13",
+   "group": "third-d-rest",
+   "center": [
+    9.896,
+    11.6,
+    11.335
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "box": [
+    [
+     9.6,
+     11.6,
+     10.985
+    ],
+    [
+     10.192,
+     11.742,
+     11.685
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
+   "node": "mirror:14",
+   "group": "fourth-b-bath2",
+   "center": [
+    5.55,
+    3.2,
+    14.735
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "box": [
+    [
+     5.25,
+     3.2,
+     14.385
+    ],
+    [
+     5.85,
+     3.342,
+     15.085
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "mirror:15",
+   "group": "second-d-rest",
+   "center": [
+    7.7,
+    9.029,
+    8.01
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "box": [
+    [
+     7.549,
+     9.012,
+     7.684
+    ],
+    [
+     7.851,
+     9.03,
+     8.336
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "mirror:16",
+   "group": "second-c-rest",
+   "center": [
+    4.73,
+    4.05,
+    8.005
+   ],
+   "normal": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "box": [
+    [
+     4.729,
+     3.706,
+     7.789
+    ],
+    [
+     4.741,
+     4.394,
+     8.221
+    ]
+   ],
+   "part": "ai-second"
   }
  ],
  "lightmaps": [
   {
-   "file": "lightmaps/a-bath.webp",
-   "group": "a-bath",
+   "file": "lightmaps/back.webp",
+   "group": "back",
    "nodes": [
-    "static:a-bath"
+    "static:back"
    ],
-   "scale": 0.071,
+   "scale": 0.278,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.03228
+   "samples": 40,
+   "median": 0.04043,
+   "part": "shell"
   },
   {
-   "file": "lightmaps/a-bed.webp",
-   "group": "a-bed",
+   "file": "lightmaps/basement-common-rest.webp",
+   "group": "basement-common-rest",
    "nodes": [
-    "static:a-bed"
+    "static:basement-common-rest"
    ],
-   "scale": 0.0533,
+   "scale": 0.1852,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.01902
+   "samples": 40,
+   "median": 0.03037,
+   "part": "ai-basement"
   },
   {
-   "file": "lightmaps/a-hall.webp",
-   "group": "a-hall",
+   "file": "lightmaps/basement-turned.webp",
+   "group": "basement-turned",
    "nodes": [
-    "static:a-hall"
+    "static:basement-turned"
    ],
-   "scale": 0.0628,
+   "scale": 0.2364,
    "encoding": "srgb",
-   "size": 2048,
-   "samples": 96,
-   "median": 0.01831
+   "size": 1024,
+   "samples": 40,
+   "median": 0.03038,
+   "part": "ai-basement"
   },
   {
-   "file": "lightmaps/a-kitchen.webp",
-   "group": "a-kitchen",
+   "file": "lightmaps/basement-w-gym.webp",
+   "group": "basement-w-gym",
    "nodes": [
-    "static:a-kitchen"
+    "static:basement-w-gym"
    ],
-   "scale": 0.0353,
+   "scale": 0.197,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.00978
+   "samples": 40,
+   "median": 0.06129,
+   "part": "ai-basement"
   },
   {
-   "file": "lightmaps/a-living.webp",
-   "group": "a-living",
+   "file": "lightmaps/basement-w-mid.webp",
+   "group": "basement-w-mid",
    "nodes": [
-    "static:a-living"
+    "static:basement-w-mid"
    ],
-   "scale": 0.0457,
+   "scale": 0.2187,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.01324
+   "samples": 40,
+   "median": 0.06538,
+   "part": "ai-basement"
   },
   {
-   "file": "lightmaps/a-room2.webp",
-   "group": "a-room2",
+   "file": "lightmaps/basement-w-room.webp",
+   "group": "basement-w-room",
    "nodes": [
-    "static:a-room2"
+    "static:basement-w-room"
    ],
-   "scale": 0.075,
+   "scale": 0.1217,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.01685
-  },
-  {
-   "file": "lightmaps/a-store.webp",
-   "group": "a-store",
-   "nodes": [
-    "static:a-store"
-   ],
-   "scale": 0.0726,
-   "encoding": "srgb",
-   "size": 2048,
-   "samples": 96,
-   "median": 0.02251
-  },
-  {
-   "file": "lightmaps/a-wc.webp",
-   "group": "a-wc",
-   "nodes": [
-    "static:a-wc"
-   ],
-   "scale": 0.0276,
-   "encoding": "srgb",
-   "size": 2048,
-   "samples": 96,
-   "median": 0.01087
-  },
-  {
-   "file": "lightmaps/carpark.webp",
-   "group": "carpark",
-   "nodes": [
-    "static:carpark"
-   ],
-   "scale": 0.1224,
-   "encoding": "srgb",
-   "size": 2048,
-   "samples": 96,
-   "median": 0.04092
-  },
-  {
-   "file": "lightmaps/corridor.webp",
-   "group": "corridor",
-   "nodes": [
-    "static:corridor"
-   ],
-   "scale": 0.1218,
-   "encoding": "srgb",
-   "size": 2048,
-   "samples": 96,
-   "median": 0.0362
+   "samples": 40,
+   "median": 0.04234,
+   "part": "ai-basement"
   },
   {
    "file": "lightmaps/far.webp",
@@ -2272,44 +8858,601 @@
    "nodes": [
     "static:far"
    ],
-   "scale": 0.3005,
+   "scale": 0.2994,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.10321
+   "samples": 40,
+   "median": 0.10524,
+   "part": "shell"
   },
   {
-   "file": "lightmaps/landing.webp",
-   "group": "landing",
+   "file": "lightmaps/first-a-balcony.webp",
+   "group": "first-a-balcony",
    "nodes": [
-    "static:landing"
+    "static:first-a-balcony"
    ],
-   "scale": 0.1286,
+   "scale": 0.0733,
    "encoding": "srgb",
-   "size": 2048,
-   "samples": 96,
-   "median": 0.03453
+   "size": 1024,
+   "samples": 40,
+   "median": 0.02772,
+   "part": "ai-first"
   },
   {
-   "file": "lightmaps/leaves.webp",
-   "group": "leaves",
+   "file": "lightmaps/first-a-bath.webp",
+   "group": "first-a-bath",
    "nodes": [
-    "leaves:a-hall",
-    "leaves:a-kitchen",
-    "leaves:a-living",
-    "leaves:a-room2",
+    "static:first-a-bath"
+   ],
+   "scale": 0.0716,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.03349,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-a-bed.webp",
+   "group": "first-a-bed",
+   "nodes": [
+    "static:first-a-bed"
+   ],
+   "scale": 0.0455,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01647,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-a-entry.webp",
+   "group": "first-a-entry",
+   "nodes": [
+    "static:first-a-entry"
+   ],
+   "scale": 0.0936,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01805,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-a-hall.webp",
+   "group": "first-a-hall",
+   "nodes": [
+    "static:first-a-hall"
+   ],
+   "scale": 0.0411,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01948,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-a-kitchen.webp",
+   "group": "first-a-kitchen",
+   "nodes": [
+    "static:first-a-kitchen"
+   ],
+   "scale": 0.075,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01032,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-a-living.webp",
+   "group": "first-a-living",
+   "nodes": [
+    "static:first-a-living"
+   ],
+   "scale": 0.0486,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01447,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-a-rest.webp",
+   "group": "first-a-rest",
+   "nodes": [
+    "static:first-a-rest"
+   ],
+   "scale": 0.0463,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01478,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-a-room2.webp",
+   "group": "first-a-room2",
+   "nodes": [
+    "static:first-a-room2"
+   ],
+   "scale": 0.0428,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01426,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-a-store.webp",
+   "group": "first-a-store",
+   "nodes": [
+    "static:first-a-store"
+   ],
+   "scale": 0.0717,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.02319,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-common-rest.webp",
+   "group": "first-common-rest",
+   "nodes": [
+    "static:first-common-rest"
+   ],
+   "scale": 0.2426,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.03401,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/first-turned.webp",
+   "group": "first-turned",
+   "nodes": [
+    "static:first-turned"
+   ],
+   "scale": 0.0722,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.0271,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/fourth-b-bath2.webp",
+   "group": "fourth-b-bath2",
+   "nodes": [
+    "static:fourth-b-bath2"
+   ],
+   "scale": 0.0624,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.03179,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-bed4.webp",
+   "group": "fourth-b-bed4",
+   "nodes": [
+    "static:fourth-b-bed4"
+   ],
+   "scale": 0.0802,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.02563,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-hall3.webp",
+   "group": "fourth-b-hall3",
+   "nodes": [
+    "static:fourth-b-hall3"
+   ],
+   "scale": 0.0719,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 64,
+   "median": 0.03819,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-hall4.webp",
+   "group": "fourth-b-hall4",
+   "nodes": [
+    "static:fourth-b-hall4"
+   ],
+   "scale": 0.1716,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.03636,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-kitchen.webp",
+   "group": "fourth-b-kitchen",
+   "nodes": [
+    "static:fourth-b-kitchen"
+   ],
+   "scale": 0.1811,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.03111,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-living.webp",
+   "group": "fourth-b-living",
+   "nodes": [
+    "static:fourth-b-living"
+   ],
+   "scale": 0.2407,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.03998,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-pantry.webp",
+   "group": "fourth-b-pantry",
+   "nodes": [
+    "static:fourth-b-pantry"
+   ],
+   "scale": 0.0686,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.01727,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-rest.webp",
+   "group": "fourth-b-rest",
+   "nodes": [
+    "static:fourth-b-rest"
+   ],
+   "scale": 0.2839,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.0506,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-stair-up.webp",
+   "group": "fourth-b-stair-up",
+   "nodes": [
+    "static:fourth-b-stair-up"
+   ],
+   "scale": 0.0663,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 64,
+   "median": 0.04085,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-b-way.webp",
+   "group": "fourth-b-way",
+   "nodes": [
+    "static:fourth-b-way"
+   ],
+   "scale": 0.0624,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 64,
+   "median": 0.03673,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-common-rest.webp",
+   "group": "fourth-common-rest",
+   "nodes": [
+    "static:fourth-common-rest"
+   ],
+   "scale": 0.3001,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.03259,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/fourth-turned.webp",
+   "group": "fourth-turned",
+   "nodes": [
+    "static:fourth-turned"
+   ],
+   "scale": 0.2684,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.06397,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/ground-bikes.webp",
+   "group": "ground-bikes",
+   "nodes": [
+    "static:ground-bikes"
+   ],
+   "scale": 0.0825,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.0492,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/ground-cars-1.webp",
+   "group": "ground-cars-1",
+   "nodes": [
+    "static:ground-cars-1"
+   ],
+   "scale": 0.1423,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.03589,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/ground-cars-2.webp",
+   "group": "ground-cars-2",
+   "nodes": [
+    "static:ground-cars-2"
+   ],
+   "scale": 0.109,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.04628,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/ground-common-rest.webp",
+   "group": "ground-common-rest",
+   "nodes": [
+    "static:ground-common-rest"
+   ],
+   "scale": 0.082,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.02692,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/ground-drive.webp",
+   "group": "ground-drive",
+   "nodes": [
+    "static:ground-drive"
+   ],
+   "scale": 0.0772,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.04751,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/ground-lobby.webp",
+   "group": "ground-lobby",
+   "nodes": [
+    "static:ground-lobby"
+   ],
+   "scale": 0.2488,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.03798,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/ground-store-e.webp",
+   "group": "ground-store-e",
+   "nodes": [
+    "static:ground-store-e"
+   ],
+   "scale": 0.1172,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.05938,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/ground-turned.webp",
+   "group": "ground-turned",
+   "nodes": [
+    "static:ground-turned"
+   ],
+   "scale": 0.2188,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.04562,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/leaves-ai-basement.webp",
+   "group": "leaves-ai-basement",
+   "nodes": [
+    "leaves:basement-common-rest",
+    "leaves:basement-w-room"
+   ],
+   "scale": 0.0762,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.01774,
+   "part": "ai-basement"
+  },
+  {
+   "file": "lightmaps/leaves-ai-first.webp",
+   "group": "leaves-ai-first",
+   "nodes": [
+    "leaves:first-a-balcony",
+    "leaves:first-a-hall",
+    "leaves:first-a-kitchen",
+    "leaves:first-a-living",
+    "leaves:first-a-room2"
+   ],
+   "scale": 0.0443,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.0206,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/leaves-ai-fourth.webp",
+   "group": "leaves-ai-fourth",
+   "nodes": [
+    "leaves:fourth-b-hall3",
+    "leaves:fourth-b-living",
+    "leaves:fourth-b-rest"
+   ],
+   "scale": 0.1569,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 64,
+   "median": 0.0699,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/leaves-ai-roof.webp",
+   "group": "leaves-ai-roof",
+   "nodes": [
+    "leaves:roof-common-rest",
+    "leaves:roof-roof-lights",
+    "leaves:roof-roof-table",
+    "leaves:roof-roof-work"
+   ],
+   "scale": 0.2759,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.10167,
+   "part": "ai-roof"
+  },
+  {
+   "file": "lightmaps/leaves-ai-second.webp",
+   "group": "leaves-ai-second",
+   "nodes": [
+    "leaves:second-c-entry",
+    "leaves:second-c-kitchen",
+    "leaves:second-c-living",
+    "leaves:second-c-room2",
+    "leaves:second-common-rest",
+    "leaves:second-d-kitchen",
+    "leaves:second-d-living",
+    "leaves:second-d-rest"
+   ],
+   "scale": 0.0564,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.02519,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/leaves-ai-third.webp",
+   "group": "leaves-ai-third",
+   "nodes": [
+    "leaves:third-b-bed2",
+    "leaves:third-b-hall",
+    "leaves:third-b-loggia",
+    "leaves:third-b-read",
+    "leaves:third-d-rest"
+   ],
+   "scale": 0.0567,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 64,
+   "median": 0.02132,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/leaves-shell.webp",
+   "group": "leaves-shell",
+   "nodes": [
+    "leaves:back",
     "leaves:far",
     "leaves:yard"
    ],
-   "scale": 0.0845,
+   "scale": 0.1864,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 96,
-   "median": 0.0237
+   "samples": 40,
+   "median": 0.02066,
+   "part": "shell"
   },
   {
-   "file": "lightmaps/movable.webp",
-   "group": "movable",
+   "file": "lightmaps/minus2-common-rest.webp",
+   "group": "minus2-common-rest",
+   "nodes": [
+    "static:minus2-common-rest"
+   ],
+   "scale": 0.2257,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 32,
+   "median": 0.02788,
+   "part": "ai-minus2"
+  },
+  {
+   "file": "lightmaps/minus2-turned.webp",
+   "group": "minus2-turned",
+   "nodes": [
+    "static:minus2-turned"
+   ],
+   "scale": 0.5622,
+   "encoding": "srgb",
+   "size": 512,
+   "samples": 32,
+   "median": 0.28683,
+   "part": "ai-minus2"
+  },
+  {
+   "file": "lightmaps/minus2-w-stores.webp",
+   "group": "minus2-w-stores",
+   "nodes": [
+    "static:minus2-w-stores"
+   ],
+   "scale": 0.1042,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 32,
+   "median": 0.02834,
+   "part": "ai-minus2"
+  },
+  {
+   "file": "lightmaps/movable-ai-basement.webp",
+   "group": "movable-ai-basement",
+   "nodes": [
+    "door:B:garden-stair|w-room-e:mesh",
+    "door:B:landing|w-foyer:mesh",
+    "door:B:w-changing|w-room:mesh",
+    "door:B:w-green|w-room-e:mesh"
+   ],
+   "scale": 0.0749,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.04154,
+   "part": "ai-basement"
+  },
+  {
+   "file": "lightmaps/movable-ai-first.webp",
+   "group": "movable-ai-first",
    "nodes": [
     "door:F1:a-balcony|a-living:mesh",
     "door:F1:a-bath|a-bed:mesh",
@@ -2317,29 +9460,161 @@
     "door:F1:a-bed|a-hall:mesh",
     "door:F1:a-entry|a-room2:mesh",
     "door:F1:a-entry|a-wc:mesh",
-    "door:F1:a-entry|landing:mesh",
+    "door:F1:a-entry|landing:mesh"
+   ],
+   "scale": 0.0502,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.01839,
+   "part": "ai-first"
+  },
+  {
+   "file": "lightmaps/movable-ai-fourth.webp",
+   "group": "movable-ai-fourth",
+   "nodes": [
+    "door:F4:b-balcony2|b-living:mesh",
+    "door:F4:b-bath2|b-bed4:mesh",
+    "door:F4:b-bed4|b-hall4:mesh",
+    "door:F4:b-hall3|b-wc:mesh",
+    "door:F4:b-hall3|landing:mesh",
+    "door:F4:b-hall4|b-way:mesh"
+   ],
+   "scale": 0.263,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.04047,
+   "part": "ai-fourth"
+  },
+  {
+   "file": "lightmaps/movable-ai-ground.webp",
+   "group": "movable-ai-ground",
+   "nodes": [
     "door:G:None|lobby:mesh",
     "door:G:bridge|lobby:mesh",
-    "door:G:lobby|stair:mesh",
+    "door:G:lobby|stair:mesh"
+   ],
+   "scale": 0.0857,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.0409,
+   "part": "ai-ground"
+  },
+  {
+   "file": "lightmaps/movable-ai-minus2.webp",
+   "group": "movable-ai-minus2",
+   "nodes": [
+    "door:B2:landing|w-plant:mesh",
+    "door:B2:landing|w-stores:mesh"
+   ],
+   "scale": 0.0667,
+   "encoding": "srgb",
+   "size": 512,
+   "samples": 32,
+   "median": 0.03357,
+   "part": "ai-minus2"
+  },
+  {
+   "file": "lightmaps/movable-ai-roof.webp",
+   "group": "movable-ai-roof",
+   "nodes": [
+    "door:R:landing|roof-arrival:mesh"
+   ],
+   "scale": 0.2858,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.07745,
+   "part": "ai-roof"
+  },
+  {
+   "file": "lightmaps/movable-ai-second.webp",
+   "group": "movable-ai-second",
+   "nodes": [
+    "door:F2:c-bath|c-hall:mesh",
+    "door:F2:c-bed|c-hall:mesh",
+    "door:F2:c-entry|c-room2:mesh",
+    "door:F2:c-entry|landing:mesh",
+    "door:F2:d-balcony|d-living:mesh",
+    "door:F2:d-entry|d-wc:mesh",
+    "door:F2:d-entry|landing:mesh"
+   ],
+   "scale": 0.084,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.04322,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/movable-ai-third.webp",
+   "group": "movable-ai-third",
+   "nodes": [
+    "door:F3:b-bath|b-pass:mesh",
+    "door:F3:b-bed1|b-hall:mesh",
+    "door:F3:b-bed2|b-hall:mesh",
+    "door:F3:b-hall|landing:mesh",
+    "door:F3:b-loggia|b-pass:mesh",
+    "door:F3:d-bath|d-hall:mesh",
+    "door:F3:d-vest|landing:mesh"
+   ],
+   "scale": 0.0636,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.0364,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/movable-shell.webp",
+   "group": "movable-shell",
+   "nodes": [
+    "lift:ai-basement:leaf:1:mesh",
+    "lift:ai-basement:leaf:2:mesh",
+    "lift:ai-basement:leaf:3:mesh",
+    "lift:ai-basement:leaf:4:mesh",
     "lift:ai-first:leaf:1:mesh",
     "lift:ai-first:leaf:2:mesh",
     "lift:ai-first:leaf:3:mesh",
     "lift:ai-first:leaf:4:mesh",
+    "lift:ai-fourth:leaf:1:mesh",
+    "lift:ai-fourth:leaf:2:mesh",
+    "lift:ai-fourth:leaf:3:mesh",
+    "lift:ai-fourth:leaf:4:mesh",
     "lift:ai-ground:leaf:1:mesh",
     "lift:ai-ground:leaf:2:mesh",
     "lift:ai-ground:leaf:3:mesh",
     "lift:ai-ground:leaf:4:mesh",
+    "lift:ai-minus2:leaf:1:mesh",
+    "lift:ai-minus2:leaf:2:mesh",
+    "lift:ai-minus2:leaf:3:mesh",
+    "lift:ai-minus2:leaf:4:mesh",
+    "lift:ai-roof:leaf:1:mesh",
+    "lift:ai-roof:leaf:2:mesh",
+    "lift:ai-roof:leaf:3:mesh",
+    "lift:ai-roof:leaf:4:mesh",
+    "lift:ai-second:leaf:1:mesh",
+    "lift:ai-second:leaf:2:mesh",
+    "lift:ai-second:leaf:3:mesh",
+    "lift:ai-second:leaf:4:mesh",
+    "lift:ai-third:leaf:1:mesh",
+    "lift:ai-third:leaf:2:mesh",
+    "lift:ai-third:leaf:3:mesh",
+    "lift:ai-third:leaf:4:mesh",
     "lift:car:mesh",
     "lift:car:leaf:1:mesh",
     "lift:car:leaf:2:mesh",
     "lift:car:leaf:3:mesh",
     "lift:car:leaf:4:mesh"
    ],
-   "scale": 0.3447,
+   "scale": 0.3783,
    "encoding": "srgb",
-   "size": 2048,
-   "samples": 96,
-   "median": 0.03149
+   "size": 1024,
+   "samples": 40,
+   "median": 0.0312,
+   "part": "shell"
   },
   {
    "file": "lightmaps/plain.webp",
@@ -2347,11 +9622,259 @@
    "nodes": [
     "static:plain"
    ],
-   "scale": 0.2594,
+   "scale": 0.2593,
    "encoding": "srgb",
    "size": 256,
-   "samples": 96,
-   "median": 0.16515
+   "samples": 40,
+   "median": 0.1796,
+   "part": "shell"
+  },
+  {
+   "file": "lightmaps/roof-common-rest.webp",
+   "group": "roof-common-rest",
+   "nodes": [
+    "static:roof-common-rest"
+   ],
+   "scale": 0.2764,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.02811,
+   "part": "ai-roof"
+  },
+  {
+   "file": "lightmaps/roof-roof-lights.webp",
+   "group": "roof-roof-lights",
+   "nodes": [
+    "static:roof-roof-lights"
+   ],
+   "scale": 0.2754,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.08923,
+   "part": "ai-roof"
+  },
+  {
+   "file": "lightmaps/roof-roof-sun.webp",
+   "group": "roof-roof-sun",
+   "nodes": [
+    "static:roof-roof-sun"
+   ],
+   "scale": 0.2799,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.09934,
+   "part": "ai-roof"
+  },
+  {
+   "file": "lightmaps/roof-roof-table.webp",
+   "group": "roof-roof-table",
+   "nodes": [
+    "static:roof-roof-table"
+   ],
+   "scale": 0.202,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.01354,
+   "part": "ai-roof"
+  },
+  {
+   "file": "lightmaps/roof-roof-work.webp",
+   "group": "roof-roof-work",
+   "nodes": [
+    "static:roof-roof-work"
+   ],
+   "scale": 0.2602,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.03356,
+   "part": "ai-roof"
+  },
+  {
+   "file": "lightmaps/roof-turned.webp",
+   "group": "roof-turned",
+   "nodes": [
+    "static:roof-turned"
+   ],
+   "scale": 0.2567,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.04446,
+   "part": "ai-roof"
+  },
+  {
+   "file": "lightmaps/second-c-bath.webp",
+   "group": "second-c-bath",
+   "nodes": [
+    "static:second-c-bath"
+   ],
+   "scale": 0.0735,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.03507,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-c-bed.webp",
+   "group": "second-c-bed",
+   "nodes": [
+    "static:second-c-bed"
+   ],
+   "scale": 0.0786,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.02342,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-c-entry.webp",
+   "group": "second-c-entry",
+   "nodes": [
+    "static:second-c-entry"
+   ],
+   "scale": 0.1082,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.03605,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-c-hall-s.webp",
+   "group": "second-c-hall-s",
+   "nodes": [
+    "static:second-c-hall-s"
+   ],
+   "scale": 0.0567,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.02035,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-c-kitchen.webp",
+   "group": "second-c-kitchen",
+   "nodes": [
+    "static:second-c-kitchen"
+   ],
+   "scale": 0.0552,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01186,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-c-living.webp",
+   "group": "second-c-living",
+   "nodes": [
+    "static:second-c-living"
+   ],
+   "scale": 0.0579,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01377,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-c-rest.webp",
+   "group": "second-c-rest",
+   "nodes": [
+    "static:second-c-rest"
+   ],
+   "scale": 0.1678,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.04709,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-c-room2.webp",
+   "group": "second-c-room2",
+   "nodes": [
+    "static:second-c-room2"
+   ],
+   "scale": 0.0568,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.02227,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-common-rest.webp",
+   "group": "second-common-rest",
+   "nodes": [
+    "static:second-common-rest"
+   ],
+   "scale": 0.26,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.03219,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-d-kitchen.webp",
+   "group": "second-d-kitchen",
+   "nodes": [
+    "static:second-d-kitchen"
+   ],
+   "scale": 0.0483,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01281,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-d-living.webp",
+   "group": "second-d-living",
+   "nodes": [
+    "static:second-d-living"
+   ],
+   "scale": 0.0442,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.01776,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-d-rest.webp",
+   "group": "second-d-rest",
+   "nodes": [
+    "static:second-d-rest"
+   ],
+   "scale": 0.1175,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 40,
+   "median": 0.03314,
+   "part": "ai-second"
+  },
+  {
+   "file": "lightmaps/second-turned.webp",
+   "group": "second-turned",
+   "nodes": [
+    "static:second-turned"
+   ],
+   "scale": 0.4164,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.03173,
+   "part": "ai-second"
   },
   {
    "file": "lightmaps/shaft.webp",
@@ -2359,11 +9882,12 @@
    "nodes": [
     "static:shaft"
    ],
-   "scale": 0.1449,
+   "scale": 0.1381,
    "encoding": "srgb",
    "size": 512,
-   "samples": 96,
-   "median": 0.04363
+   "samples": 40,
+   "median": 0.02398,
+   "part": "shell"
   },
   {
    "file": "lightmaps/stair.webp",
@@ -2371,11 +9895,12 @@
    "nodes": [
     "static:stair"
    ],
-   "scale": 0.1004,
+   "scale": 0.1306,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.02877
+   "samples": 40,
+   "median": 0.03059,
+   "part": "shell"
   },
   {
    "file": "lightmaps/street.webp",
@@ -2383,11 +9908,181 @@
    "nodes": [
     "static:street"
    ],
-   "scale": 0.2627,
+   "scale": 0.2182,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.07507
+   "samples": 40,
+   "median": 0.0603,
+   "part": "shell"
+  },
+  {
+   "file": "lightmaps/third-b-bath.webp",
+   "group": "third-b-bath",
+   "nodes": [
+    "static:third-b-bath"
+   ],
+   "scale": 0.0787,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.0336,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-b-bed1.webp",
+   "group": "third-b-bed1",
+   "nodes": [
+    "static:third-b-bed1"
+   ],
+   "scale": 0.0665,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.02034,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-b-bed2.webp",
+   "group": "third-b-bed2",
+   "nodes": [
+    "static:third-b-bed2"
+   ],
+   "scale": 0.0655,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.02125,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-b-hall.webp",
+   "group": "third-b-hall",
+   "nodes": [
+    "static:third-b-hall"
+   ],
+   "scale": 0.1596,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.03135,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-b-loggia.webp",
+   "group": "third-b-loggia",
+   "nodes": [
+    "static:third-b-loggia"
+   ],
+   "scale": 0.0897,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.02708,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-b-pass.webp",
+   "group": "third-b-pass",
+   "nodes": [
+    "static:third-b-pass"
+   ],
+   "scale": 0.0682,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 64,
+   "median": 0.04234,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-b-read.webp",
+   "group": "third-b-read",
+   "nodes": [
+    "static:third-b-read"
+   ],
+   "scale": 0.0769,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.02578,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-b-rest.webp",
+   "group": "third-b-rest",
+   "nodes": [
+    "static:third-b-rest"
+   ],
+   "scale": 0.1012,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.03193,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-common-rest.webp",
+   "group": "third-common-rest",
+   "nodes": [
+    "static:third-common-rest"
+   ],
+   "scale": 0.2415,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.029,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-d-bed.webp",
+   "group": "third-d-bed",
+   "nodes": [
+    "static:third-d-bed"
+   ],
+   "scale": 0.0578,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 64,
+   "median": 0.02454,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-d-rest.webp",
+   "group": "third-d-rest",
+   "nodes": [
+    "static:third-d-rest"
+   ],
+   "scale": 0.0747,
+   "encoding": "srgb",
+   "size": 2048,
+   "samples": 64,
+   "median": 0.02891,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/third-turned.webp",
+   "group": "third-turned",
+   "nodes": [
+    "static:third-turned"
+   ],
+   "scale": 0.0974,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.0256,
+   "part": "ai-third"
+  },
+  {
+   "file": "lightmaps/turned.webp",
+   "group": "turned",
+   "nodes": [
+    "static:turned"
+   ],
+   "scale": 0.3084,
+   "encoding": "srgb",
+   "size": 1024,
+   "samples": 40,
+   "median": 0.03359,
+   "part": "shell"
   },
   {
    "file": "lightmaps/yard.webp",
@@ -2395,11 +10090,12 @@
    "nodes": [
     "static:yard"
    ],
-   "scale": 0.2714,
+   "scale": 0.1268,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 96,
-   "median": 0.03858
+   "samples": 40,
+   "median": 0.02314,
+   "part": "shell"
   }
  ],
  "light": {
@@ -2438,5 +10134,116 @@
    "baked": false,
    "note": "not baked; still_light night-lamps is the look to aim at: lamps on, deep blue sky"
   }
- }
+ },
+ "parts": [
+  {
+   "id": "shell",
+   "levels": [],
+   "scene": "parts/shell.glb",
+   "near": [],
+   "bytes": 17830348
+  },
+  {
+   "id": "ai-minus2",
+   "levels": [
+    "ai-minus2"
+   ],
+   "scene": "parts/ai-minus2.glb",
+   "near": [
+    "shell",
+    "ai-basement"
+   ],
+   "bytes": 701896
+  },
+  {
+   "id": "ai-basement",
+   "levels": [
+    "ai-basement"
+   ],
+   "scene": "parts/ai-basement.glb",
+   "near": [
+    "shell",
+    "ai-minus2",
+    "ai-ground"
+   ],
+   "bytes": 8425020
+  },
+  {
+   "id": "ai-ground",
+   "levels": [
+    "ai-ground"
+   ],
+   "scene": "parts/ai-ground.glb",
+   "near": [
+    "shell",
+    "ai-basement",
+    "ai-first"
+   ],
+   "bytes": 3728324
+  },
+  {
+   "id": "ai-first",
+   "levels": [
+    "ai-first"
+   ],
+   "scene": "parts/ai-first.glb",
+   "near": [
+    "shell",
+    "ai-ground",
+    "ai-second"
+   ],
+   "bytes": 6448148
+  },
+  {
+   "id": "ai-second",
+   "levels": [
+    "ai-second"
+   ],
+   "scene": "parts/ai-second.glb",
+   "near": [
+    "shell",
+    "ai-first",
+    "ai-third"
+   ],
+   "bytes": 7124524
+  },
+  {
+   "id": "ai-third",
+   "levels": [
+    "ai-third"
+   ],
+   "scene": "parts/ai-third.glb",
+   "near": [
+    "shell",
+    "ai-second",
+    "ai-fourth"
+   ],
+   "bytes": 5728468
+  },
+  {
+   "id": "ai-fourth",
+   "levels": [
+    "ai-fourth"
+   ],
+   "scene": "parts/ai-fourth.glb",
+   "near": [
+    "shell",
+    "ai-third",
+    "ai-roof"
+   ],
+   "bytes": 5681324
+  },
+  {
+   "id": "ai-roof",
+   "levels": [
+    "ai-roof"
+   ],
+   "scene": "parts/ai-roof.glb",
+   "near": [
+    "shell",
+    "ai-fourth"
+   ],
+   "bytes": 21865684
+  }
+ ]
 }
