@@ -5,6 +5,7 @@ import { ShaderChunk, Box3, DoubleSide, Group, LinearFilter, MeshBasicMaterial, 
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { toPlan, toView } from '../core/coords.js';
+import { addRelief, reliefKey } from './surface.js';
 
 const nameOf = (o) => o.userData.name || o.name;   // the loader strips ":" and "." from o.name and keeps the original here
 const isGlass = (m) => /^(glass|water)\b/i.test(m.name) || (m.transmission || 0) > 0.3 || (m.transparent && m.opacity < 0.5);
@@ -106,16 +107,17 @@ export class Building {
   /** The light map already holds all the light a surface gets by day, so the live lights must not light it again. What is
    *  left to them is what the map cannot know: the shadow of the person and of a turning door, and the evening's lamps. */
   trustMap(m) {
-    m.defines.ROOM_BOX = '';
+    m.defines.ROOM_BOX = ''; const leaf = /^leaves/.test(m.name);
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, this.room);
       s.uniforms.liveShare = this.live; s.uniforms.dayShare = this.tint; s.uniforms.mapCurve = this.curve;
       s.fragmentShader = s.fragmentShader.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>\nuniform float liveShare;\nuniform vec3 dayShare;\nuniform vec2 mapCurve;' + MOVING)
         .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n#ifdef USE_LIGHTMAP\nfloat dayLight = pow( dot( lightMapIrradiance, vec3( 0.2126, 0.7152, 0.0722 ) ) / PI * mapCurve.x, mapCurve.y ), corner = clamp( pow( dayLight / 0.03, 0.4 ), 0.25, 1.0 );\nirradiance = lightMapIrradiance * dayShare + ( irradiance - lightMapIrradiance ) * liveShare * 0.6 * corner * within( fenceLow, fenceHigh );\n#endif')
         .replace('#include <lights_fragment_begin>', ShaderChunk.lights_fragment_begin.replace(POINT, POINT + '\ndirectLight.color *= within( lampLow[ i ], lampHigh[ i ] );'))
-        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#ifdef USE_LIGHTMAP\nreflectedLight.directDiffuse *= liveShare * corner;\nreflectedLight.directSpecular *= liveShare;\nreflectedLight.indirectDiffuse *= movingShade( dayLight );\n#endif');
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#ifdef USE_LIGHTMAP\nreflectedLight.directDiffuse *= liveShare * corner;\nreflectedLight.directSpecular *= liveShare;\nreflectedLight.indirectDiffuse *= movingShade( dayLight );\n#endif' + (leaf ? '\nreflectedLight.indirectSpecular *= 0.15;' : ''));   // the open sky's shine on a dark leaf turned it grey-blue
+      addRelief(m, s); s.fragmentShader = s.fragmentShader.replace('irradiance = lightMapIrradiance * dayShare', `irradiance = lightMapIrradiance * dayShare${s.fragmentShader.includes('reliefShade') ? ' * reliefShade' : ''}`);
     };
-    m.customProgramCacheKey = () => 'trust-map';
+    m.customProgramCacheKey = () => 'trust-map' + (leaf ? 'leaf' : '') + reliefKey(m);
   }
 
   /** Glass: what it reflects is as strong as on any glass, however little of its own colour it shows. */

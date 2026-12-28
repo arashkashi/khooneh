@@ -1105,12 +1105,12 @@
    "rects": [
     [
      2.9,
-     3.4,
+     4.45,
      4.75,
      9.4
     ]
    ],
-   "area": 11.1
+   "area": 9.16
   },
   {
    "id": "a-bath",
@@ -1129,6 +1129,42 @@
     ]
    ],
    "area": 8.48
+  },
+  {
+   "id": "a-bed-lobby",
+   "level": "ai-first",
+   "kind": "bedroom",
+   "name_en": "lobby: the couple bedroom's own, with its door; part of the bedroom",
+   "name_fa": "پیش‌اتاق: از آن خواب زوج، با در اتاق؛ بخشی از اتاق خواب",
+   "label_en": "lobby",
+   "label_fa": "پیش‌اتاق",
+   "rects": [
+    [
+     2.9,
+     3.4,
+     4.37,
+     4.45
+    ]
+   ],
+   "area": 1.54
+  },
+  {
+   "id": "a-entry-nook",
+   "level": "ai-first",
+   "kind": "hall",
+   "name_en": "niche: the entry's set-back before the couple room's door; part of the entry hall",
+   "name_fa": "تورفتگی: پس‌رفتگی راهروی ورودی جلوی در اتاق زوج؛ بخشی از راهرو",
+   "label_en": "niche",
+   "label_fa": "تورفتگی",
+   "rects": [
+    [
+     4.37,
+     3.4,
+     4.75,
+     4.45
+    ]
+   ],
+   "area": 0.4
   },
   {
    "id": "a-room2",
@@ -1393,12 +1429,12 @@
    "rects": [
     [
      2.9,
-     3.4,
+     3.85,
      4.75,
      5.2
     ]
    ],
-   "area": 3.33
+   "area": 2.5
   },
   {
    "id": "c-hall-s",
@@ -1435,6 +1471,24 @@
     ]
    ],
    "area": 7.95
+  },
+  {
+   "id": "c-bed-lobby",
+   "level": "ai-second",
+   "kind": "bedroom",
+   "name_en": "lobby: the couple bedroom's own, with its door; part of the bedroom",
+   "name_fa": "پیش‌اتاق: از آن خواب زوج، با در اتاق؛ بخشی از اتاق خواب",
+   "label_en": "lobby",
+   "label_fa": "پیش‌اتاق",
+   "rects": [
+    [
+     2.9,
+     3.4,
+     4.75,
+     3.85
+    ]
+   ],
+   "area": 0.83
   },
   {
    "id": "c-room2",
@@ -2052,8 +2106,8 @@
    "id": "d-bed",
    "level": "ai-third",
    "kind": "bedroom",
-   "name_en": "couple bedroom on the yard, open to the upper landing; its wardrobe alcove beside it",
-   "name_fa": "اتاق خواب زوج رو به حیاط، باز به پاگرد بالا؛ با طاقچهٔ لباس کنارش",
+   "name_en": "couple bedroom on the yard, open to the upper landing; its fitted wardrobe along the east wall",
+   "name_fa": "اتاق خواب زوج رو به حیاط، باز به پاگرد بالا؛ با کمد دیواری سراسری کنار دیوار شرقی",
    "label_en": "couple bedroom on the yard",
    "label_fa": "اتاق خواب زوج رو به حیاط",
    "rects": [
@@ -2070,37 +2124,19 @@
    "id": "d-bed-corner",
    "level": "ai-third",
    "kind": "bedroom",
-   "name_en": "the bedroom's corner south of the bath, by the wardrobe alcove: part of the bedroom",
-   "name_fa": "گوشهٔ اتاق خواب جنوب حمام، کنار طاقچهٔ لباس: بخشی از اتاق خواب",
-   "label_en": "the bedroom's corner south of the bath",
-   "label_fa": "گوشهٔ اتاق خواب جنوب حمام",
+   "name_en": "the bedroom's east part south of the bath, with its fitted wardrobe: part of the bedroom",
+   "name_fa": "بخش شرقی اتاق خواب جنوب حمام، با کمد دیواری: بخشی از اتاق خواب",
+   "label_en": "the bedroom's east part south of the bath",
+   "label_fa": "بخش شرقی اتاق خواب جنوب حمام",
    "rects": [
     [
      7.95,
-     11.8,
-     9.15,
-     14.0
-    ]
-   ],
-   "area": 2.64
-  },
-  {
-   "id": "d-closet",
-   "level": "ai-third",
-   "kind": "storage",
-   "name_en": "wardrobe alcove: rail and shelves behind a curtain, open to the bedroom",
-   "name_fa": "طاقچهٔ لباس: رگال و قفسه پشت پرده، باز به اتاق خواب",
-   "label_en": "wardrobe alcove",
-   "label_fa": "طاقچهٔ لباس",
-   "rects": [
-    [
-     9.15,
      11.8,
      10.2,
      14.0
     ]
    ],
-   "area": 2.31
+   "area": 4.95
   },
   {
    "id": "stair",
@@ -3377,30 +3413,30 @@
    "part": "ai-first"
   },
   {
-   "node": "door:F1:a-bed|a-hall",
-   "id": "F1:a-bed|a-hall",
+   "node": "door:F1:a-bed-lobby|a-entry-nook",
+   "id": "F1:a-bed-lobby|a-entry-nook",
    "level": "ai-first",
    "type": "D-room",
    "rooms": [
-    "a-bed",
-    "a-hall"
+    "a-bed-lobby",
+    "a-entry-nook"
    ],
    "hinge": [
-    4.3,
-    3.375,
+    4.345,
+    4.4,
     2.985
    ],
-   "axis_sign": -1,
+   "axis_sign": 1,
    "open_deg": 90,
    "box": [
     [
-     3.41,
-     3.355,
+     4.325,
+     3.51,
      2.985
     ],
     [
-     4.3,
-     3.395,
+     4.365,
+     4.4,
      5.075
     ]
    ],
@@ -3410,14 +3446,14 @@
    "node": "door:F1:a-entry|a-room2",
    "id": "F1:a-entry|a-room2",
    "level": "ai-first",
-   "type": "D-room",
+   "type": "D-quiet",
    "rooms": [
     "a-room2",
     "a-entry"
    ],
    "hinge": [
     6.15,
-    3.375,
+    3.4315,
     2.985
    ],
    "axis_sign": -1,
@@ -3425,12 +3461,12 @@
    "box": [
     [
      5.26,
-     3.355,
+     3.409,
      2.985
     ],
     [
      6.15,
-     3.395,
+     3.454,
      5.075
     ]
    ],
@@ -3447,7 +3483,7 @@
    ],
    "hinge": [
     2.925,
-    3.75,
+    4.55,
     2.985
    ],
    "axis_sign": 1,
@@ -3455,12 +3491,12 @@
    "box": [
     [
      2.905,
-     3.75,
+     4.55,
      2.985
     ],
     [
      2.945,
-     4.64,
+     5.44,
      5.075
     ]
    ],
@@ -3587,30 +3623,30 @@
    "part": "ai-second"
   },
   {
-   "node": "door:F2:c-bed|c-hall",
-   "id": "F2:c-bed|c-hall",
+   "node": "door:F2:c-bed-lobby|c-hall",
+   "id": "F2:c-bed-lobby|c-hall",
    "level": "ai-second",
-   "type": "D-room",
+   "type": "D-quiet",
    "rooms": [
-    "c-bed",
+    "c-bed-lobby",
     "c-hall"
    ],
    "hinge": [
-    4.3,
-    3.375,
+    3.55,
+    3.8815,
     6.385
    ],
-   "axis_sign": -1,
+   "axis_sign": 1,
    "open_deg": 90,
    "box": [
     [
-     3.46,
-     3.355,
+     3.55,
+     3.859,
      6.385
     ],
     [
-     4.3,
-     3.395,
+     4.39,
+     3.904,
      8.475
     ]
    ],
@@ -3620,14 +3656,14 @@
    "node": "door:F2:c-entry|c-room2",
    "id": "F2:c-entry|c-room2",
    "level": "ai-second",
-   "type": "D-room",
+   "type": "D-quiet",
    "rooms": [
     "c-room2",
     "c-entry"
    ],
    "hinge": [
     6.1,
-    3.375,
+    3.4315,
     6.385
    ],
    "axis_sign": -1,
@@ -3635,12 +3671,12 @@
    "box": [
     [
      5.26,
-     3.355,
+     3.409,
      6.385
     ],
     [
      6.1,
-     3.395,
+     3.454,
      8.475
     ]
    ],
@@ -3657,7 +3693,7 @@
    ],
    "hinge": [
     2.925,
-    3.75,
+    4.0,
     6.385
    ],
    "axis_sign": 1,
@@ -3665,12 +3701,12 @@
    "box": [
     [
      2.905,
-     3.75,
+     4.0,
      6.385
     ],
     [
      2.945,
-     4.59,
+     4.84,
      8.475
     ]
    ],
@@ -4533,13 +4569,13 @@
    "name_en": "Couple bedroom",
    "name_fa": "اتاق خواب زوج",
    "pos": [
-    2.4,
+    3.6,
     3.0,
     2.985
    ],
    "look": [
-    3.55,
-    5.77,
+    5.72,
+    5.12,
     4.435
    ],
    "level": "ai-first",
@@ -4550,13 +4586,13 @@
    "name_en": "Family hall and dining",
    "name_fa": "هال و ناهارخوری",
    "pos": [
-    3.9,
-    8.1,
+    3.6,
+    7.2,
     2.985
    ],
    "look": [
-    6.02,
-    10.22,
+    5.72,
+    9.32,
     4.435
    ],
    "level": "ai-first",
@@ -4568,12 +4604,12 @@
    "name_fa": "حمام",
    "pos": [
     2.1,
-    4.2,
+    5.1,
     2.985
    ],
    "look": [
-    4.87,
-    5.35,
+    2.1,
+    2.1,
     4.435
    ],
    "level": "ai-first",
@@ -4652,13 +4688,13 @@
    "name_en": "Floating balcony",
    "name_fa": "بالکن معلق",
    "pos": [
-    6.6,
+    7.8,
     15.0,
     3.0
    ],
    "look": [
-    7.75,
-    17.77,
+    7.8,
+    18.0,
     4.45
    ],
    "level": "ai-first",
@@ -4670,12 +4706,12 @@
    "name_fa": "اتاق خواب زوج",
    "pos": [
     3.6,
-    2.7,
+    3.0,
     6.385
    ],
    "look": [
     4.75,
-    5.47,
+    5.77,
     7.835
    ],
    "level": "ai-second",
@@ -4846,6 +4882,23 @@
    "look": [
     7.2,
     8.4,
+    11.235
+   ],
+   "level": "ai-third",
+   "group_en": "Home D",
+   "group_fa": "خانهٔ D"
+  },
+  {
+   "name_en": "The bedroom's east part south of the bath",
+   "name_fa": "بخش شرقی اتاق خواب جنوب حمام",
+   "pos": [
+    9.0,
+    13.2,
+    9.785
+   ],
+   "look": [
+    6.88,
+    11.08,
     11.235
    ],
    "level": "ai-third",
@@ -6548,6 +6601,38 @@
   },
   {
    "pos": [
+    4.56,
+    3.925,
+    5.88
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · a-entry-nook",
+   "part": "ai-first"
+  },
+  {
+   "pos": [
+    3.806,
+    4.0,
+    5.88
+   ],
+   "kind": "ceiling",
+   "watts": 35.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · a-bed-lobby",
+   "part": "ai-first"
+  },
+  {
+   "pos": [
     9.1,
     4.05,
     5.88
@@ -6628,22 +6713,6 @@
   },
   {
    "pos": [
-    4.194,
-    6.15,
-    5.88
-   ],
-   "kind": "ceiling",
-   "watts": 66.6,
-   "color": [
-    1.0,
-    0.8,
-    0.58
-   ],
-   "name": "lamp, switched on · a-hall",
-   "part": "ai-first"
-  },
-  {
-   "pos": [
     7.275,
     6.325,
     5.88
@@ -6656,6 +6725,22 @@
     0.58
    ],
    "name": "lamp, switched on · landing",
+   "part": "ai-first"
+  },
+  {
+   "pos": [
+    4.3,
+    6.925,
+    5.88
+   ],
+   "kind": "ceiling",
+   "watts": 55.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · a-hall",
    "part": "ai-first"
   },
   {
@@ -6948,6 +7033,22 @@
   },
   {
    "pos": [
+    3.825,
+    3.625,
+    9.28
+   ],
+   "kind": "downlight",
+   "watts": 18.0,
+   "color": [
+    1.0,
+    0.8,
+    0.58
+   ],
+   "name": "lamp, switched on · c-bed-lobby",
+   "part": "ai-second"
+  },
+  {
+   "pos": [
     9.1,
     4.05,
     9.28
@@ -6980,8 +7081,8 @@
   },
   {
    "pos": [
-    3.772,
-    4.188,
+    4.089,
+    4.3,
     9.28
    ],
    "kind": "ceiling",
@@ -7716,24 +7817,8 @@
   },
   {
    "pos": [
-    9.45,
-    12.847,
-    12.68
-   ],
-   "kind": "downlight",
-   "watts": 18.0,
-   "color": [
-    1.0,
-    0.8,
-    0.58
-   ],
-   "name": "lamp, switched on · d-closet",
-   "part": "ai-third"
-  },
-  {
-   "pos": [
-    8.55,
-    12.9,
+    8.504,
+    12.85,
     12.68
    ],
    "kind": "ceiling",
@@ -8369,14 +8454,68 @@
   },
   {
    "node": "mirror:2",
+   "group": "second-c-bath",
+   "center": [
+    2.7,
+    5.035,
+    7.935
+   ],
+   "normal": [
+    -1.0,
+    -0.0,
+    0.0
+   ],
+   "box": [
+    [
+     2.7,
+     4.85,
+     7.585
+    ],
+    [
+     2.85,
+     5.45,
+     8.285
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "mirror:3",
+   "group": "fourth-b-rest",
+   "center": [
+    8.971,
+    7.6,
+    14.735
+   ],
+   "normal": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "box": [
+    [
+     8.6,
+     7.45,
+     14.385
+    ],
+    [
+     9.35,
+     7.6,
+     15.085
+    ]
+   ],
+   "part": "ai-fourth"
+  },
+  {
+   "node": "mirror:4",
    "group": "first-a-entry",
    "center": [
-    6.504,
+    6.488,
     5.15,
     4.61
    ],
    "normal": [
-    1.0,
+    -1.0,
     -0.0,
     0.0
    ],
@@ -8395,7 +8534,7 @@
    "part": "ai-first"
   },
   {
-   "node": "mirror:3",
+   "node": "mirror:5",
    "group": "fourth-b-hall3",
    "center": [
     5.35,
@@ -8422,16 +8561,16 @@
    "part": "ai-fourth"
   },
   {
-   "node": "mirror:4",
+   "node": "mirror:6",
    "group": "second-c-entry",
    "center": [
     5.375,
-    7.204,
+    7.188,
     8.01
    ],
    "normal": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
    "box": [
@@ -8449,169 +8588,7 @@
    "part": "ai-second"
   },
   {
-   "node": "mirror:5",
-   "group": "third-b-bath",
-   "center": [
-    4.82,
-    7.65,
-    11.335
-   ],
-   "normal": [
-    1.0,
-    -0.0,
-    0.0
-   ],
-   "box": [
-    [
-     4.807,
-     7.349,
-     10.984
-    ],
-    [
-     4.821,
-     7.951,
-     11.686
-    ]
-   ],
-   "part": "ai-third"
-  },
-  {
-   "node": "mirror:6",
-   "group": "second-d-rest",
-   "center": [
-    5.175,
-    9.2,
-    7.935
-   ],
-   "normal": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "box": [
-    [
-     4.858,
-     9.2,
-     7.585
-    ],
-    [
-     5.45,
-     9.35,
-     8.285
-    ]
-   ],
-   "part": "ai-second"
-  },
-  {
    "node": "mirror:7",
-   "group": "basement-common-rest",
-   "center": [
-    9.1,
-    11.35,
-    -1.825
-   ],
-   "normal": [
-    0.0,
-    -1.0,
-    0.0
-   ],
-   "box": [
-    [
-     8.808,
-     11.35,
-     -2.175
-    ],
-    [
-     9.35,
-     11.5,
-     -1.475
-    ]
-   ],
-   "part": "ai-basement"
-  },
-  {
-   "node": "mirror:8",
-   "group": "fourth-b-rest",
-   "center": [
-    8.971,
-    7.6,
-    14.735
-   ],
-   "normal": [
-    0.0,
-    1.0,
-    0.0
-   ],
-   "box": [
-    [
-     8.6,
-     7.458,
-     14.385
-    ],
-    [
-     9.35,
-     7.6,
-     15.085
-    ]
-   ],
-   "part": "ai-fourth"
-  },
-  {
-   "node": "mirror:9",
-   "group": "second-c-bath",
-   "center": [
-    2.7,
-    5.025,
-    7.935
-   ],
-   "normal": [
-    -1.0,
-    -0.0,
-    0.0
-   ],
-   "box": [
-    [
-     2.7,
-     4.85,
-     7.585
-    ],
-    [
-     2.842,
-     5.45,
-     8.285
-    ]
-   ],
-   "part": "ai-second"
-  },
-  {
-   "node": "mirror:10",
-   "group": "first-a-bath",
-   "center": [
-    0.4,
-    6.246,
-    4.535
-   ],
-   "normal": [
-    1.0,
-    -0.0,
-    0.0
-   ],
-   "box": [
-    [
-     0.258,
-     5.95,
-     4.185
-    ],
-    [
-     0.4,
-     6.55,
-     4.885
-    ]
-   ],
-   "part": "ai-first"
-  },
-  {
-   "node": "mirror:11",
    "group": "first-a-rest",
    "center": [
     9.2,
@@ -8630,15 +8607,15 @@
      4.185
     ],
     [
-     9.342,
-     9.192,
+     9.35,
+     9.2,
      4.885
     ]
    ],
    "part": "ai-first"
   },
   {
-   "node": "mirror:12",
+   "node": "mirror:8",
    "group": "fourth-b-bath2",
    "center": [
     6.15,
@@ -8665,7 +8642,61 @@
    "part": "ai-fourth"
   },
   {
-   "node": "mirror:13",
+   "node": "mirror:9",
+   "group": "second-d-rest",
+   "center": [
+    5.154,
+    9.2,
+    7.935
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "box": [
+    [
+     4.85,
+     9.2,
+     7.585
+    ],
+    [
+     5.45,
+     9.35,
+     8.285
+    ]
+   ],
+   "part": "ai-second"
+  },
+  {
+   "node": "mirror:10",
+   "group": "first-a-bath",
+   "center": [
+    0.4,
+    6.246,
+    4.535
+   ],
+   "normal": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "box": [
+    [
+     0.25,
+     5.95,
+     4.185
+    ],
+    [
+     0.4,
+     6.55,
+     4.885
+    ]
+   ],
+   "part": "ai-first"
+  },
+  {
+   "node": "mirror:11",
    "group": "third-d-rest",
    "center": [
     9.896,
@@ -8684,15 +8715,42 @@
      10.985
     ],
     [
-     10.192,
-     11.742,
+     10.2,
+     11.75,
      11.685
     ]
    ],
    "part": "ai-third"
   },
   {
-   "node": "mirror:14",
+   "node": "mirror:12",
+   "group": "basement-common-rest",
+   "center": [
+    9.079,
+    11.35,
+    -1.825
+   ],
+   "normal": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "box": [
+    [
+     8.8,
+     11.35,
+     -2.175
+    ],
+    [
+     9.35,
+     11.5,
+     -1.475
+    ]
+   ],
+   "part": "ai-basement"
+  },
+  {
+   "node": "mirror:13",
    "group": "fourth-b-bath2",
    "center": [
     5.55,
@@ -8719,16 +8777,43 @@
    "part": "ai-fourth"
   },
   {
+   "node": "mirror:14",
+   "group": "third-b-bath",
+   "center": [
+    4.82,
+    7.65,
+    11.335
+   ],
+   "normal": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "box": [
+    [
+     4.807,
+     7.349,
+     10.984
+    ],
+    [
+     4.821,
+     7.951,
+     11.686
+    ]
+   ],
+   "part": "ai-third"
+  },
+  {
    "node": "mirror:15",
    "group": "second-d-rest",
    "center": [
     7.7,
-    9.029,
+    9.013,
     8.01
    ],
    "normal": [
     0.0,
-    1.0,
+    -1.0,
     0.0
    ],
    "box": [
@@ -8744,33 +8829,6 @@
     ]
    ],
    "part": "ai-second"
-  },
-  {
-   "node": "mirror:16",
-   "group": "second-c-rest",
-   "center": [
-    4.73,
-    4.05,
-    8.005
-   ],
-   "normal": [
-    -1.0,
-    -0.0,
-    0.0
-   ],
-   "box": [
-    [
-     4.729,
-     3.706,
-     7.789
-    ],
-    [
-     4.741,
-     4.394,
-     8.221
-    ]
-   ],
-   "part": "ai-second"
   }
  ],
  "lightmaps": [
@@ -8780,11 +8838,11 @@
    "nodes": [
     "static:back"
    ],
-   "scale": 0.278,
+   "scale": 0.4106,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.04043,
+   "samples": 64,
+   "median": 0.03912,
    "part": "shell"
   },
   {
@@ -8793,24 +8851,11 @@
    "nodes": [
     "static:basement-common-rest"
    ],
-   "scale": 0.1852,
+   "scale": 0.2944,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03037,
-   "part": "ai-basement"
-  },
-  {
-   "file": "lightmaps/basement-turned.webp",
-   "group": "basement-turned",
-   "nodes": [
-    "static:basement-turned"
-   ],
-   "scale": 0.2364,
-   "encoding": "srgb",
-   "size": 1024,
-   "samples": 40,
-   "median": 0.03038,
+   "samples": 64,
+   "median": 0.02391,
    "part": "ai-basement"
   },
   {
@@ -8819,11 +8864,11 @@
    "nodes": [
     "static:basement-w-gym"
    ],
-   "scale": 0.197,
+   "scale": 0.1649,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.06129,
+   "samples": 64,
+   "median": 0.05906,
    "part": "ai-basement"
   },
   {
@@ -8832,11 +8877,11 @@
    "nodes": [
     "static:basement-w-mid"
    ],
-   "scale": 0.2187,
+   "scale": 0.3914,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.06538,
+   "samples": 64,
+   "median": 0.07127,
    "part": "ai-basement"
   },
   {
@@ -8845,11 +8890,11 @@
    "nodes": [
     "static:basement-w-room"
    ],
-   "scale": 0.1217,
+   "scale": 0.1362,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.04234,
+   "samples": 64,
+   "median": 0.03665,
    "part": "ai-basement"
   },
   {
@@ -8858,11 +8903,11 @@
    "nodes": [
     "static:far"
    ],
-   "scale": 0.2994,
+   "scale": 0.4247,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.10524,
+   "samples": 64,
+   "median": 0.1165,
    "part": "shell"
   },
   {
@@ -8871,11 +8916,11 @@
    "nodes": [
     "static:first-a-balcony"
    ],
-   "scale": 0.0733,
+   "scale": 0.0645,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.02772,
+   "samples": 64,
+   "median": 0.01858,
    "part": "ai-first"
   },
   {
@@ -8884,11 +8929,11 @@
    "nodes": [
     "static:first-a-bath"
    ],
-   "scale": 0.0716,
+   "scale": 0.0641,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03349,
+   "samples": 64,
+   "median": 0.025,
    "part": "ai-first"
   },
   {
@@ -8897,11 +8942,11 @@
    "nodes": [
     "static:first-a-bed"
    ],
-   "scale": 0.0455,
+   "scale": 0.0342,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01647,
+   "samples": 256,
+   "median": 0.00929,
    "part": "ai-first"
   },
   {
@@ -8910,11 +8955,11 @@
    "nodes": [
     "static:first-a-entry"
    ],
-   "scale": 0.0936,
+   "scale": 0.0736,
    "encoding": "srgb",
-   "size": 2048,
-   "samples": 40,
-   "median": 0.01805,
+   "size": 1024,
+   "samples": 256,
+   "median": 0.01337,
    "part": "ai-first"
   },
   {
@@ -8923,11 +8968,11 @@
    "nodes": [
     "static:first-a-hall"
    ],
-   "scale": 0.0411,
+   "scale": 0.0318,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01948,
+   "samples": 256,
+   "median": 0.01173,
    "part": "ai-first"
   },
   {
@@ -8936,11 +8981,11 @@
    "nodes": [
     "static:first-a-kitchen"
    ],
-   "scale": 0.075,
+   "scale": 0.0389,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01032,
+   "samples": 256,
+   "median": 0.01226,
    "part": "ai-first"
   },
   {
@@ -8949,11 +8994,11 @@
    "nodes": [
     "static:first-a-living"
    ],
-   "scale": 0.0486,
+   "scale": 0.0388,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01447,
+   "samples": 256,
+   "median": 0.00735,
    "part": "ai-first"
   },
   {
@@ -8962,11 +9007,11 @@
    "nodes": [
     "static:first-a-rest"
    ],
-   "scale": 0.0463,
+   "scale": 0.065,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01478,
+   "samples": 256,
+   "median": 0.00638,
    "part": "ai-first"
   },
   {
@@ -8975,11 +9020,11 @@
    "nodes": [
     "static:first-a-room2"
    ],
-   "scale": 0.0428,
+   "scale": 0.0271,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01426,
+   "samples": 256,
+   "median": 0.00724,
    "part": "ai-first"
   },
   {
@@ -8988,11 +9033,11 @@
    "nodes": [
     "static:first-a-store"
    ],
-   "scale": 0.0717,
+   "scale": 0.0645,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.02319,
+   "samples": 256,
+   "median": 0.01347,
    "part": "ai-first"
   },
   {
@@ -9001,24 +9046,11 @@
    "nodes": [
     "static:first-common-rest"
    ],
-   "scale": 0.2426,
+   "scale": 0.3077,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03401,
-   "part": "ai-first"
-  },
-  {
-   "file": "lightmaps/first-turned.webp",
-   "group": "first-turned",
-   "nodes": [
-    "static:first-turned"
-   ],
-   "scale": 0.0722,
-   "encoding": "srgb",
-   "size": 1024,
-   "samples": 40,
-   "median": 0.0271,
+   "samples": 64,
+   "median": 0.02485,
    "part": "ai-first"
   },
   {
@@ -9027,11 +9059,11 @@
    "nodes": [
     "static:fourth-b-bath2"
    ],
-   "scale": 0.0624,
+   "scale": 0.0509,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.03179,
+   "median": 0.02514,
    "part": "ai-fourth"
   },
   {
@@ -9040,11 +9072,11 @@
    "nodes": [
     "static:fourth-b-bed4"
    ],
-   "scale": 0.0802,
+   "scale": 0.0931,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.02563,
+   "median": 0.01749,
    "part": "ai-fourth"
   },
   {
@@ -9053,11 +9085,11 @@
    "nodes": [
     "static:fourth-b-hall3"
    ],
-   "scale": 0.0719,
+   "scale": 0.0712,
    "encoding": "srgb",
    "size": 1024,
    "samples": 64,
-   "median": 0.03819,
+   "median": 0.03218,
    "part": "ai-fourth"
   },
   {
@@ -9066,11 +9098,11 @@
    "nodes": [
     "static:fourth-b-hall4"
    ],
-   "scale": 0.1716,
+   "scale": 0.2357,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.03636,
+   "median": 0.02856,
    "part": "ai-fourth"
   },
   {
@@ -9079,11 +9111,11 @@
    "nodes": [
     "static:fourth-b-kitchen"
    ],
-   "scale": 0.1811,
+   "scale": 0.2295,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.03111,
+   "median": 0.02471,
    "part": "ai-fourth"
   },
   {
@@ -9092,11 +9124,11 @@
    "nodes": [
     "static:fourth-b-living"
    ],
-   "scale": 0.2407,
+   "scale": 0.3409,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.03998,
+   "median": 0.03244,
    "part": "ai-fourth"
   },
   {
@@ -9105,11 +9137,11 @@
    "nodes": [
     "static:fourth-b-pantry"
    ],
-   "scale": 0.0686,
+   "scale": 0.0655,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 64,
-   "median": 0.01727,
+   "samples": 256,
+   "median": 0.01009,
    "part": "ai-fourth"
   },
   {
@@ -9118,11 +9150,11 @@
    "nodes": [
     "static:fourth-b-rest"
    ],
-   "scale": 0.2839,
+   "scale": 0.4003,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.0506,
+   "median": 0.05241,
    "part": "ai-fourth"
   },
   {
@@ -9131,11 +9163,11 @@
    "nodes": [
     "static:fourth-b-stair-up"
    ],
-   "scale": 0.0663,
+   "scale": 0.0607,
    "encoding": "srgb",
    "size": 1024,
    "samples": 64,
-   "median": 0.04085,
+   "median": 0.03256,
    "part": "ai-fourth"
   },
   {
@@ -9144,11 +9176,11 @@
    "nodes": [
     "static:fourth-b-way"
    ],
-   "scale": 0.0624,
+   "scale": 0.0559,
    "encoding": "srgb",
    "size": 1024,
    "samples": 64,
-   "median": 0.03673,
+   "median": 0.03472,
    "part": "ai-fourth"
   },
   {
@@ -9157,24 +9189,11 @@
    "nodes": [
     "static:fourth-common-rest"
    ],
-   "scale": 0.3001,
+   "scale": 0.3144,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.03259,
-   "part": "ai-fourth"
-  },
-  {
-   "file": "lightmaps/fourth-turned.webp",
-   "group": "fourth-turned",
-   "nodes": [
-    "static:fourth-turned"
-   ],
-   "scale": 0.2684,
-   "encoding": "srgb",
-   "size": 1024,
-   "samples": 40,
-   "median": 0.06397,
+   "median": 0.02509,
    "part": "ai-fourth"
   },
   {
@@ -9183,11 +9202,11 @@
    "nodes": [
     "static:ground-bikes"
    ],
-   "scale": 0.0825,
+   "scale": 0.0805,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.0492,
+   "samples": 64,
+   "median": 0.03906,
    "part": "ai-ground"
   },
   {
@@ -9196,11 +9215,11 @@
    "nodes": [
     "static:ground-cars-1"
    ],
-   "scale": 0.1423,
+   "scale": 0.1567,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03589,
+   "samples": 64,
+   "median": 0.02723,
    "part": "ai-ground"
   },
   {
@@ -9209,11 +9228,11 @@
    "nodes": [
     "static:ground-cars-2"
    ],
-   "scale": 0.109,
+   "scale": 0.1149,
    "encoding": "srgb",
-   "size": 2048,
-   "samples": 40,
-   "median": 0.04628,
+   "size": 1024,
+   "samples": 64,
+   "median": 0.03275,
    "part": "ai-ground"
   },
   {
@@ -9222,11 +9241,11 @@
    "nodes": [
     "static:ground-common-rest"
    ],
-   "scale": 0.082,
+   "scale": 0.0763,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.02692,
+   "samples": 64,
+   "median": 0.01808,
    "part": "ai-ground"
   },
   {
@@ -9235,11 +9254,11 @@
    "nodes": [
     "static:ground-drive"
    ],
-   "scale": 0.0772,
+   "scale": 0.074,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.04751,
+   "samples": 64,
+   "median": 0.03572,
    "part": "ai-ground"
   },
   {
@@ -9248,11 +9267,11 @@
    "nodes": [
     "static:ground-lobby"
    ],
-   "scale": 0.2488,
+   "scale": 0.3377,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03798,
+   "samples": 64,
+   "median": 0.02884,
    "part": "ai-ground"
   },
   {
@@ -9261,24 +9280,11 @@
    "nodes": [
     "static:ground-store-e"
    ],
-   "scale": 0.1172,
+   "scale": 0.1269,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.05938,
-   "part": "ai-ground"
-  },
-  {
-   "file": "lightmaps/ground-turned.webp",
-   "group": "ground-turned",
-   "nodes": [
-    "static:ground-turned"
-   ],
-   "scale": 0.2188,
-   "encoding": "srgb",
-   "size": 1024,
-   "samples": 40,
-   "median": 0.04562,
+   "samples": 64,
+   "median": 0.05645,
    "part": "ai-ground"
   },
   {
@@ -9288,11 +9294,11 @@
     "leaves:basement-common-rest",
     "leaves:basement-w-room"
    ],
-   "scale": 0.0762,
+   "scale": 0.068,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.01774,
+   "samples": 64,
+   "median": 0.01491,
    "part": "ai-basement"
   },
   {
@@ -9305,11 +9311,11 @@
     "leaves:first-a-living",
     "leaves:first-a-room2"
    ],
-   "scale": 0.0443,
+   "scale": 0.0345,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.0206,
+   "samples": 64,
+   "median": 0.01333,
    "part": "ai-first"
   },
   {
@@ -9320,11 +9326,11 @@
     "leaves:fourth-b-living",
     "leaves:fourth-b-rest"
    ],
-   "scale": 0.1569,
+   "scale": 0.2604,
    "encoding": "srgb",
    "size": 1024,
    "samples": 64,
-   "median": 0.0699,
+   "median": 0.04998,
    "part": "ai-fourth"
   },
   {
@@ -9336,11 +9342,11 @@
     "leaves:roof-roof-table",
     "leaves:roof-roof-work"
    ],
-   "scale": 0.2759,
+   "scale": 0.3857,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.10167,
+   "samples": 64,
+   "median": 0.10493,
    "part": "ai-roof"
   },
   {
@@ -9356,11 +9362,11 @@
     "leaves:second-d-living",
     "leaves:second-d-rest"
    ],
-   "scale": 0.0564,
+   "scale": 0.0476,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.02519,
+   "samples": 64,
+   "median": 0.01732,
    "part": "ai-second"
   },
   {
@@ -9373,11 +9379,11 @@
     "leaves:third-b-read",
     "leaves:third-d-rest"
    ],
-   "scale": 0.0567,
+   "scale": 0.0484,
    "encoding": "srgb",
    "size": 1024,
    "samples": 64,
-   "median": 0.02132,
+   "median": 0.01359,
    "part": "ai-third"
   },
   {
@@ -9388,11 +9394,11 @@
     "leaves:far",
     "leaves:yard"
    ],
-   "scale": 0.1864,
+   "scale": 0.2317,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.02066,
+   "samples": 64,
+   "median": 0.01517,
    "part": "shell"
   },
   {
@@ -9401,24 +9407,11 @@
    "nodes": [
     "static:minus2-common-rest"
    ],
-   "scale": 0.2257,
+   "scale": 0.3234,
    "encoding": "srgb",
-   "size": 1024,
-   "samples": 32,
-   "median": 0.02788,
-   "part": "ai-minus2"
-  },
-  {
-   "file": "lightmaps/minus2-turned.webp",
-   "group": "minus2-turned",
-   "nodes": [
-    "static:minus2-turned"
-   ],
-   "scale": 0.5622,
-   "encoding": "srgb",
-   "size": 512,
-   "samples": 32,
-   "median": 0.28683,
+   "size": 2048,
+   "samples": 64,
+   "median": 0.01294,
    "part": "ai-minus2"
   },
   {
@@ -9427,11 +9420,11 @@
    "nodes": [
     "static:minus2-w-stores"
    ],
-   "scale": 0.1042,
+   "scale": 0.097,
    "encoding": "srgb",
-   "size": 1024,
-   "samples": 32,
-   "median": 0.02834,
+   "size": 2048,
+   "samples": 64,
+   "median": 0.0143,
    "part": "ai-minus2"
   },
   {
@@ -9443,11 +9436,11 @@
     "door:B:w-changing|w-room:mesh",
     "door:B:w-green|w-room-e:mesh"
    ],
-   "scale": 0.0749,
+   "scale": 0.0694,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.04154,
+   "samples": 64,
+   "median": 0.03278,
    "part": "ai-basement"
   },
   {
@@ -9457,16 +9450,16 @@
     "door:F1:a-balcony|a-living:mesh",
     "door:F1:a-bath|a-bed:mesh",
     "door:F1:a-bath|a-hall:mesh",
-    "door:F1:a-bed|a-hall:mesh",
+    "door:F1:a-bed-lobby|a-entry-nook:mesh",
     "door:F1:a-entry|a-room2:mesh",
     "door:F1:a-entry|a-wc:mesh",
     "door:F1:a-entry|landing:mesh"
    ],
-   "scale": 0.0502,
+   "scale": 0.0417,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.01839,
+   "samples": 64,
+   "median": 0.01401,
    "part": "ai-first"
   },
   {
@@ -9480,11 +9473,11 @@
     "door:F4:b-hall3|landing:mesh",
     "door:F4:b-hall4|b-way:mesh"
    ],
-   "scale": 0.263,
+   "scale": 0.3625,
    "encoding": "srgb",
-   "size": 2048,
+   "size": 1024,
    "samples": 64,
-   "median": 0.04047,
+   "median": 0.03233,
    "part": "ai-fourth"
   },
   {
@@ -9495,11 +9488,11 @@
     "door:G:bridge|lobby:mesh",
     "door:G:lobby|stair:mesh"
    ],
-   "scale": 0.0857,
+   "scale": 0.0853,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.0409,
+   "samples": 64,
+   "median": 0.03235,
    "part": "ai-ground"
   },
   {
@@ -9509,11 +9502,11 @@
     "door:B2:landing|w-plant:mesh",
     "door:B2:landing|w-stores:mesh"
    ],
-   "scale": 0.0667,
+   "scale": 0.0476,
    "encoding": "srgb",
-   "size": 512,
-   "samples": 32,
-   "median": 0.03357,
+   "size": 1024,
+   "samples": 64,
+   "median": 0.02335,
    "part": "ai-minus2"
   },
   {
@@ -9522,11 +9515,11 @@
    "nodes": [
     "door:R:landing|roof-arrival:mesh"
    ],
-   "scale": 0.2858,
+   "scale": 0.4003,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.07745,
+   "samples": 64,
+   "median": 0.07348,
    "part": "ai-roof"
   },
   {
@@ -9534,18 +9527,18 @@
    "group": "movable-ai-second",
    "nodes": [
     "door:F2:c-bath|c-hall:mesh",
-    "door:F2:c-bed|c-hall:mesh",
+    "door:F2:c-bed-lobby|c-hall:mesh",
     "door:F2:c-entry|c-room2:mesh",
     "door:F2:c-entry|landing:mesh",
     "door:F2:d-balcony|d-living:mesh",
     "door:F2:d-entry|d-wc:mesh",
     "door:F2:d-entry|landing:mesh"
    ],
-   "scale": 0.084,
+   "scale": 0.0812,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.04322,
+   "samples": 64,
+   "median": 0.03325,
    "part": "ai-second"
   },
   {
@@ -9560,11 +9553,11 @@
     "door:F3:d-bath|d-hall:mesh",
     "door:F3:d-vest|landing:mesh"
    ],
-   "scale": 0.0636,
+   "scale": 0.0566,
    "encoding": "srgb",
-   "size": 2048,
+   "size": 1024,
    "samples": 64,
-   "median": 0.0364,
+   "median": 0.02802,
    "part": "ai-third"
   },
   {
@@ -9609,11 +9602,11 @@
     "lift:car:leaf:3:mesh",
     "lift:car:leaf:4:mesh"
    ],
-   "scale": 0.3783,
+   "scale": 0.5886,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.0312,
+   "samples": 64,
+   "median": 0.03261,
    "part": "shell"
   },
   {
@@ -9622,11 +9615,11 @@
    "nodes": [
     "static:plain"
    ],
-   "scale": 0.2593,
+   "scale": 0.3433,
    "encoding": "srgb",
    "size": 256,
-   "samples": 40,
-   "median": 0.1796,
+   "samples": 64,
+   "median": 0.22127,
    "part": "shell"
   },
   {
@@ -9635,11 +9628,11 @@
    "nodes": [
     "static:roof-common-rest"
    ],
-   "scale": 0.2764,
+   "scale": 0.3943,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.02811,
+   "samples": 64,
+   "median": 0.05374,
    "part": "ai-roof"
   },
   {
@@ -9648,11 +9641,11 @@
    "nodes": [
     "static:roof-roof-lights"
    ],
-   "scale": 0.2754,
+   "scale": 0.3784,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.08923,
+   "samples": 64,
+   "median": 0.09165,
    "part": "ai-roof"
   },
   {
@@ -9661,11 +9654,11 @@
    "nodes": [
     "static:roof-roof-sun"
    ],
-   "scale": 0.2799,
+   "scale": 0.3892,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.09934,
+   "samples": 64,
+   "median": 0.11337,
    "part": "ai-roof"
   },
   {
@@ -9674,11 +9667,11 @@
    "nodes": [
     "static:roof-roof-table"
    ],
-   "scale": 0.202,
+   "scale": 0.2952,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.01354,
+   "samples": 64,
+   "median": 0.02145,
    "part": "ai-roof"
   },
   {
@@ -9687,24 +9680,11 @@
    "nodes": [
     "static:roof-roof-work"
    ],
-   "scale": 0.2602,
-   "encoding": "srgb",
-   "size": 2048,
-   "samples": 40,
-   "median": 0.03356,
-   "part": "ai-roof"
-  },
-  {
-   "file": "lightmaps/roof-turned.webp",
-   "group": "roof-turned",
-   "nodes": [
-    "static:roof-turned"
-   ],
-   "scale": 0.2567,
+   "scale": 0.3832,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.04446,
+   "samples": 64,
+   "median": 0.03431,
    "part": "ai-roof"
   },
   {
@@ -9713,11 +9693,11 @@
    "nodes": [
     "static:second-c-bath"
    ],
-   "scale": 0.0735,
+   "scale": 0.0689,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03507,
+   "samples": 64,
+   "median": 0.02573,
    "part": "ai-second"
   },
   {
@@ -9726,11 +9706,11 @@
    "nodes": [
     "static:second-c-bed"
    ],
-   "scale": 0.0786,
+   "scale": 0.1204,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.02342,
+   "samples": 64,
+   "median": 0.01384,
    "part": "ai-second"
   },
   {
@@ -9739,11 +9719,11 @@
    "nodes": [
     "static:second-c-entry"
    ],
-   "scale": 0.1082,
+   "scale": 0.1211,
    "encoding": "srgb",
-   "size": 1024,
-   "samples": 40,
-   "median": 0.03605,
+   "size": 2048,
+   "samples": 64,
+   "median": 0.02446,
    "part": "ai-second"
   },
   {
@@ -9752,11 +9732,11 @@
    "nodes": [
     "static:second-c-hall-s"
    ],
-   "scale": 0.0567,
+   "scale": 0.0469,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.02035,
+   "samples": 256,
+   "median": 0.01236,
    "part": "ai-second"
   },
   {
@@ -9765,11 +9745,11 @@
    "nodes": [
     "static:second-c-kitchen"
    ],
-   "scale": 0.0552,
+   "scale": 0.0406,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01186,
+   "samples": 256,
+   "median": 0.00858,
    "part": "ai-second"
   },
   {
@@ -9778,11 +9758,11 @@
    "nodes": [
     "static:second-c-living"
    ],
-   "scale": 0.0579,
+   "scale": 0.0518,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01377,
+   "samples": 256,
+   "median": 0.00763,
    "part": "ai-second"
   },
   {
@@ -9791,11 +9771,11 @@
    "nodes": [
     "static:second-c-rest"
    ],
-   "scale": 0.1678,
+   "scale": 0.2018,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 40,
-   "median": 0.04709,
+   "samples": 64,
+   "median": 0.02914,
    "part": "ai-second"
   },
   {
@@ -9804,11 +9784,11 @@
    "nodes": [
     "static:second-c-room2"
    ],
-   "scale": 0.0568,
+   "scale": 0.043,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.02227,
+   "samples": 256,
+   "median": 0.01185,
    "part": "ai-second"
   },
   {
@@ -9817,11 +9797,11 @@
    "nodes": [
     "static:second-common-rest"
    ],
-   "scale": 0.26,
+   "scale": 0.3014,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03219,
+   "samples": 64,
+   "median": 0.02349,
    "part": "ai-second"
   },
   {
@@ -9830,11 +9810,11 @@
    "nodes": [
     "static:second-d-kitchen"
    ],
-   "scale": 0.0483,
+   "scale": 0.0311,
    "encoding": "srgb",
-   "size": 2048,
-   "samples": 40,
-   "median": 0.01281,
+   "size": 1024,
+   "samples": 256,
+   "median": 0.00601,
    "part": "ai-second"
   },
   {
@@ -9843,11 +9823,11 @@
    "nodes": [
     "static:second-d-living"
    ],
-   "scale": 0.0442,
+   "scale": 0.034,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.01776,
+   "samples": 256,
+   "median": 0.0094,
    "part": "ai-second"
   },
   {
@@ -9856,24 +9836,11 @@
    "nodes": [
     "static:second-d-rest"
    ],
-   "scale": 0.1175,
+   "scale": 0.1272,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03314,
-   "part": "ai-second"
-  },
-  {
-   "file": "lightmaps/second-turned.webp",
-   "group": "second-turned",
-   "nodes": [
-    "static:second-turned"
-   ],
-   "scale": 0.4164,
-   "encoding": "srgb",
-   "size": 1024,
-   "samples": 40,
-   "median": 0.03173,
+   "samples": 64,
+   "median": 0.02635,
    "part": "ai-second"
   },
   {
@@ -9882,11 +9849,11 @@
    "nodes": [
     "static:shaft"
    ],
-   "scale": 0.1381,
+   "scale": 0.1434,
    "encoding": "srgb",
-   "size": 512,
-   "samples": 40,
-   "median": 0.02398,
+   "size": 2048,
+   "samples": 512,
+   "median": 0.01554,
    "part": "shell"
   },
   {
@@ -9895,11 +9862,11 @@
    "nodes": [
     "static:stair"
    ],
-   "scale": 0.1306,
+   "scale": 0.1444,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.03059,
+   "samples": 64,
+   "median": 0.02211,
    "part": "shell"
   },
   {
@@ -9908,11 +9875,11 @@
    "nodes": [
     "static:street"
    ],
-   "scale": 0.2182,
+   "scale": 0.2939,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.0603,
+   "samples": 64,
+   "median": 0.05905,
    "part": "shell"
   },
   {
@@ -9921,11 +9888,11 @@
    "nodes": [
     "static:third-b-bath"
    ],
-   "scale": 0.0787,
+   "scale": 0.081,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.0336,
+   "median": 0.0256,
    "part": "ai-third"
   },
   {
@@ -9934,11 +9901,11 @@
    "nodes": [
     "static:third-b-bed1"
    ],
-   "scale": 0.0665,
+   "scale": 0.057,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 64,
-   "median": 0.02034,
+   "samples": 256,
+   "median": 0.01275,
    "part": "ai-third"
   },
   {
@@ -9947,11 +9914,11 @@
    "nodes": [
     "static:third-b-bed2"
    ],
-   "scale": 0.0655,
+   "scale": 0.0553,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 64,
-   "median": 0.02125,
+   "samples": 256,
+   "median": 0.01196,
    "part": "ai-third"
   },
   {
@@ -9960,11 +9927,11 @@
    "nodes": [
     "static:third-b-hall"
    ],
-   "scale": 0.1596,
+   "scale": 0.1833,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.03135,
+   "median": 0.0222,
    "part": "ai-third"
   },
   {
@@ -9973,11 +9940,11 @@
    "nodes": [
     "static:third-b-loggia"
    ],
-   "scale": 0.0897,
+   "scale": 0.0855,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.02708,
+   "median": 0.02028,
    "part": "ai-third"
   },
   {
@@ -9986,11 +9953,11 @@
    "nodes": [
     "static:third-b-pass"
    ],
-   "scale": 0.0682,
+   "scale": 0.0663,
    "encoding": "srgb",
    "size": 1024,
    "samples": 64,
-   "median": 0.04234,
+   "median": 0.03636,
    "part": "ai-third"
   },
   {
@@ -9999,11 +9966,11 @@
    "nodes": [
     "static:third-b-read"
    ],
-   "scale": 0.0769,
+   "scale": 0.0649,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.02578,
+   "median": 0.01703,
    "part": "ai-third"
   },
   {
@@ -10012,11 +9979,11 @@
    "nodes": [
     "static:third-b-rest"
    ],
-   "scale": 0.1012,
+   "scale": 0.0946,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.03193,
+   "median": 0.0244,
    "part": "ai-third"
   },
   {
@@ -10025,11 +9992,11 @@
    "nodes": [
     "static:third-common-rest"
    ],
-   "scale": 0.2415,
+   "scale": 0.3784,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.029,
+   "median": 0.02142,
    "part": "ai-third"
   },
   {
@@ -10038,11 +10005,11 @@
    "nodes": [
     "static:third-d-bed"
    ],
-   "scale": 0.0578,
+   "scale": 0.0477,
    "encoding": "srgb",
    "size": 1024,
    "samples": 64,
-   "median": 0.02454,
+   "median": 0.01596,
    "part": "ai-third"
   },
   {
@@ -10051,38 +10018,12 @@
    "nodes": [
     "static:third-d-rest"
    ],
-   "scale": 0.0747,
+   "scale": 0.067,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.02891,
+   "median": 0.02087,
    "part": "ai-third"
-  },
-  {
-   "file": "lightmaps/third-turned.webp",
-   "group": "third-turned",
-   "nodes": [
-    "static:third-turned"
-   ],
-   "scale": 0.0974,
-   "encoding": "srgb",
-   "size": 1024,
-   "samples": 40,
-   "median": 0.0256,
-   "part": "ai-third"
-  },
-  {
-   "file": "lightmaps/turned.webp",
-   "group": "turned",
-   "nodes": [
-    "static:turned"
-   ],
-   "scale": 0.3084,
-   "encoding": "srgb",
-   "size": 1024,
-   "samples": 40,
-   "median": 0.03359,
-   "part": "shell"
   },
   {
    "file": "lightmaps/yard.webp",
@@ -10090,11 +10031,11 @@
    "nodes": [
     "static:yard"
    ],
-   "scale": 0.1268,
+   "scale": 0.143,
    "encoding": "srgb",
    "size": 2048,
-   "samples": 40,
-   "median": 0.02314,
+   "samples": 64,
+   "median": 0.01621,
    "part": "shell"
   }
  ],
@@ -10110,13 +10051,13 @@
     10,
     15
    ],
-   "from": "still_light day: 15 October, 15:00, clear sky, room lamps off, rooms without a window lit by their lamps at reduced power. Display choice, not measured daylight: differences of light are drawn at 42% of their size in stops, as eyes adapt; a dimmer place still looks dimmer. Kelvin: the 5100 K white balance is in the maps, tints are at 40%",
+   "from": "still_light day: 15 October, 15:00, clear sky, room lamps off, rooms without a window lit by their lamps at reduced power. Display choice, not measured daylight: differences of light are drawn at 55% of their size in stops, as eyes adapt; a dimmer place still looks dimmer. Kelvin: the 5100 K white balance is in the maps, tints are at 40%",
    "tone": "AgX",
    "exposure_ev_inside": 5.0,
    "exposure_ev_outside": 3.4,
    "curve": {
     "street": 0.09,
-    "squeeze": 0.42,
+    "squeeze": 0.55,
     "tint": 0.4
    },
    "white_k": 6500,
@@ -10141,7 +10082,7 @@
    "levels": [],
    "scene": "parts/shell.glb",
    "near": [],
-   "bytes": 17830348
+   "bytes": 18731972
   },
   {
    "id": "ai-minus2",
@@ -10153,7 +10094,7 @@
     "shell",
     "ai-basement"
    ],
-   "bytes": 701896
+   "bytes": 729028
   },
   {
    "id": "ai-basement",
@@ -10166,7 +10107,7 @@
     "ai-minus2",
     "ai-ground"
    ],
-   "bytes": 8425020
+   "bytes": 8565896
   },
   {
    "id": "ai-ground",
@@ -10179,7 +10120,7 @@
     "ai-basement",
     "ai-first"
    ],
-   "bytes": 3728324
+   "bytes": 4177888
   },
   {
    "id": "ai-first",
@@ -10192,7 +10133,7 @@
     "ai-ground",
     "ai-second"
    ],
-   "bytes": 6448148
+   "bytes": 7255968
   },
   {
    "id": "ai-second",
@@ -10205,7 +10146,7 @@
     "ai-first",
     "ai-third"
    ],
-   "bytes": 7124524
+   "bytes": 7808872
   },
   {
    "id": "ai-third",
@@ -10218,7 +10159,7 @@
     "ai-second",
     "ai-fourth"
    ],
-   "bytes": 5728468
+   "bytes": 6227448
   },
   {
    "id": "ai-fourth",
@@ -10231,7 +10172,7 @@
     "ai-third",
     "ai-roof"
    ],
-   "bytes": 5681324
+   "bytes": 6287204
   },
   {
    "id": "ai-roof",
@@ -10243,7 +10184,7 @@
     "shell",
     "ai-fourth"
    ],
-   "bytes": 21865684
+   "bytes": 24106308
   }
  ]
 }
