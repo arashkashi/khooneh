@@ -102,5 +102,21 @@ class Model(unittest.TestCase):
           console.log(JSON.stringify(out));''' % src[a:b]
         r = subprocess.run(['node', '-e', js], cwd=ROOT, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr)
         for k, (made, asked, right) in json.loads(r.stdout).items(): self.assertEqual((made, right), (asked, True), k)
+    def test_only_the_homes_own_stairs_are_private_in_3d(self):
+        rule = re.search(r'const isPrivateStair = (.*?);  ', read('js', 'three-model.js')).group(1)
+        js = "global.window = global; (0, eval)(require('fs').readFileSync('js/plans-data.js', 'utf8')); const f = %s; console.log(JSON.stringify(Object.entries(KHOONEH.plans).filter(([k]) => k.startsWith('a3')).flatMap(([, p]) => p.rooms.filter(f).map(r => r.id))))" % rule
+        r = subprocess.run(['node', '-e', js], cwd=ROOT, capture_output=True, text=True); self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual({i[:-3] if i.endswith('-up') else i for i in json.loads(r.stdout)}, {'a-stair', 's-spiral', 'b-stair'})
+
+    def test_the_duct_count_in_the_text_is_the_diagrams(self):
+        far = 0
+        for k, p in json.loads(read('content', 'plan-drawings.json')).items():
+            if not k.startswith('a1') or k == 'a1-basement' or k == 'a1-ground': continue
+            ducts = [r['m'] for r in p['rooms'] if 'shaft' in r['id'] or 'duct' in r['id']]
+            for r in p['rooms']:
+                if r['kind'] in ('bath', 'kitchen'):
+                    m = r['m']; d = [((max(a[0] - m[2], m[0] - a[2], 0)) ** 2 + max(a[1] - m[3], m[1] - a[3], 0) ** 2) ** .5 for a in ducts]
+                    far += not d or round(min(d) * 10) > 15
+        self.assertEqual(far, 8); self.assertIn('eight are farther away', read('content', 'questions.json'))
 
 if __name__ == '__main__': unittest.main()

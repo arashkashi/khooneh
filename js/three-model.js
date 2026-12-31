@@ -500,7 +500,7 @@ function planFloor(p, y, mats, opts = {}) {
 // Built once in a unit frame (y: 0 → 1 = the lower slab top → the upper slab top) and stretched per frame with position.y / scale.y,
 // so they keep joining the floors as the floors spread. Stairs are sloped ribbons with a nosing line per tread; a spiral is a stepped helix.
 const isCoreStair = r => r.id === 'stair';
-const isPrivateStair = r => typeof r.id === 'string' && r.id !== 'stair' && !r.id.startsWith('stair-yard') && /stair|spiral/.test(r.id);
+const isPrivateStair = r => typeof r.id === 'string' && r.id !== 'stair' && !r.id.startsWith('stair-') && /stair|spiral/.test(r.id);   // stair-yard, stair-garden: outside, nobody's own
 const isLift = r => typeof r.id === 'string' && (r.id === 'lift' || r.id.startsWith('lift-'));
 const overlapFrac = (a, b) => { const r = rectIntersect(a, b); if (!r) return 0; return (r[2] - r[0]) * (r[3] - r[1]) / Math.min((a[2] - a[0]) * (a[3] - a[1]), (b[2] - b[0]) * (b[3] - b[1])); };
 // a ribbon from (u0,y0) to (u1,y1) along the run (u: plan x or z), across [c0,c1]; T = thickness in unit height

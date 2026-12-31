@@ -53,6 +53,7 @@
     return { ax, ay, bx, by, d: Math.hypot(bx - ax, by - ay) };
   };
   const overlap = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const far = d => Math.round(d * 10) > 15;   // judged as printed, to 0.1 m: the sheets are measured to a few centimetres
   const isWet = r => r.kind === 'bath' || r.kind === 'kitchen';
   const isShaft = r => r.kind === 'service' && /shaft/.test(r.id);
   // stairs mode: the role of a room, or null. 'stair' and 'lift' are the shared core; a-stair, b-stair, s-spiral… are the private duplex stairs;
@@ -259,7 +260,7 @@
           let where;
           if (!best) { where = fa ? 'داکتی روی این طبقه کشیده نشده' : 'no shaft is drawn on this floor'; offCount++; }
           else if (best.d <= 0.5) where = shaftKind(best.s.id) === 'riser' ? W.onRiser : shaftKind(best.s.id) === 'duct1' ? W.onDuct : (fa ? 'روی داکت دوطبقه' : 'on the two-storey duct');
-          else if (best.d <= 1.5) where = W.near(fmt(best.d));
+          else if (!far(best.d)) where = W.near(fmt(best.d));
           else { where = W.far(fmt(best.d)); offCount++; }
           const underTxt = u ? `${W.under(shortName(name(u.plan)))}: ${u.rooms.map(o => name(o)).join(fa ? '، ' : ', ')}` : W.nothing;
           const html = `<strong>${shortName(name(p))} — ${full}</strong> <span>${digits(rw.toFixed(1))} × ${digits(rh.toFixed(1))}</span><br>${where}${fa ? '؛ ' : '; '}${underTxt}`;
@@ -267,7 +268,7 @@
           g.addEventListener('mouseenter', on); g.addEventListener('focus', on); g.addEventListener('click', on);
           g.setAttribute('aria-label', `${shortName(name(p))} — ${full}: ${where}; ${underTxt}`);
           wetAll.push(r);
-          if (best && best.d > 1.5) leaders.push({ best, tint, i });
+          if (best && far(best.d)) leaders.push({ best, tint, i });
         });
       });
 
