@@ -2,6 +2,7 @@
 // Contrast". The library has a slot for a tone curve of one's own; it gets one number, unpacked here (core/tone.js).
 // The curve is fitted to Blender's own output on 150 greys; on colours it is off by 0.007 on average (0 to 1 scale).
 import { ShaderChunk } from 'three';
+import { unlitByDay } from '../core/chunks.js';
 import { whiteBalance } from '../core/tone.js';
 
 const CURVE = [-353.7824, 1175.175, -1321.0987, 357.8077, 390.7247, -340.7967, 106.1198, -13.8252, 0.6647, -0.0018];
@@ -17,6 +18,8 @@ export function balanceTerms(kelvins = [3000, 5000, 9000]) {
 }
 
 const f = (v) => { const s = v.toFixed(7); return s; }, mat = (v) => `mat3(${v.map(f).join(', ')})`;
+
+export function installMapLight() { ShaderChunk.lights_fragment_maps = unlitByDay(ShaderChunk.lights_fragment_maps); }
 
 /** Reflections come from a small picture taken from the eyes. Seen from elsewhere in the room they would slide about, so
  *  each ray is first followed to the wall of the room it is in, and the picture is asked for that spot. */

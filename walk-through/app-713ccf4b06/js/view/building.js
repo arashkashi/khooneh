@@ -6,6 +6,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { Reflector } from 'three/addons/objects/Reflector.js';
 import { toPlan, toView } from '../core/coords.js';
 import { addRelief, reliefKey } from './surface.js';
+import { eveningOnly } from '../core/chunks.js';
+import { surfaceOf } from '../core/surface.js';
+import { cutLeaf, spreadLeaves } from './leaf.js';
 
 const nameOf = (o) => o.userData.name || o.name;   // the loader strips ":" and "." from o.name and keeps the original here
 const isGlass = (m) => /^(glass|water)\b/i.test(m.name) || (m.transmission || 0) > 0.3 || (m.transparent && m.opacity < 0.5);
@@ -19,7 +22,7 @@ export class Building {
   constructor(data, versioned) {
     this.data = data; this.at = versioned; this.root = new Group(); this.root.name = 'building'; this.parts = new Map(); this.car = new Group(); this.car.name = 'car'; this.root.add(this.car);
     this.room = { roomLow: { value: new Vector3() }, roomHigh: { value: new Vector3() }, roomEye: { value: new Vector3() }, fenceLow: { value: new Vector3() }, fenceHigh: { value: new Vector3() },
-      lampLow: { value: Array.from({ length: LAMPS }, () => new Vector3()) }, lampHigh: { value: Array.from({ length: LAMPS }, () => new Vector3()) } };   // where reflections come from, set by the light's probe
+      lampLow: { value: Array.from({ length: LAMPS }, () => new Vector3()) }, lampHigh: { value: Array.from({ length: LAMPS }, () => new Vector3()) }, lampKind: { value: new Array(LAMPS).fill(0) } };   // where reflections come from, set by the light's probe
     this.live = { value: 0 }; this.tint = { value: [1, 1, 1] }; this.shared = new Map(); this.one = data.parts.length === 1 && data.parts[0].id === 'all'; this.sharpness = 4; this.halve = false; this.baked = data.lightmaps.length > 0;
     const c = mapCurve(data.light.day, this.baked); this.curve = { value: [1 / c.gain, 1 / c.power] };
   }
@@ -90,7 +93,8 @@ export class Building {
         if (node) node.traverse((o) => {
           if (!o.isMesh || !o.geometry.attributes.uv1) return;
           // A material may be shared between groups with different maps: each map gets its own copy.
-          const wear = (m) => { if (!copies.has(m)) { const c = m.clone(); if (/^leaves/.test(m.name)) c.side = DoubleSide; c.lightMap = tex; c.lightMapIntensity = (lm.scale ?? 1) * Math.PI; this.trustMap(c); copies.set(m, c); part.lit.push(c); part.loose.push(m); } return copies.get(m); };
+          const wear = (m) => { if (!copies.has(m)) { const c = m.clone(); if (/^leaves/.test(m.name)) { c.side = DoubleSide; c.alphaToCoverage = true; } c.lightMap = tex; c.lightMapIntensity = (lm.scale ?? 1) * Math.PI; this.trustMap(c); copies.set(m, c); part.lit.push(c); part.loose.push(m); } return copies.get(m); };
+          if (list(o.material).some((m) => /^leaves/.test(m.name))) spreadLeaves(o.geometry);
           o.material = Array.isArray(o.material) ? o.material.map(wear) : wear(o.material);
         });
       }
@@ -107,17 +111,18 @@ export class Building {
   /** The light map already holds all the light a surface gets by day, so the live lights must not light it again. What is
    *  left to them is what the map cannot know: the shadow of the person and of a turning door, and the evening's lamps. */
   trustMap(m) {
-    m.defines.ROOM_BOX = ''; const leaf = /^leaves/.test(m.name);
+    m.defines.ROOM_BOX = m.defines.TRUST_MAP = ''; const leaf = /^leaves/.test(m.name);
     m.onBeforeCompile = (s) => {
       Object.assign(s.uniforms, this.room);
       s.uniforms.liveShare = this.live; s.uniforms.dayShare = this.tint; s.uniforms.mapCurve = this.curve;
       s.fragmentShader = s.fragmentShader.replace('#include <shadowmap_pars_fragment>', '#include <shadowmap_pars_fragment>\n#include <shadowmask_pars_fragment>\nuniform float liveShare;\nuniform vec3 dayShare;\nuniform vec2 mapCurve;' + MOVING)
-        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n#ifdef USE_LIGHTMAP\nfloat dayLight = pow( dot( lightMapIrradiance, vec3( 0.2126, 0.7152, 0.0722 ) ) / PI * mapCurve.x, mapCurve.y ), corner = clamp( pow( dayLight / 0.03, 0.4 ), 0.25, 1.0 );\nirradiance = lightMapIrradiance * dayShare + ( irradiance - lightMapIrradiance ) * liveShare * 0.6 * corner * within( fenceLow, fenceHigh );\n#endif')
-        .replace('#include <lights_fragment_begin>', ShaderChunk.lights_fragment_begin.replace(POINT, POINT + '\ndirectLight.color *= within( lampLow[ i ], lampHigh[ i ] );'))
-        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#ifdef USE_LIGHTMAP\nreflectedLight.directDiffuse *= liveShare * corner;\nreflectedLight.directSpecular *= liveShare;\nreflectedLight.indirectDiffuse *= movingShade( dayLight );\n#endif' + (leaf ? '\nreflectedLight.indirectSpecular *= 0.15;' : ''));   // the open sky's shine on a dark leaf turned it grey-blue
-      addRelief(m, s); s.fragmentShader = s.fragmentShader.replace('irradiance = lightMapIrradiance * dayShare', `irradiance = lightMapIrradiance * dayShare${s.fragmentShader.includes('reliefShade') ? ' * reliefShade' : ''}`);
+        .replace('#include <lights_fragment_maps>', '#include <lights_fragment_maps>\n#ifdef USE_LIGHTMAP\nfloat dayLight = pow( dot( lightMapIrradiance, vec3( 0.2126, 0.7152, 0.0722 ) ) / PI * mapCurve.x, mapCurve.y ), corner = clamp( pow( dayLight / 0.03, 0.4 ), 0.25, 1.0 );\nirradiance = lightMapIrradiance * dayShare + ( irradiance - lightMapIrradiance ) * liveShare * 0.9 * corner * within( fenceLow, fenceHigh );\n#endif')
+        .replace('#include <lights_fragment_begin>', eveningOnly(ShaderChunk.lights_fragment_begin.replace(POINT, POINT + '\ndirectLight.color *= within( lampLow[ i ], lampHigh[ i ] ) * thrown( lampKind[ i ], directLight.direction );')))
+        .replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n#ifdef USE_LIGHTMAP\nreflectedLight.directDiffuse *= liveShare * corner;\nreflectedLight.directSpecular *= liveShare;\nreflectedLight.indirectDiffuse *= movingShade( dayLight );\n#endif' + (leaf ? '\nreflectedLight.indirectSpecular *= 0.15;' : surfaceOf(m.name).kind === 'cloth' ? '' : ROUGH_SHINE));   // the open sky's shine on a dark leaf turned it grey-blue
+      if (POLISHED.test(m.name)) s.fragmentShader = s.fragmentShader.replace('#include <dithering_fragment>', GLOSS);
+      if (leaf) cutLeaf(s); addRelief(m, s); s.fragmentShader = s.fragmentShader.replace('irradiance = lightMapIrradiance * dayShare', `irradiance = lightMapIrradiance * dayShare${s.fragmentShader.includes('reliefShade') ? ' * reliefShade' : ''}`);
     };
-    m.customProgramCacheKey = () => 'trust-map' + (leaf ? 'leaf' : '') + reliefKey(m);
+    m.customProgramCacheKey = () => 'trust-map' + (leaf ? 'leaf' : '') + (POLISHED.test(m.name) ? 'gloss' : '') + reliefKey(m);
   }
 
   /** Glass: what it reflects is as strong as on any glass, however little of its own colour it shows. */
@@ -232,12 +237,24 @@ diffuseColor.a = clamp( pane + glint, 0.0, 1.0 ); outgoingLight = ( totalDiffuse
   }
 }
 
+// Polished level surfaces: how much they mirror is left in the picture's fourth number, for view/finish.js.
+const POLISHED = /terrazzo|granite|^water/;
+const GLOSS = '{ vec3 up_ = normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ); float level_ = smoothstep( 0.9, 0.97, dot( normal, up_ ) ), f_ = 1.0 - saturate( dot( up_, normalize( vViewPosition ) ) ); gl_FragColor.a = 1.0 - level_ * ( 0.16 + 0.60 * f_ * f_ * f_ ); }';
+
+// A rough surface is full of small pits that see no sky: with the smooth formula's shine alone earth and asphalt turned slate blue under a blue sky.
+const ROUGH_SHINE = '\n{ float rough_ = smoothstep( 0.5, 0.8, material.roughness ) * ( 1.0 - metalnessFactor ); reflectedLight.indirectSpecular = mix( reflectedLight.indirectSpecular, vec3( 0.3 * dot( reflectedLight.indirectSpecular, vec3( 0.2126, 0.7152, 0.0722 ) ) ), rough_ ); }';
+
 const POINT = 'getPointLightInfo( pointLight, geometryPosition, directLight );';
 
 // Shadows of what moves (the person, a turning door) on surfaces whose own light is in the map: a soft one from the
 // ceiling everywhere, and by day a clear one from the sun, but only where the map says that the sun falls.
 const MOVING = `
-uniform vec3 fenceLow; uniform vec3 fenceHigh; uniform vec3 lampLow[ ${LAMPS} ]; uniform vec3 lampHigh[ ${LAMPS} ];
+uniform vec3 fenceLow; uniform vec3 fenceHigh; uniform vec3 lampLow[ ${LAMPS} ]; uniform vec3 lampHigh[ ${LAMPS} ]; uniform float lampKind[ ${LAMPS} ];
+// Where a lamp sends its light: a ceiling lamp (1) mostly down into the room, a downlight (2) in a cone, any other (0) all round.
+float thrown( const in float kind, const in vec3 toLamp ) {
+  float under = dot( toLamp, normalize( ( viewMatrix * vec4( 0.0, 1.0, 0.0, 0.0 ) ).xyz ) );
+  return kind < 0.5 ? 1.0 : kind < 1.5 ? mix( 0.30, 1.25, smoothstep( -0.25, 0.35, under ) ) : 0.10 + 1.5 * smoothstep( 0.30, 0.88, under );
+}
 // Lamps have no shadows, so their light would go out through the walls and light the neighbours: it ends at the storey's outer wall.
 float within( const in vec3 low, const in vec3 high ) {
   if ( liveShare == 0.0 ) return 0.0;

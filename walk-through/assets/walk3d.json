@@ -8955,11 +8955,11 @@
    "nodes": [
     "static:first-a-entry"
    ],
-   "scale": 0.0736,
+   "scale": 0.0747,
    "encoding": "srgb",
    "size": 1024,
-   "samples": 256,
-   "median": 0.01337,
+   "samples": 64,
+   "median": 0.0137,
    "part": "ai-first"
   },
   {
@@ -9085,11 +9085,11 @@
    "nodes": [
     "static:fourth-b-hall3"
    ],
-   "scale": 0.0712,
+   "scale": 0.0678,
    "encoding": "srgb",
    "size": 1024,
    "samples": 64,
-   "median": 0.03218,
+   "median": 0.03183,
    "part": "ai-fourth"
   },
   {
@@ -9719,11 +9719,11 @@
    "nodes": [
     "static:second-c-entry"
    ],
-   "scale": 0.1211,
+   "scale": 0.1199,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.02446,
+   "median": 0.02432,
    "part": "ai-second"
   },
   {
@@ -9836,11 +9836,11 @@
    "nodes": [
     "static:second-d-rest"
    ],
-   "scale": 0.1272,
+   "scale": 0.1275,
    "encoding": "srgb",
    "size": 2048,
    "samples": 64,
-   "median": 0.02635,
+   "median": 0.0266,
    "part": "ai-second"
   },
   {
@@ -10133,7 +10133,7 @@
     "ai-ground",
     "ai-second"
    ],
-   "bytes": 7255968
+   "bytes": 7368908
   },
   {
    "id": "ai-second",
@@ -10146,7 +10146,7 @@
     "ai-first",
     "ai-third"
    ],
-   "bytes": 7808872
+   "bytes": 8043120
   },
   {
    "id": "ai-third",
@@ -10172,7 +10172,7 @@
     "ai-third",
     "ai-roof"
    ],
-   "bytes": 6287204
+   "bytes": 6505856
   },
   {
    "id": "ai-roof",

@@ -17,8 +17,11 @@ export class Rooms {
     return best;
   }
 
-  at(p) {
-    const lv = this.level(p[2]);
+  /** The room something hangs or stands in: the storey whose floor is below it. A person's storey is the nearest floor, but a
+   *  lamp under the ceiling is nearer to the floor above. */
+  holding(p) { return this.at(p, this.levels.reduce((a, l) => (l.elev <= p[2] + 0.05 ? l : a), this.levels[0])); }
+
+  at(p, lv = this.level(p[2])) {
     let best = null, size = Infinity;
     for (const r of this.rooms) if (r.level === lv.id) for (const q of r.rects) if (inside(q, p, 0)) {
       const a = (q[2] - q[0]) * (q[3] - q[1]);

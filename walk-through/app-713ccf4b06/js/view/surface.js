@@ -26,6 +26,11 @@ height += nap * 0.0007; float rim = 1.0 - saturate( dot( normal, normalize( vVie
 float coat = grain( vRelief * 160.0 ) * fine;
 diffuseColor.rgb *= 1.0 + 0.020 * coat + 0.035 * grain( vRelief * 2.3 ) + 0.02 * grain( vRelief * 11.0 );
 height += coat * 0.0007 + grain( vRelief * 11.0 ) * 0.0004;`,
+  // Asphalt: crushed stone in black binder, worn paler where wheels run, a little warm. The picture alone was one smooth blue-grey.
+  road: `float px = length( fwidth( vRelief ) ), fine = 1.0 - smoothstep( 0.35, 0.9, px * 110.0 ), wide = 1.0 - smoothstep( 0.35, 0.9, px * 38.0 );
+float chips = grain( vRelief * 110.0 ) * fine + 0.6 * grain( vRelief * 38.0 ) * wide, worn = grain( vRelief * 1.7 ) + 0.6 * grain( vRelief * 0.45 );
+diffuseColor.rgb = mix( vec3( dot( diffuseColor.rgb, vec3( 0.3, 0.6, 0.1 ) ) ), diffuseColor.rgb, 0.3 ) * vec3( 0.86, 0.79, 0.70 ) * ( 1.0 + 0.75 * chips + 0.16 * worn );
+height += chips * 0.0016;`,
   brushed: `float px = fwidth( vRelief.y ), fine = 1.0 - smoothstep( 0.3, 0.8, px * 700.0 ), wide = 1.0 - smoothstep( 0.3, 0.8, px * 160.0 );
 float brush = grain( vRelief * vec3( 7.0, 700.0, 7.0 ) ) * fine + 0.3 * grain( vRelief * vec3( 3.0, 160.0, 3.0 ) ) * wide;
 diffuseColor.rgb *= 1.0 + 0.12 * brush; roughnessFactor = clamp( roughnessFactor + 0.03 * brush, 0.05, 1.0 );`,

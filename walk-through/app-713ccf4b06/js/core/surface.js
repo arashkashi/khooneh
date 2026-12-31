@@ -6,7 +6,8 @@ const TILES = [
   [/^picture · .*carpet/, 'cloth', 0.002],
   [/^tile · (yellow-brick|detail-brick|roof-pavers|yard-paving|court-paving)/, 'stone', 0.004],
   [/^tile · (splashback|wall-tiles)/, 'glaze', 0.0015],
-  [/^tile · (asphalt|concrete|earth|mulch)/, 'stone', 0.003],
+  [/^tile · asphalt/, 'road', 0.003],
+  [/^tile · (concrete|earth|mulch)/, 'stone', 0.003],
   [/^tile · (wood|timber)/, 'wood', 0.0006],
   [/^tile · (bark|rattan|notice)/, 'wood', 0.004],
 ];
@@ -18,3 +19,6 @@ export function surfaceOf(name = '') {
   const hit = TILES.find(([is]) => is.test(name));
   return hit ? { kind: hit[1], relief: hit[2] } : { kind: '', relief: 0 };
 }
+
+/** Where a lamp sends its light: 0 all round, 1 down into the room (a ceiling lamp), 2 in a cone (a downlight). */
+export function throwOf(kind) { return /down/.test(kind || '') ? 2 : /ceil/.test(kind || '') ? 1 : 0; }

@@ -13,15 +13,16 @@ import { Input } from './view/input.js';
 import { FloorMap } from './view/map.js';
 import { Ui } from './view/ui.js';
 import { contactSheet } from './view/sheet.js';
+import { Finish } from './view/finish.js';
 import { Stream, fetchBytes } from './view/stream.js';
-import { installRoomReflections, installTone } from './view/tone.js';
+import { installMapLight, installRoomReflections, installTone } from './view/tone.js';
 import { floorLabel, liftKeys } from './core/words.js';
 
 const query = new URLSearchParams(location.search), KEEP = 'walk3d';
 const folder = /^assets(-[a-z0-9]+)?$/.test(query.get('assets') || '') ? query.get('assets') : 'assets';
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const MB = 1e6;
-installTone(); installRoomReflections();
+installTone(); installRoomReflections(); installMapLight();
 
 function settings() {
   const s = { lang: (navigator.language || '').startsWith('fa') ? 'fa' : 'en', person: 'adult', light: 'day', view: 'first', quality: 'auto', speed: 1, map: true };
@@ -51,10 +52,10 @@ class Walk {
     this.sim = new Sim(this.data, planSolids(await fetchBytes(at('collision.glb'))), this.s.person); this.ui.progress(0.08);
     // A phone gives a page far less memory than a computer; after it once ran out, the page keeps to half of that.
     this.small = this.ui.touching; const tight = kept('walk3d-tight') === '1';
-    this.renderer = new WebGLRenderer({ canvas: this.ui.canvas, antialias: true, powerPreference: 'high-performance' });
+    this.renderer = new WebGLRenderer({ canvas: this.ui.canvas, antialias: false, powerPreference: 'high-performance' });
     this.renderer.toneMapping = CustomToneMapping; this.renderer.shadowMap.enabled = true; this.renderer.shadowMap.type = PCFShadowMap; this.renderer.info.autoReset = false;
     this.ui.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.running = false; this.dead = true; this.input?.stop(); keep('walk3d-tight', '1'); this.ui.fail(this.small ? 'errorMemory' : 'errorGraphics'); });
-    this.scene = new Scene(); this.building = new Building(this.data, at); this.building.sharpness = this.small ? 2 : Math.min(8, this.renderer.capabilities.getMaxAnisotropy()); this.building.halve = tight; this.scene.add(this.building.root);
+    this.finish = new Finish(this.renderer); this.scene = new Scene(); this.building = new Building(this.data, at); this.building.sharpness = this.small ? 2 : Math.min(8, this.renderer.capabilities.getMaxAnisotropy()); this.building.halve = tight; this.scene.add(this.building.root);
     this.light = new Lighting(this.renderer, this.scene, this.building); this.viewer = new Viewer(); this.map = new FloorMap(this.ui.mapCanvas, this.data);
     this.quality = new Quality({ mode: this.s.quality, notch: tight ? 0 : this.small ? 1 : 3, top: tight ? 1 : this.small ? 2 : undefined });
     this.stream = new Stream({ data: this.data, building: this.building, at, budget: (tight ? 130 : this.small ? 260 : 600) * MB, prepare: (part) => this.prepare(part), onError: (e, n) => { if (!this.begun && n > 2) this.stop(e); else if (this.begun) this.ui.note('loadFailed', 4); } });
@@ -79,12 +80,12 @@ class Walk {
 
   /** Programs and pictures of a new part go to the graphics chip a little at a time, so that walking does not stutter. */
   async prepare(part) {
-    const camera = this.viewer.camera; for (const top of [part.root, part.carNode]) if (top) await this.renderer.compileAsync(top, camera, this.scene);
+    const camera = this.viewer.camera; for (const top of [part.root, part.carNode]) if (top) { this.renderer.setRenderTarget(this.finish.full); const made = this.renderer.compileAsync(top, camera, this.scene); this.renderer.setRenderTarget(null); await made; }
     for (const t of part.textures) if (t.image && !t.userData.sent) { t.userData.sent = true; this.renderer.initTexture(t); if (this.begun) await nextFrame(8); }
   }
 
   /** The first picture of a place: light and exposure are there at once, without the eye having to get used to it. */
-  settle() { this.light.jump = true; this.light.kelvin = null; this.light.fresh(); this.place(0.016); for (let i = 0; i < 3; i++) this.light.probe(this.sim, true, this.now.room); this.light.meter(this.sim, true); this.draw(0.016); }
+  settle() { this.light.jump = true; this.light.kelvin = null; this.light.fresh(); this.place(0.016); this.light.lampsNow(this.sim, this.quality.now.lamps); for (let i = 0; i < 3; i++) this.light.probe(this.sim, true, this.now.room); this.light.meter(this.sim, true); this.draw(0.016); }
 
   dress() {
     if (this.figure) { this.scene.remove(this.figure.root); this.figure.dispose(); }
@@ -170,7 +171,7 @@ class Walk {
     light.update(sim, dt, q.lamps, place); if (!(sim.lift && sim.lift.phase === 'moving' && sim.inCar)) light.probe(sim, false, place.room);
     light.sky.position.copy(viewer.camera.position);
     building.updateMirrors(viewer.camera.position, q.mirror); building.prepareMirrors(viewer.camera);
-    this.renderer.info.reset(); this.renderer.render(this.scene, viewer.camera);
+    this.renderer.info.reset(); this.finish.render(this.scene, viewer.camera, q, light.finish());
     this.uiWait -= dt;
     if (this.uiWait <= 0 || place.changed) {
       this.uiWait = 0.12;

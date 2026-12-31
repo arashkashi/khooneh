@@ -4,6 +4,7 @@
 import { BackSide, Color, CubeCamera, DataUtils, DirectionalLight, Group, HalfFloatType, HemisphereLight, LinearFilter, Mesh, PMREMGenerator, PointLight, ShaderMaterial, SphereGeometry, Vector3, WebGLCubeRenderTarget } from 'three';
 import { clamp, ease, toView } from '../core/coords.js';
 import { levelBounds } from '../core/rooms.js';
+import { throwOf } from '../core/surface.js';
 import { exposureFor, hasMaps, mapCurve, meterStops, packTone } from '../core/tone.js';
 import { FIGURE_LAYER } from './figure.js';
 import { LAMPS } from './building.js';
@@ -12,8 +13,8 @@ import { LAMPS } from './building.js';
 const SUN = [-0.25, 0.85, 0.465];
 const MOOD = {
   // map: how much of the day's light maps stays, and its colour; key, base, down, up: the still presets' metering
-  day: { high: [0.20, 0.40, 0.86], low: [0.80, 0.90, 1.02], glow: [2.2, 1.75, 1.15], cloud: [1.25, 1.22, 1.18], map: [1, 1, 1], live: 0, lamps: 0, lit: 1, sunPower: 1.6, hemi: 0.6, key: 0.22, base: 2.2, down: 2.0, up: 3.4, bright: 26, white: 5100 },
-  evening: { high: [0.006, 0.013, 0.040], low: [0.030, 0.040, 0.075], glow: [0.10, 0.055, 0.03], cloud: [0.018, 0.022, 0.036], map: [0.020, 0.028, 0.050], live: 1, lamps: 1, lit: 9, sunPower: 0.02, hemi: 0.03, key: 0.14, base: 1.6, down: 2.0, up: 3.2, bright: 8, white: 5600 },
+  day: { high: [0.036, 0.098, 0.31], low: [0.25, 0.36, 0.52], glow: [2.2, 1.75, 1.15], cloud: [0.80, 0.79, 0.78], map: [1, 1, 1], live: 0, lamps: 0, lit: 1, sunPower: 1.6, hemi: 0.6, key: 0.22, base: 2.2, down: 2.0, up: 3.4, bright: 26, white: 5100 },
+  evening: { high: [0.0055, 0.0085, 0.0165], low: [0.032, 0.036, 0.048], glow: [0.10, 0.055, 0.03], cloud: [0.018, 0.022, 0.036], map: [0.023, 0.028, 0.040], live: 1, lamps: 1, lit: 9, sunPower: 0.02, hemi: 0.03, key: 0.14, base: 1.6, down: 2.0, up: 3.2, bright: 8, white: 5600 },
 };
 // bright: what the brightest 2 % may reach. Indoors more than a still allows: one looks at the room and lets the window burn.
 const OUTSIDE = { day: { key: 0.2, down: 2.6, up: 1.2, bright: 4 }, evening: { key: 0.055, base: 2.2, down: 2.5, up: 1.6, bright: 6 } };
@@ -66,6 +67,9 @@ export class Lighting {
     this.pmrem = new PMREMGenerator(renderer); this.side = -1; this.seenFrom = null; this.samples = []; this.ambient = 0.2; this.stops = null; this.kelvin = null; this.wait = 0; this.meterWait = 0;
     this.set('day'); this.setShadow(1024);
   }
+
+  /** What the last hand on the picture needs to know of the light: the colour far things fade to, and how much brightness spills. */
+  finish() { return this.name === 'day' ? { haze: [0.80, 0.86, 0.92, 0.9], glow: 0.35 } : { haze: [0.10, 0.13, 0.20, 0.8], glow: 0.9 }; }
 
   setShadow(size) {
     const on = size > 0;
@@ -179,15 +183,15 @@ export class Lighting {
     if (m.lamps > 0 || this.lamps.some((l) => l.intensity > 1e-4)) this.nearLamps(sim, [x, y, z + 1.4], m.lamps, count, dt);
     this.outside = !room || /outdoor|green/.test(room.kind || '');
     this.meterWait -= dt; if (this.meterWait <= 0 && this.samples.length) { this.meterWait = 0.2; this.meter(sim); }
-    const lampLit = room && this.name === 'day' && this.dark.has(room.level + '|' + room.id), want = lampLit && this.curve.power === 1 ? 4600 : this.name === 'evening' && this.outside ? 4300 : m.white;
+    const lampLit = room && this.name === 'day' && this.dark.has(room.level + '|' + room.id), want = lampLit && this.curve.power === 1 ? 4600 : this.name === 'evening' && this.outside ? 4900 : m.white;
     this.kelvin = this.kelvin === null || this.jump ? want : this.kelvin + (want - this.kelvin) * ease(1.5, dt);
     if (this.stops === null) this.stops = m.base; else if (this.aim !== undefined) this.stops += (this.aim - this.stops) * ease(this.aim < this.stops ? 3 : 1.6, dt);   // to bright light an eye is quicker
     this.renderer.toneMappingExposure = packTone(this.stops, this.kelvin);
   }
 
   /** The few lamps that light what can be seen: near ones first, those behind a wall much later. */
-  nearLamps(sim, eye, power, count, dt) {
-    this.wait -= dt;
+  nearLamps(sim, eye, power, count, dt, now = false) {
+    this.wait -= dt; if (now) { this.wait = 0; for (const s of this.lamps) { s.intensity = 0; s.userData.lamp = null; s.userData.want = 0; } }
     if (this.wait <= 0) {
       this.wait = 0.25;
       const all = this.building.data.lamps.map((l) => {
@@ -201,10 +205,13 @@ export class Lighting {
       for (const l of all) if (!this.lamps.some((s) => s.userData.lamp === l && s.userData.want > 0)) {
         const s = this.lamps.find((q) => q.userData.lamp === l) || this.lamps.find((q) => q.intensity < 0.02 && !(q.userData.want > 0));
         // Watts as Blender means them: a point lamp's strength is its power over the whole sphere. Ceiling lamps hang a little lower, or they burn a spot into the ceiling.
-        if (s) { const i = this.lamps.indexOf(s), room = sim.rooms.at(l.pos), out = !room || /outdoor|green/.test(room.kind || ''); this.reach(out ? null : this.building.data.levels.find((v) => v.id === room.level), this.building.room.lampLow.value[i], this.building.room.lampHigh.value[i]);
-          s.userData.lamp = l; s.position.set(...toView(l.pos)); s.position.y -= /down|ceil/.test(l.kind || '') ? 0.4 : 0.05; s.userData.want = clamp(l.watts || 40, 4, 90) / (4 * Math.PI); s.color.setRGB(...(Array.isArray(l.color) ? l.color : [1, 0.79, 0.54])); }
+        if (s) { const i = this.lamps.indexOf(s), room = sim.rooms.holding(l.pos), out = !room || /outdoor|green/.test(room.kind || ''); this.reach(out ? null : this.building.data.levels.find((v) => v.id === room.level), this.building.room.lampLow.value[i], this.building.room.lampHigh.value[i]);
+          this.building.room.lampKind.value[i] = throwOf(l.kind); s.userData.lamp = l; s.position.set(...toView(l.pos)); s.position.y -= /down|ceil/.test(l.kind || '') ? 0.4 : 0.05; s.userData.want = clamp(l.watts || 40, 4, 90) / (4 * Math.PI); s.color.setRGB(...(Array.isArray(l.color) ? l.color : [1, 0.79, 0.54])); }
       }
     }
-    for (const s of this.lamps) s.intensity += ((s.userData.want || 0) * power - s.intensity) * ease(5, dt);
+    for (const s of this.lamps) s.intensity += ((s.userData.want || 0) * power - s.intensity) * (now ? 1 : ease(5, dt));
   }
+
+  /** After a jump to another place its lamps burn at once; a walker's fade in and out. */
+  lampsNow(sim, count) { const [x, y, z] = sim.body.pos; this.nearLamps(sim, [x, y, z + 1.4], this.mood[this.name].lamps, count, 0.016, true); }
 }

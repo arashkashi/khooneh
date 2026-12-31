@@ -1,11 +1,12 @@
 // Keeps the frame rate: watches how long frames take and moves one notch at a time between looks and speed.
 
+// shade: how many looks round a point its contact shade takes; gloss: steps of a floor's reflection. 0: none (view/finish.js).
 export const NOTCHES = [
-  { scale: 0.6, shadow: 0, mirror: 0, lamps: 2 },
-  { scale: 0.8, shadow: 512, mirror: 0, lamps: 3 },
-  { scale: 1.0, shadow: 1024, mirror: 256, lamps: 4 },
-  { scale: 1.5, shadow: 1024, mirror: 768, lamps: 5 },
-  { scale: 2.0, shadow: 2048, mirror: 1024, lamps: 6 },
+  { scale: 0.6, shadow: 0, mirror: 0, lamps: 2, shade: 0, gloss: 0 },
+  { scale: 0.8, shadow: 512, mirror: 0, lamps: 3, shade: 0, gloss: 0 },
+  { scale: 1.0, shadow: 1024, mirror: 256, lamps: 4, shade: 6, gloss: 0 },
+  { scale: 1.5, shadow: 1024, mirror: 768, lamps: 5, shade: 9, gloss: 14 },
+  { scale: 2.0, shadow: 2048, mirror: 1024, lamps: 6, shade: 12, gloss: 20 },
 ];
 export const FIXED = { low: 0, medium: 2, high: 4 };
 
