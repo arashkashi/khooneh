@@ -10,7 +10,8 @@ Live: https://arashkashi.github.io/khooneh (GitHub Pages, branch `main`, folder 
 - `_src/all.fa.html`, `_src/all.en.html` — hand-written "everything on one page" versions, post-processed into `all/` and `en/all/`.
 - `css/`, `js/` — styles (RTL-first, Vazirmatn + Newsreader); diagrams: `section.js`, `units.js`, `plan.js` (schematic plans from `content/plans.json` → generated `js/plans-data.js`), `three-model.js` (3D massing, Three.js via import map; needs http).
 - `drawings/` — sheets as WebP + original PDFs (built by `../tools/build_site_assets.py`).
-- Generated: `index.html`, `all/`, `brief/`, `story/`, `attempts/`, `sheets/`, `questions/`, `concepts/`, `proposal/`, `invite/`, `en/`.
+- Generated: `index.html`, `all/`, `brief/`, `story/`, `attempts/`, `sheets/`, `questions/`, `concepts/`, `proposal/`, `pictures/`, `invite/`, `en/`.
+- `pictures/img/` — pictures of design 1405 as WebP, 960 and 2560 px on the long side; captions in `content/pictures.json`; make the copies with `python3 _build/pictures.py FOLDER_WITH_PNGS`.
 
 The corpus and notes live in `../private/` and are excluded by `.gitignore`. Never move them here.
 

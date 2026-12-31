@@ -1,0 +1,17 @@
+/* The picture gallery (pictures/). */
+.pics-head { max-width: var(--measure); margin: 0 auto; padding: 2.5rem var(--gutter) 0; }
+.pics-head .deck { margin-top: 0; }
+.pics { max-width: var(--wide); margin: 0 auto; padding: 2rem var(--gutter) 0; }
+.pics h2 [lang="en"] { font-size: .7em; font-weight: 400; margin-inline-start: .5rem; display: inline-block; }
+.pics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr)); gap: 1.8rem 1.4rem; align-items: start; }
+.pics figure { margin: 0; scroll-margin-top: 5rem; }
+.pics figure a { display: block; background: var(--paper-2); cursor: zoom-in; }
+.pics figure img { width: 100%; height: auto; }
+.pics .tall { grid-row: span 2; }
+.pics figcaption { padding-top: .5rem; line-height: 1.7; }
+.pics figcaption strong, .pics figcaption span { display: block; }
+.pics figcaption span { color: var(--ink-2); font-size: .95rem; }
+.pics figcaption .en { font-size: .92rem; text-align: right; }
+.pics-box img { width: min(100%, calc((100dvh - 8rem) * var(--r, 1.78))); max-height: none; transition: opacity .2s; }
+.pics-box.busy img { opacity: .35; }
+.pics-box .msg { margin: 0; min-height: 1.9em; color: #AEB7B3; font-size: .9rem; }

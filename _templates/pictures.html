@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% import "macros.html" as m %}
+{% block title %}{{ p.title_fa }} — خونه{% endblock %}
+{% block description %}{{ p.deck_fa }}{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ root }}css/pictures.css?v=1">{% endblock %}
+{% block crumbs %}{{ m.crumbs(root, [(None, 'تصویرها')]) }}{% endblock %}
+{% block content %}
+<section class="pics-head">
+  <h1>{{ p.title_fa }}</h1>
+  <p class="deck">{{ p.deck_fa }}</p>
+  <p class="muted">{{ p.note_fa }}</p>
+  <p class="muted small" lang="en" dir="ltr">{{ p.note_en }}</p>
+  <p>روی هر تصویر بزنید تا بزرگ شود. برای راه‌رفتن در همین خانه: <a href="{{ root }}walk-through/">قدم‌زدن در خانه</a> · نقشه‌ها و عددها: <a href="{{ root }}1405/design/design-1405.html">طرح ۱۴۰۵</a></p>
+</section>
+{% for g in p.groups %}
+<section class="pics" aria-labelledby="g-{{ g.id }}">
+  <h2 id="g-{{ g.id }}">{{ g.title_fa }} <span class="muted" lang="en" dir="ltr">{{ g.title_en }}</span></h2>
+  <div class="pics-grid">
+    {% for i in g['items'] %}
+    <figure id="{{ i.id }}"{% if i.h > i.w %} class="tall"{% endif %}>
+      <a href="{{ root }}pictures/img/{{ i.id }}-2560.webp" data-title="{{ i.title_fa }}"><img src="{{ root }}pictures/img/{{ i.id }}-960.webp" alt="{{ i.title_fa }}: {{ i.text_fa }}" width="{{ i.tw }}" height="{{ i.th }}"{% if not (loop.first and g.id == 'court') %} loading="lazy"{% endif %} decoding="async"></a>
+      <figcaption><strong>{{ i.title_fa }}</strong><span>{{ i.text_fa }}</span><span class="en" lang="en" dir="ltr">{{ i.en }}</span></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}
+{% block dialogs %}
+<dialog class="lightbox pics-box" id="pics-box" aria-label="تصویر بزرگ">
+  <figure><img alt=""><figcaption><strong class="t"></strong> <span class="lb-count"></span> <a class="lb-pdf" target="_blank" rel="noopener">اندازهٔ کامل</a><p class="msg" role="status"></p></figcaption></figure>
+  <button type="button" class="lb-close" aria-label="بستن">×</button>
+  <button type="button" class="lb-prev" aria-label="قبلی"><span dir="ltr">›</span></button>
+  <button type="button" class="lb-next" aria-label="بعدی"><span dir="ltr">‹</span></button>
+</dialog>
+{% endblock %}
+{% block scripts %}<script src="{{ root }}js/pictures.js?v=1"></script>{% endblock %}

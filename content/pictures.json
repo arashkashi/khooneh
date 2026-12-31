@@ -1,0 +1,28 @@
+{
+  "title_fa": "تصویرهای طرح ۱۴۰۵",
+  "deck_fa": "دوازده نگاه به خانه‌ای که هنوز ساخته نشده: گودال‌باغچه، باغ بام، خانه‌ها و زیرزمین مشترک.",
+  "note_fa": "این‌ها عکس نیستند؛ با کامپیوتر از روی مدل سه‌بعدی طرح ساخته شده‌اند (دی ۱۴۰۵). نور، نور نیمهٔ مهر قزوین است. طرح هنوز می‌تواند تغییر کند.",
+  "note_en": "These are not photographs. They were made by computer from the 3D model of design 1405 (December 2026), in the light of mid-October in Qazvin. The design may still change.",
+  "groups": [
+    {"id": "court", "title_fa": "گودال‌باغچه", "title_en": "The sunken court", "items": [
+      {"id": "court-from-above", "title_fa": "گودال‌باغچه از بالا", "text_fa": "توس در میانه، پله‌ای که پایین می‌رود، و بالکن خانهٔ اول کنار آن.", "en": "The court from above, on an October morning", "w": 3840, "h": 2160},
+      {"id": "court-floor-birch-up", "title_fa": "از کف حیاط، رو به آسمان", "text_fa": "آفتاب صبح به بالای توس می‌رسد؛ بالکن‌ها رو به درخت‌اند.", "en": "Up the birch from the court floor", "w": 2880, "h": 3600},
+      {"id": "court-floor-dusk", "title_fa": "حیاط در غروب", "text_fa": "حوض سنگی، دیوار پیچک، و اتاق مشترک که پشت شیشه روشن است.", "en": "The court at dusk, with the shared room lit behind its glass", "w": 3840, "h": 2160}
+    ]},
+    {"id": "roof", "title_fa": "باغ بام", "title_en": "The roof garden", "items": [
+      {"id": "roof-garden-to-arbour", "title_fa": "کرت‌ها و آلاچیق مو", "text_fa": "سبزی و گوجه‌فرنگی در آفتاب بعدازظهر؛ آب‌گرم‌کن‌های خورشیدی روی اتاقک پله.", "en": "Beds, vine arbour and solar water heaters in the afternoon", "w": 3840, "h": 2160},
+      {"id": "roof-garden-beds-west", "title_fa": "میان کرت‌ها", "text_fa": "راه باریکی که به گلدان انار می‌رسد، با حصار مشبک دور بام.", "en": "Between the beds, towards the pomegranate", "w": 3840, "h": 2160},
+      {"id": "roof-garden-dusk", "title_fa": "بام در غروب", "text_fa": "فانوس‌ها زیر آلاچیق روشن شده‌اند.", "en": "The roof at dusk, lanterns on", "w": 3840, "h": 2160},
+      {"id": "yard-drone-west", "title_fa": "بام و دو طبقهٔ بالا از هوا", "text_fa": "ساختمان میان همسایه‌ها. ساختمان‌های اطراف ساده و فرضی کشیده شده‌اند.", "en": "The roof and the top floors from the air; the neighbours are simplified", "w": 3840, "h": 2160}
+    ]},
+    {"id": "homes", "title_fa": "درون خانه‌ها", "title_en": "Inside the homes", "items": [
+      {"id": "b-living-from-balcony-corner", "title_fa": "نشیمن خانهٔ بزرگ، روز", "text_fa": "نشیمن، میز غذا و آشپزخانه در یک فضای باز؛ نور از سقف روی پله می‌ریزد.", "en": "The big home by day: living, dining and kitchen in one space", "w": 3840, "h": 2160},
+      {"id": "b-evening-from-the-entry", "title_fa": "همان نشیمن، سر شب", "text_fa": "آنچه مهمان از دم در می‌بیند.", "en": "The same room in the evening, as a guest first sees it", "w": 3840, "h": 2160},
+      {"id": "a-living-dining-kitchen", "title_fa": "نشیمن خانهٔ اول", "text_fa": "میز چهارنفره، آشپزخانه پشت آن، و نشستن روی زمین کنار پنجرهٔ حیاط.", "en": "The first-floor home, with floor seating by the yard window", "w": 3840, "h": 2160}
+    ]},
+    {"id": "shared", "title_fa": "زیرزمین مشترک", "title_en": "The shared basement", "items": [
+      {"id": "shared-basement-family-room-tea", "title_fa": "اتاق خانواده", "text_fa": "جایی برای همه، کنار باغچهٔ پشت شیشه.", "en": "The family room beside the court", "w": 3840, "h": 2160},
+      {"id": "shared-basement-gym-to-court", "title_fa": "جای ورزش", "text_fa": "یک طبقهٔ باز، از وسایل ورزش تا حیاط.", "en": "The gym corner, looking through to the court", "w": 3840, "h": 2160}
+    ]}
+  ]
+}

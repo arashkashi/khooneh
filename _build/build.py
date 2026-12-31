@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the layered Khooneh site from content/*.json + _templates/*.html.
 Run from the khooneh folder:  python3 _build/build.py
-Outputs: index.html (landing), all/, story/, brief/, attempts/, sheets/, questions/, concepts/, proposal/, invite/, en/.
+Outputs: index.html (landing), all/, story/, brief/, attempts/, sheets/, questions/, concepts/, proposal/, pictures/, invite/, en/.
 Hand-written sources kept as inputs: _src/all.fa.html (Persian all-in-one), _src/all.en.html (English all-in-one)."""
 import json, os, re, shutil, sys
 from collections import defaultdict
@@ -250,6 +250,14 @@ if proposal:
                     caption_fa='هر صفحه توضیح خودش را دارد؛ رنگ‌ها واحدها را دنبال می‌کنند.')
     write('proposal/', 'proposal.html', p=proposal, groups=related_groups(proposal, 'p1'), backs=backlink_entries('p1', proposal),
           section_json=json.dumps(section_ds, ensure_ascii=False), units_json=json.dumps(units_ds, ensure_ascii=False))
+# pictures of design 1405 (made outside this folder; the WebP copies in pictures/img are kept in git)
+pictures = load('pictures.json', None)
+if pictures:
+    import pictures as pics
+    bad = pics.problems(pictures, os.path.join(ROOT, 'pictures', 'img'))
+    if bad: sys.exit('pictures: ' + '; '.join(bad))
+    for i in pics.items(pictures): i['tw'], i['th'] = pics.fit(i['w'], i['h'], 960)
+    write('pictures/', 'pictures.html', p=pictures)
 # invite
 write('invite/', 'invite.html', sheets=sheets, proposal=proposal, svg_index=svg_index)
 # next design (the family's imagination, coarse boxes)

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31, twelve pictures of design 1405
+- New page `pictures/`: the sunken court, the roof garden, inside two homes and the shared basement, from the 3D model. Persian captions with an English line; a tap opens a picture large, with keys and swipe.
+- Linked from both home pages. The picture of home B's covered terrace stays out until a fault in its 3D model is mended.
+
 ## v0.9 — 2026-09-21, the 1399 drawings are the family's «Latest» set
 - Arash's ruling: `private/originals/Latest/` (1399/04/21) is the 1399 design. The site now serves that set everywhere under the canonical names — sheet pages, index, attempt page, downloads, one-page views, WebP renders, cropped vector SVGs and PDFs (hashes identical to the folder). The 1399/06/13 revision is gone from the site (corpus-only) and is mentioned only as «بازنگری شهریور».
 - The redrawn 2020 plans lost the 06/13-only features (study box, smoking room, sliding balcony floor, opaque glass floor over the courtyard — the yard opening is drawn as it is on the 04/21 sheet, with its glass handrail).
