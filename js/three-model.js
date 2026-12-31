@@ -132,6 +132,11 @@ function applyOpenings(hs, vs, plan, wallH) {
       if (Math.abs(w.A0 - a) <= 0.15) cands.push({ w, s: -1, score: 3 - d });
       if (a > w.A0 + 0.15 && a < w.A1 - 0.15) cands.push({ w, s: 0, score: 1 - d });
     });
+    if (!cands.length) [...hs, ...vs].forEach(w => {   // no wall at the hinge: the wall may meet the leaf's closing edge instead
+      const d = Math.abs(across(w, op.x, op.z) - w.c), a = along(w, op.x, op.z); if (d > Math.max(0.2, w.ht + 0.05)) return;
+      if (Math.abs(w.A1 - (a - op.w)) <= 0.15 || Math.abs(w.A0 - a) <= 0.2) cands.push({ w, s: -1, score: 2 - d });
+      if (Math.abs(w.A0 - (a + op.w)) <= 0.15 || Math.abs(w.A1 - a) <= 0.2) cands.push({ w, s: 1, score: 2 - d });
+    });
     if (!cands.length) return;
     cands.forEach(cd => { const par = op.sw && (cd.w.axis === 'h' ? op.sw[0] : op.sw[1]); if (par && cd.s === par) cd.score += 0.5; const list = cd.w.axis === 'h' ? hs : vs; const a = along(cd.w, op.x, op.z), sp = cd.s >= 0 ? [a, a + op.w] : [a - op.w, a]; if (cd.s !== 0 && list.some(o => o !== cd.w && o.A0 < sp[1] - 0.05 && o.A1 > sp[0] + 0.05)) cd.score -= 2; });
     cands.sort((a, b) => b.score - a.score);

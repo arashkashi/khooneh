@@ -10,8 +10,84 @@
   const faDigits = s => fa ? String(s).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]) : String(s);
   const FILL = {"living": "#E6EFEB", "kitchen": "#F5E6C6", "dining": "#F2E3C4", "bedroom": "#E8E5F2", "bath": "#D8EDF4", "study": "#EFE9D7", "storage": "#E9E9E4", "service": "#E2DDD6", "circulation": "#F4F4F1", "outdoor": "#E5EEDD", "void": "#DDEFED", "parking": "#EBECE8", "water": "#BFE0DE", "green": "#CFE3C6", "caretaker": "#F0E3D2", "hall": "#F6F6F3"};
 
+
+  /* ---- Redrawn floors: a finished drawing per plan (drawings/plans/<id>.svg, js/plans/<id>.js), 100 units to the metre.
+     This part puts it in the page and adds what a picture can't do: the name and note of a room, the highlighted part, the zoom. */
+  const U = 100;
+  const base = (document.currentScript && document.currentScript.src || '').replace(/js\/plan\.js.*$/, '');
+  const loading = {};
+  const drawing = id => loading[id] || (loading[id] = new Promise((ok, no) => {   // a script tag, not fetch: it also works from a folder on disk
+    if (K.drawings && K.drawings[id]) return ok(K.drawings[id]);
+    const s = document.createElement('script'); s.src = `${base}js/plans/${id}.js?v=1`;
+    s.onload = () => K.drawings && K.drawings[id] ? ok(K.drawings[id]) : no(new Error('no drawing ' + id)); s.onerror = () => { delete loading[id]; no(new Error('no drawing ' + id)); };
+    document.head.appendChild(s);
+  }));
+  // what a focus list means on one plan: the rooms it names, the pieces it names outside those rooms, and the part of the sheet to show
+  K.planFocus = function (plan, list) {
+    const want = new Set(list || []), hit = o => want.has(o.id) || (o.tags || []).some(t => want.has(t));
+    if (!want.size) return null;
+    const rooms = (plan.rooms || []).filter(hit);
+    const inside = m => rooms.some(r => { const x = (m[0] + m[2]) / 2, y = (m[1] + m[3]) / 2; return x > r.m[0] && x < r.m[2] && y > r.m[1] && y < r.m[3]; });
+    const marks = (plan.elements || []).filter(hit).filter(e => !inside(e.m));
+    const boxes = rooms.map(r => r.m).concat(marks.map(e => e.m));
+    if (!boxes.length) return null;
+    const x0 = Math.min(...boxes.map(b => b[0])), y0 = Math.min(...boxes.map(b => b[1])), x1 = Math.max(...boxes.map(b => b[2])), y1 = Math.max(...boxes.map(b => b[3]));
+    const w = Math.max(x1 - x0 + 3.2, 6), h = Math.max(y1 - y0 + 3.2, 5);
+    const shape = o => o.poly ? 'M' + o.poly.map(p => `${Math.round(p[0] * U)} ${Math.round(p[1] * U)}`).join('L') + 'Z'
+      : `M${Math.round(o.m[0] * U)} ${Math.round(o.m[1] * U)}H${Math.round(o.m[2] * U)}V${Math.round(o.m[3] * U)}H${Math.round(o.m[0] * U)}Z`;
+    return { view: [(x0 + x1 - w) / 2, (y0 + y1 - h) / 2, w, h].map(v => Math.round(v * U)), shapes: rooms.concat(marks).map(shape) };
+  };
+  const KEY = fa ? [['#121614', 'ستون'], ['#2F3634', 'دیوار بیرونی'], ['#5B6461', 'دیوار همسایه'], ['#8A918E', 'دیوار داخلی'], ['#0E8C98', 'پنجره'], ['#F1F6F9', 'فضای تر'], ['#EEF2EA', 'فضای باز']]
+                 : [['#121614', 'column'], ['#2F3634', 'outer wall'], ['#5B6461', 'party wall'], ['#8A918E', 'inner wall'], ['#0E8C98', 'window'], ['#F1F6F9', 'wet room'], ['#EEF2EA', 'outdoor']];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  function renderDrawing(host, plan, opts) {
+    const title = T(plan, 'name') || '', file = `${base}drawings/plans/${plan.id}.svg`, focus = K.planFocus(plan, opts.focus);
+    const now = host.dataset.shown = plan.id;                              // a slower drawing never replaces one asked for later
+    const kept = host.offsetHeight; if (kept) host.style.minHeight = kept + 'px';   // the page doesn't jump while the next floor loads
+    host.classList.add('drawn'); host.classList.toggle('is-part', !!focus); host.setAttribute('aria-busy', 'true');
+    if (!host.firstElementChild || host.firstElementChild.tagName === 'NOSCRIPT') host.innerHTML = `<p class="plan-wait">${fa ? 'نقشه می‌آید…' : 'Loading the plan…'}</p>`;
+    const done = () => { host.removeAttribute('aria-busy'); host.style.minHeight = ''; };
+    const big = `<a class="plan-big" href="${file}" target="_blank" rel="noopener">${fa ? 'نقشه در اندازهٔ بزرگ' : 'Open the plan full size'}</a>`;
+    if (opts.legend) opts.legend.innerHTML = KEY.map(([c, t]) => `<li><i style="background:${c};outline:1px solid #CFD5D2"></i>${t}</li>`).join('');
+    const about = () => { if (opts.caption) opts.caption.innerHTML = `<strong>${esc(title)}</strong>${plan.elev != null ? ` <span dir="ltr">${faDigits((plan.elev > 0 ? '+' : plan.elev === 0 ? '±' : '−') + Math.abs(plan.elev).toFixed(2))}</span>` : ''}<br>${fa ? 'روی هر فضا بزنید تا نام، متراژ و توضیحش بیاید.' : 'Tap a room for its name, area and note.'}`; };
+    about();
+    drawing(plan.id).then(text => {
+      if (host.dataset.shown !== now) return;
+      host.innerHTML = `<div class="plan-scroll">${text}</div>${big}`; done();
+      const svg = host.querySelector('svg'), full = svg.getAttribute('viewBox');
+      svg.setAttribute('role', 'group'); svg.setAttribute('aria-label', title + (focus ? ' — ' + (fa ? 'با تأکید بر بخش انتخاب‌شده' : 'with the selected part highlighted') : ''));
+      const by = Object.fromEntries((plan.rooms || []).map(r => [r.id, r]));
+      svg.querySelectorAll('.room').forEach(p => {
+        const r = by[p.dataset.id]; if (!r) return;
+        const on = () => {
+          svg.querySelectorAll('.room.is-on').forEach(q => q.classList.remove('is-on')); p.classList.add('is-on');
+          if (opts.caption) opts.caption.innerHTML = `<strong>${esc(T(r, 'name'))}</strong> <span>${faDigits(r.area.toFixed(1)).replace('.', fa ? '٫' : '.')} ${fa ? 'متر مربع' : 'm²'}</span>${r.note_fa || r.note ? '<br>' + esc(T(r, 'note') || '') : ''}`;
+        };
+        ['mouseenter', 'focus', 'click'].forEach(e => p.addEventListener(e, on));
+      });
+      if (focus) {
+        const el = (d, a) => { const n = document.createElementNS(NS, 'path'); n.setAttribute('d', d); for (const k in a) n.setAttribute(k, a[k]); n.setAttribute('pointer-events', 'none'); svg.appendChild(n); };
+        const [x, y, w, h] = full.split(' ').map(Number);
+        el(`M${x} ${y}h${w}v${h}h${-w}Z` + focus.shapes.join(''), { fill: '#fff', 'fill-opacity': .6, 'fill-rule': 'evenodd' });
+        focus.shapes.forEach(d => el(d, { fill: 'none', stroke: '#1D8F8A', 'stroke-width': 5, 'stroke-linejoin': 'round' }));
+        svg.setAttribute('viewBox', focus.view.join(' '));
+        if (opts.toggle) {
+          let near = true; const name = () => { opts.toggle.textContent = near ? (fa ? 'کل طبقه' : 'Whole floor') : (fa ? 'بخش انتخاب‌شده' : 'Selected part'); };
+          name(); opts.toggle.hidden = false;
+          opts.toggle.onclick = () => { near = !near; svg.setAttribute('viewBox', near ? focus.view.join(' ') : full); host.classList.toggle('is-part', near); name(); };
+        }
+      }
+      const s = host.querySelector('.plan-scroll'); if (s.scrollWidth > s.clientWidth) s.scrollLeft = (s.scrollWidth - s.clientWidth) / 2;
+    }).catch(() => {                                                        // no script: the same drawing as a plain picture
+      if (host.dataset.shown !== now) return;
+      host.innerHTML = `<div class="plan-scroll"><img src="${file}" alt="${esc(title)}"></div>${big}`; done();
+    });
+  }
+
   K.renderPlan = function (host, plan, opts = {}) {
     if (!host || !plan) return;
+    if (plan.drawing) return renderDrawing(host, plan, opts);
     const S = 24, M = 26, MR = 26, MT = 56, MB = 30;
     const w = plan.plot.w, d = plan.plot.d;
     const W = M + w * S + MR, H = MT + d * S + MB;

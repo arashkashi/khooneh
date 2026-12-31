@@ -11,7 +11,7 @@
     </header>
     <div class="node-body">
       {% for p in a.intro_fa|paras %}<p>{{ p }}</p>{% endfor %}
-      {% if plan_ids %}<h2>طبقه‌به‌طبقه</h2><p class="muted small">نقشه‌های شماتیک، بازترسیم‌شده از شیت‌ها؛ اندازه‌ها تقریبی است. هر فضا توضیح خودش را دارد.</p><div class="plan-browser breakout" data-plans="{{ plan_ids|join(',') }}" data-start="{{ plan_ids[2] if plan_ids|length > 2 else plan_ids[0] }}">{{ m.noscript('نقشه‌های شماتیک با جاوااسکریپت رسم می‌شوند؛ شیت‌های اصلی در پایین همین صفحه هستند.') }}</div>{% endif %}
+      {% if plan_ids %}<h2>طبقه‌به‌طبقه</h2><p class="muted small">هر طبقه از روی شیت معمار دوباره کشیده شده، با همان دیوارها، درها، پنجره‌ها و مبلمان؛ خطا چند سانتی‌متر است. جاهای خالی شیت را هوش مصنوعی برای نشان دادن اندازه مبله کرده است. روی هر فضا بزنید تا نام، متراژ و توضیحش بیاید.</p><div class="plan-browser breakout" data-plans="{{ plan_ids|join(',') }}" data-start="{{ plan_ids[2] if plan_ids|length > 2 else plan_ids[0] }}">{{ m.noscript('نقشه‌ها با جاوااسکریپت در همین‌جا باز می‌شوند؛ بی آن، در پایین همین صفحه هستند.') }}</div>{% endif %}
       {% if a.id == 'a1' %}
       <figure class="hero-figure"><div data-section="attempt1" data-caption="sec-cap">{{ m.noscript('برش با جاوااسکریپت رسم می‌شود؛ شیت برش B-B در پایین همین صفحه است.') }}</div><figcaption><p class="fig-title">برش B-B. ترازها از روی شیت؛ درخت، حوض، خودرو و طبقهٔ ۲− طرح‌واره‌اند. هر طبقه توضیح خودش را دارد.</p><p id="sec-cap" class="fig-note" aria-live="polite"></p></figcaption></figure>
       {% else %}
@@ -39,4 +39,4 @@
 </article>
 {% endblock %}
 {% block paths %}{{ m.paths(backs, root, kind_fa) }}{% endblock %}
-{% block scripts %}<script src="{{ root }}js/section.js?v=3"></script><script src="{{ root }}js/units.js?v=3"></script><script src="{{ root }}js/plans-data.js?v=3"></script><script src="{{ root }}js/plan.js?v=3"></script><script type="module" src="{{ root }}js/three-model.js?v=3"></script>{% endblock %}
+{% block scripts %}<script src="{{ root }}js/section.js?v=3"></script><script src="{{ root }}js/units.js?v=3"></script><script src="{{ root }}js/plans-data.js?v=4"></script><script src="{{ root }}js/plan.js?v=4"></script><script type="module" src="{{ root }}js/three-model.js?v=4"></script>{% endblock %}

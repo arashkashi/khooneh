@@ -30,8 +30,8 @@
     on: fa ? 'روی' : 'on', onlyOn: fa ? 'فقط روی' : 'only on', notOn: fa ? 'نه در' : 'not on', m: fa ? 'م' : 'm',
     hint: fa ? 'با اشاره به هر فضای تر، فاصله‌اش تا داکت و فضای زیرش دیده می‌شود. طبقه‌ها را می‌توان خاموش کرد تا فضاهای زیرین دیده شوند.'
              : 'Hover or tap a wet room: its distance to a shaft and what lies under it appear here. Floors can be switched off to reach the rooms beneath.',
-    summary: (n, m) => fa ? `از ${digits(n)} فضای تر روی این طبقات، ${digits(m)} تا بیش از ۱٫۵ متر از هر داکتی فاصله دارند.`
-                          : `Of ${n} wet rooms on these floors, ${m} sit more than 1.5 m from any shaft.`,
+    summary: (n, m) => fa ? `از ${digits(n)} فضای تر روی این طبقات، ${digits(m)} تا در یک‌ونیم متری خود داکتی ندارند.`
+                          : `Of ${n} wet rooms on these floors, ${m} have no shaft within 1.5 m.`,
     // stairs mode
     core: fa ? 'پلهٔ اصلی' : 'core stair', privates: fa ? 'پله‌های خصوصی' : 'private stairs', lobby: fa ? 'لابی و راهرو' : 'lobby / corridor',
     floor: fa ? 'طبقه' : 'floor', total: fa ? 'جمع' : 'total', areasIn: fa ? 'مساحت‌ها به مترمربع، از روی نقشه‌های بازترسیم‌شده' : 'Areas in m², from the redrawn plans',
@@ -57,6 +57,8 @@
   const isShaft = r => r.kind === 'service' && /shaft/.test(r.id);
   // stairs mode: the role of a room, or null. 'stair' and 'lift' are the shared core; a-stair, b-stair, s-spiral… are the private duplex stairs;
   // the core's kin outside the plates (stair-yard, stair-house) count nowhere.
+  // the stairs inside the homes that the plan has as elements, not rooms (1399), counted like rooms in stairs mode
+  const parts = p => (p.rooms || []).concat((p.elements || []).filter(e => e.private).map(e => ({ id: e.private, name_fa: e.name_fa, name_en: e.name_en, kind: 'circulation', m: e.m })));
   const roleOf = r => /^stair-/.test(r.id) ? null : r.id === 'stair' ? 'core' : r.id === 'lift' ? 'lift' : /stair|spiral/.test(r.id) ? 'private' : r.kind === 'circulation' ? 'lobby' : null;
   // true polygon area (shoelace) when the room has one, else the rectangle
   const area = r => r.poly ? Math.abs(r.poly.reduce((s, [x, y], i, p) => { const [x2, y2] = p[(i + 1) % p.length]; return s + x * y2 - x2 * y; }, 0)) / 2
@@ -162,7 +164,7 @@
     if (kind === 'stairs') {
       const rows = floors.map(p => {
         const row = { plan: p, core: 0, lift: 0, private: 0, lobby: 0, spiral: 0, privates: [] };
-        (p.rooms || []).forEach(r => { const role = roleOf(r); if (!role) return; const a = area(r); row[role] += a; if (role === 'private') { row.privates.push(r); if (/spiral/.test(r.id)) row.spiral += a; } });
+        parts(p).forEach(r => { const role = roleOf(r); if (!role) return; const a = area(r); row[role] += a; if (role === 'private') { row.privates.push(r); if (/spiral/.test(r.id)) row.spiral += a; } });
         return row;
       });
       totals = { core: 0, lift: 0, private: 0, lobby: 0, spiral: 0, rows };
@@ -255,7 +257,7 @@
           // caption text
           const u = under(p, r);
           let where;
-          if (!best) where = fa ? 'داکتی روی این طبقه نیست' : 'no shaft on this floor';
+          if (!best) { where = fa ? 'داکتی روی این طبقه کشیده نشده' : 'no shaft is drawn on this floor'; offCount++; }
           else if (best.d <= 0.5) where = shaftKind(best.s.id) === 'riser' ? W.onRiser : shaftKind(best.s.id) === 'duct1' ? W.onDuct : (fa ? 'روی داکت دوطبقه' : 'on the two-storey duct');
           else if (best.d <= 1.5) where = W.near(fmt(best.d));
           else { where = W.far(fmt(best.d)); offCount++; }
@@ -343,7 +345,7 @@
       const union = { core: null, lift: null }, areas = { core: [], lift: [] };
       const drawnPriv = [];   // { b, depth, a, slot } per private stair on the frame: the inset depth of overlapping ones, and the slot (union box) they share, for the labels
       sel.forEach(p => {
-        (p.rooms || []).forEach(r => {
+        parts(p).forEach(r => {
           const role = roleOf(r); if (!role) return;
           const a = area(r);
           if (role === 'lobby') { shape(r, { fill: '#F4F4F1', 'fill-opacity': .8, stroke: ROLE.lobby, 'stroke-width': .7, 'stroke-dasharray': '2 2' }, gLobby); return; }

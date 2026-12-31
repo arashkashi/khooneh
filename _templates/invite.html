@@ -72,8 +72,8 @@
   <p>هر چه روی این سایت ترسیم شده از همین فایل‌ها ساخته شده است. شیت‌های اصلی PDF در مقیاس ۱:۱۰۰ با تاریخ شمسی روی شیت؛ نسخهٔ برداری همان شیت‌ها (SVG، بریده به قاب زمین)؛ نقشه‌های بازترسیم‌شدهٔ هر دو طرح به متر (JSON: اتاق‌ها، دیوارها، درها، پنجره‌ها؛ شمال بالا، x از دیوار غربی، y از کوچه به سمت حیاط)؛ و نوزده شاخص به همان زبان خانواده. فایل DWG در دست خانواده نیست.</p>
   <ul class="dl">
     <li><a href="{{ root }}content/brief.json">شاخص‌های خانواده (JSON، فارسی و انگلیسی)</a></li>
-    <li><a href="{{ root }}content/plans-a1.json">نقشه‌های بازترسیم‌شدهٔ طرح ۱۳۹۹ (JSON، متر)</a></li>
-    <li><a href="{{ root }}content/plans-a3.json">نقشه‌های بازترسیم‌شدهٔ طرح ۱۴۰۳ (JSON، متر)</a></li>
+    <li><a href="{{ root }}content/plan-drawings.json">نقشه‌های بازترسیم‌شدهٔ هر دو طرح (JSON، متر)</a></li>
+    <li>همان نقشه‌ها به‌صورت SVG: {% for p in plan_files %}<a href="{{ root }}drawings/plans/{{ p.id }}.svg" target="_blank" rel="noopener">{{ p.name_fa }}</a>{{ '، ' if not loop.last }}{% endfor %}</li>
     <li><a href="{{ root }}content/proposal.json">پیشنهاد خانواده و دو گزینه (JSON)</a></li>
   </ul>
   <h3>شیت‌های اصلی</h3>
